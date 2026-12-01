@@ -473,6 +473,14 @@
       gap: 11px;
       min-width: 0;
     }
+	
+	.stop-num-col {
+	  display: flex;
+	  flex-direction: column;
+	  align-items: center;
+	  gap: 6px;
+	  flex-shrink: 0;
+	}
 
     .stop-num {
       width: 36px;
@@ -544,8 +552,8 @@
       color: #694104;
       border: 1.5px solid #dfb668;
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12.5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -3909,22 +3917,24 @@
           <article id="stop-card-${stop.id}" data-speech-block="stop-${stop.id}" class="stop-card ${isActive ? "active-card" : ""} ${isVisited ? "visited" : ""} ${isCollapsed ? "collapsed" : ""} ${!inRoute ? "skipped-route" : ""}">
             <div class="stop-head" onclick="toggleCardCollapse(${stop.id})">
               <div class="stop-head-left">
-                <div class="stop-num">${isVisited ? "✓" : stop.num}</div>
-                <div class="stop-title-block">
-                  <div class="stop-title">${stop.title}</div>
-                  <div class="stop-it-sub">
-                    <span>🇮🇹 ${stop.it}</span>
-                    <span class="floor-badge">${stop.floor}</span>
-                    ${!inRoute ? `<span class="route-skip-tag">目前路線略過</span>` : ""}
-                  </div>
-                </div>
-              </div>
-              <div class="head-right-controls">
-                <button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})" title="點擊播放本站完整總覽導覽">
-                  ${isSpeakingStop ? "⏹ 停止" : "🔊 聽全站"}
-                </button>
-                <div class="toggle-chevron" aria-label="展開或收合">▾</div>
-              </div>
+				  <div class="stop-num-col">
+					<div class="stop-num">${isVisited ? "✓" : stop.num}</div>
+					<button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})" title="點擊播放本站完整總覽導覽">
+					  ${isSpeakingStop ? "⏹ 停止" : "🔊 聽全站"}
+					</button>
+				  </div>
+				  <div class="stop-title-block">
+					<div class="stop-title">${stop.title}</div>
+					<div class="stop-it-sub">
+					  <span>🇮🇹 ${stop.it}</span>
+					  <span class="floor-badge">${stop.floor}</span>
+					  ${!inRoute ? `<span class="route-skip-tag">目前路線略過</span>` : ""}
+					</div>
+				  </div>
+				</div>
+				<div class="head-right-controls">
+				  <div class="toggle-chevron" aria-label="展開或收合">▾</div>
+				</div>
             </div>
 
             <div class="stop-body">
