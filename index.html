@@ -176,9 +176,25 @@
       border: 1.5px solid #e4cb9b;
       border-left: 5px solid var(--gold);
       border-radius: 12px;
-      padding: 13px 15px;
-      font-size: 13px;
+      padding: 15px 16px;
+      font-size: 13.5px;
       color: #563b10;
+      line-height: 1.65;
+    }
+
+    .tip-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .tip-item {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #ead7b3;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 8px;
     }
   </style>
 </head>
@@ -193,7 +209,7 @@
     <div class="section-title">📍 已上線導覽手冊（點擊直接進入）</div>
 
     <div class="guide-grid">
-      <!-- ✅ 第 1 本導覽：梵諦岡博物館（已連結你的 vatican.html） -->
+      <!-- ✅ 第 1 本導覽：梵諦岡博物館（另開新分頁） -->
       <a class="guide-card" href="./VaticanMuseums.html" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="card-top">
@@ -221,7 +237,15 @@
     </div>
 
     <div class="tip-box">
-      <strong>📱 手機離線保存小提醒：</strong>點進上方的導覽網頁後，在手機瀏覽器按「下載離線網頁」或「加入主畫面」，走進博物館厚重石牆沒訊號時也能流暢使用！
+      <div class="tip-title">📴 如何離線閱讀？點進上方的導覽網頁後：</div>
+      <div class="tip-item">
+        <strong>🤖 Android 手機（用 Chrome 瀏覽器）：</strong><br />
+        打開導覽網址後 ➔ 點右上角 <strong>⋮</strong> ➔ 按最上方那個向下的 <strong>⬇️（下載圖示）</strong>。（到現場沒訊號時，打開 Chrome 點右上角 <strong>⋮</strong> ➔ <strong>下載內容</strong>，就能直接開啟完整互動版！）
+      </div>
+      <div class="tip-item">
+        <strong>🍎 iPhone（ Safari ）：</strong><br />
+        點下方中間的 <strong>分享按鈕 ↑</strong> ➔ 選 <strong>「加入閱讀列表」</strong>（記得去 iPhone <strong>設定 ➔ Safari</strong> 確認有開啟<strong>「自動離線儲存」</strong>）
+      </div>
     </div>
   </main>
 </body>
