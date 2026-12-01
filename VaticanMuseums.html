@@ -1892,7 +1892,7 @@
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-120%);
+      transform: transform: translateX(-50%) translateY(-250%); opacity: 0;
       background: #231618;
       color: #fff5df;
       border: 1.5px solid var(--gold);
@@ -1909,7 +1909,8 @@
     }
 
     .toast.show {
-      transform: translateX(-50%) translateY(0);
+		transform: translateX(-50%) translateY(0);
+		opacity: 1;
     }
 
     @media print {
