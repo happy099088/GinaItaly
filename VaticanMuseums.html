@@ -1931,7 +1931,7 @@
   <header class="hero">
     <div class="hero-inner">
       <h1>🏛️ 梵諦岡博物館</h1>
-      <p>離線實景與名作圖鑑導覽地圖</p>
+      <p>實景與名作圖鑑導覽地圖</p>
       <div class="hero-actions">
         <span class="hero-stat" id="visited-badge">📍 已走完站點：0 / 12</span>
         <span class="hero-stat" id="progress-badge">🎨 名作打卡進度：0 / 20</span>
@@ -2109,7 +2109,7 @@
         </div>
 
         <div class="map-mini-tip">
-          <strong>⚠️ 兩大不可回頭單行道：</strong><br>
+          <strong>⚠️ 兩大單行道：</strong><br>
           ① 想去 <strong>02 繪畫館</strong>（達文西／卡拉瓦喬），過閘門要立刻右轉先去。<br>
           ② <strong>07 索比斯基廳</strong>岔路一定要認明 <strong>Stanze di Raffaello（拉斐爾畫室）</strong>，別誤走捷徑下樓！
         </div>
@@ -2121,7 +2121,7 @@
           <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 12 站實景</button>
           <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🎨 必看名作圖鑑</button>
           <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 義中指標速查表</button>
-          <button class="tab-btn" id="tab-tips" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button>
+          <!-- <button class="tab-btn" id="tab-tips" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button> -->
         </div>
 
         <!-- Panel 1: 12-Stop Guide -->
@@ -2194,7 +2194,7 @@
 
           <div class="tip-card" data-speech-block="tip-rules">
             <div class="tip-card-head">
-              <h3>🎒 進場服裝、免費寄物與兩大不可回頭陷阱</h3>
+              <h3>🎒 進場服裝、免費寄物</h3>
               <button class="btn-art-speak" data-audio-key="tip-rules" data-default-label="🔊 聽全卡" onclick="speakTipCard(event, 'tip-rules', '防踩雷錦囊 ▸ 服裝寄物與單行道陷阱（全部）')">🔊 聽全卡</button>
             </div>
             <div class="tip-items">
@@ -2905,13 +2905,13 @@
         scene: "穿過小木門踏進挑高 20 公尺的神聖殿堂「西斯汀禮拜堂」，這裡也是秘密選舉新教宗的場地。現場嚴禁拍照與說話，建議找兩側長石凳坐下慢慢仰望。",
         deepStory: "① 天花板《創世紀》：1508 年米開朗基羅站在高空鷹架苦畫四年！中軸正中央是《創造亞當》，上帝背後飄揚的暗紅披風形狀像極人類大腦橫切面，象徵賜予智慧。\n\n② 祭壇巨牆《最後的審判》：60 歲米開朗基羅重返繪製的藍色史詩！必找兩大彩蛋：耶穌右下方聖人手提的痛苦人皮是米開朗基羅自畫像；最右下角長著驢耳朵、被毒蛇纏住的地獄判官，是他報復愛打小報告的教廷官員！\n\n③ 出口提醒：面對祭壇，自由行散客請走【左後方】出口；右後方僅供官方導覽團直通聖彼得大教堂，散客會被請回。",
         signs: [
-          { it: "SILENZIO", zh: "🚫 保持絕對安靜（請勿交談）" },
-          { it: "VIETATO FOTOGRAFARE", zh: "🚫 嚴禁拍照、錄影（警衛會嚴格制止）" },
+          { it: "SILENZIO", zh: "🚫 保持絕對安靜" },
+          { it: "VIETATO FOTOGRAFARE", zh: "🚫 嚴禁拍照、錄影" },
           { it: "Uscita（左後方）", zh: "✅ 一般自由行散客出口（往圖書館折返）" },
           { it: "Gruppi Autorizzati（右後方）", zh: "⛔ 官方授權導覽團專用道（散客勿進）" }
         ],
         warningType: "danger",
-        warning: "🚫 進門鐵律：裡面嚴禁拍照錄影與交談，請先在門外聽完語音導覽並收起手機！散客離開時面對祭壇走「左後方出口」。",
+        warning: "🚫 裡面嚴禁拍照錄影與交談，請先在門外聽完語音導覽並收起手機！散客離開時面對祭壇走「左後方出口」。",
         artworks: [
           {
             id: "art-adam",
