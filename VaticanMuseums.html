@@ -1892,7 +1892,7 @@
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: transform: translateX(-50%) translateY(-250%); opacity: 0;
+      transform: translateX(-50%) translateY(-250%); opacity: 0;
       background: #231618;
       color: #fff5df;
       border: 1.5px solid var(--gold);
@@ -1988,14 +1988,14 @@
       <!-- LEFT: Interactive Offline SVG Map -->
       <aside class="map-card">
         <div class="map-head">
-          <h2>🗺️ 館內互動動線平面圖</h2>
+          <h2>🗺️ 館內動線示意圖</h2>
           <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">點圓圈直達站點</span>
         </div>
 
         <select id="quick-jump" class="quick-jump" onchange="selectStop(Number(this.value))" aria-label="快速跳轉站點">
           <option value="1">01. 北側城牆入口、安檢與售票大廳</option>
           <option value="2">02. 梵諦岡繪畫館（達文西／卡拉瓦喬）</option>
-          <option value="3">03. 松果中庭（金色大球／最後廁所）</option>
+          <option value="3">03. 松果中庭（金色大球）</option>
           <option value="4">04. 奇亞拉蒙蒂純白雕像長廊（海力克斯與無花果葉）</option>
           <option value="5">05. 庇奧雕塑館（八角庭院／繆斯廳／圓形大廳／希臘十字廳）</option>
           <option value="6">06. 二樓三連長廊（燭台➔掛毯➔地圖廊）</option>
@@ -2182,11 +2182,11 @@
                 <button class="btn-art-speak" data-audio-key="tip-toilet-1" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-toilet-1', '洗手間位置 ▸ 1 樓售票大廳')">🔊 聽這條</button>
               </div>
               <div class="tip-row" data-speech-block="tip-toilet-2">
-                <div class="tip-row-text"><strong>第 2 個廁所（關鍵補給點）</strong>：松果中庭（Cortile della Pigna）旁咖啡廳附近。接下來一路上 2 樓三連長廊到拉斐爾畫室幾乎沒有廁所，強烈建議在此先上一次！</div>
+                <div class="tip-row-text"><strong>第 2 個廁所（關鍵補給點）</strong>：松果中庭（Cortile della Pigna）旁咖啡廳附近。</div>
                 <button class="btn-art-speak" data-audio-key="tip-toilet-2" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-toilet-2', '洗手間位置 ▸ 松果中庭補給點')">🔊 聽這條</button>
               </div>
               <div class="tip-row" data-speech-block="tip-toilet-3">
-                <div class="tip-row-text"><strong>第 3 個廁所</strong>：離開西斯汀禮拜堂後，在 1 樓折返長廊與官方書店（Bookshop）旁。</div>
+                <div class="tip-row-text"><strong>第 3 個廁所</strong>：離開西斯汀禮拜堂後，在 1 樓折返長廊與官方書店旁。</div>
                 <button class="btn-art-speak" data-audio-key="tip-toilet-3" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-toilet-3', '洗手間位置 ▸ 西斯汀出來書店旁')">🔊 聽這條</button>
               </div>
             </div>
@@ -2211,7 +2211,7 @@
                 <button class="btn-art-speak" data-audio-key="tip-rules-3" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-rules-3', '防踩雷錦囊 ▸ 陷阱一繪畫館支線')">🔊 聽這條</button>
               </div>
               <div class="tip-row" data-speech-block="tip-rules-4">
-                <div class="tip-row-text"><strong>陷阱二（地圖廊末端岔路）</strong>：走出地圖長廊看到巨幅騎兵畫（索比斯基廳）後，一定要走拉斐爾畫室（Stanze di Raffaello），千萬別誤走快速捷徑（Percorso Breve）直接下樓，否則會永久錯過《雅典學院》！</div>
+                <div class="tip-row-text"><strong>陷阱二（地圖廊末端岔路）</strong>：走出地圖長廊看到巨幅騎兵畫（索比斯基廳）後，一定要走拉斐爾畫室（Stanze di Raffaello），千萬別誤走快速捷徑（Percorso Breve）直接下樓！</div>
                 <button class="btn-art-speak" data-audio-key="tip-rules-4" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-rules-4', '防踩雷錦囊 ▸ 陷阱二地圖廊末端岔路')">🔊 聽這條</button>
               </div>
             </div>
@@ -2364,7 +2364,7 @@
       {
         id: 3,
         num: "03",
-        title: "松果中庭（戶外地標廣場與重要廁所）",
+        title: "松果中庭（戶外地標廣場）",
         it: "Cortile della Pigna（松果中庭）",
         floor: "1 樓戶外廣場",
         routes: ["full", "classic", "fast"],
@@ -2372,15 +2372,13 @@
         photoCaption: "實景對照：松果中庭草坪、中央裂開的金色巨球《球中之球》與遠端大壁龕青銅松果",
         checkLandmark: "看到這畫面就對了：草坪中央金色裂開大球＋遠方半圓拱頂大松果",
         scene: "踏進陽光長方形大庭院，草坪中央立著一顆裂開露出齒輪的金色巨球；最北端半圓壁龕高台上放著近 4 公尺高的古羅馬青銅大松果與兩隻青銅孔雀。",
-        deepStory: "北端青銅大松果鑄於西元 1～2 世紀，原為古羅馬萬神殿附近神廟噴泉，但丁還曾將它寫進《神曲》。\n\n中央現代感十足的《球中之球》是雕塑家波莫多羅作品，外球象徵宇宙、內球象徵地球，有風時會緩緩轉動。\n\n體力提醒：中庭旁有咖啡座與洗手間，進主館後到西斯汀前幾乎沒廁所，務必先上完再面對大松果往「左手邊」進主館！",
+        deepStory: "北端青銅大松果鑄於西元 1～2 世紀，原為古羅馬萬神殿附近神廟噴泉，但丁還曾將它寫進《神曲》。\n\n中央現代感十足的《球中之球》是雕塑家波莫多羅作品，外球象徵宇宙、內球象徵地球，有風時會緩緩轉動。",
         signs: [
           { it: "Cortile della Pigna", zh: "松果中庭（現在位置）" },
           { it: "Museo Pio-Clementino", zh: "庇奧－克萊門蒂諾雕塑館（往左進主館）" },
           { it: "Museo Gregoriano Egizio", zh: "古埃及館（順路右側可快速經過）" },
-          { it: "Caffetteria / Bagni", zh: "中庭咖啡廳與洗手間（進長廊前最後廁所）" }
+          { it: "Caffetteria / Bagni", zh: "中庭咖啡廳" }
         ],
-        warningType: "warn",
-        warning: "🚻 廁所關鍵提醒：接下來一路上 2 樓長廊到西斯汀前幾乎都沒洗手間，請務必在松果中庭先上廁所再進館！",
         artworks: [
           {
             id: "art-sphere",
@@ -2397,7 +2395,7 @@
             tip: "近兩千年歷史的古羅馬噴泉遺物，兩旁站著複製自聖天使堡（哈德良陵墓）的青銅孔雀。"
           }
         ],
-        speechText: "走出戶外來到松果中庭，草坪正中央那顆裂開的閃亮金色大球叫球中之球，有風時還會微微轉動。廣場最北端高台上是快兩千年歷史的古羅馬青銅大松果，以前是神廟噴泉。這裡有個重要提醒：中庭旁邊有咖啡廳和洗手間，接下來進主館一路上二樓長廊幾乎沒有廁所，建議先在這裡上完廁所，再面對大松果往左手邊走進雕塑主館。"
+        speechText: "走出戶外來到松果中庭，草坪正中央那顆裂開的閃亮金色大球叫球中之球，有風時還會微微轉動。廣場最北端高台上是快兩千年歷史的古羅馬青銅大松果，以前是神廟噴泉。"
       },
       {
         id: 4,
@@ -2709,7 +2707,7 @@
                 caption: "地圖長廊牆面實拍特寫《16 世紀威尼斯水都古地圖》：連大運河彎道、聖馬可廣場與潟湖海面小帆船都細膩描繪！"
               }
             ],
-            tip: "全館最華麗的黃金大道（可拍照禁閃光燈）！1580 年代繪製、精準度達八成以上，抬頭看黃金拱頂畫框極為奢華。"
+            tip: "全館最華麗的黃金大道！抬頭欣賞1580 年代繪製的天花板壁畫、鍍金與灰泥裝飾框架；兩側則是描繪義大利地區與教廷領地的地圖。"
           }
         ],
         speechText: "爬上二樓後會筆直走過三條長廊，完全沒有岔路。先經過燭台長廊，接著進到光線較暗的掛毯長廊，左手邊必看耶穌復活掛毯，記得一邊往前走一邊盯著耶穌眼睛和石棺，角度會神奇地跟著你轉向。最後踏進一百二十公尺長的地圖長廊，頭頂金光閃閃的立體畫框很多是平面錯視畫，左右兩牆掛著四十幅四百多年前的義大利全境古地圖，左牆西岸、右牆東岸，可以找找威尼斯和羅馬。"
@@ -2725,7 +2723,7 @@
         photoCaption: "實景對照：走出地圖長廊看到整面超巨大騎兵戰爭油畫《維也納之戰》時，請立刻停下來看指標！",
         checkLandmark: "看到這畫面就對了：整面牆巨大的波蘭國王騎馬戰爭油畫",
         scene: "走出閃亮地圖長廊，看到整面牆超巨大的波蘭國王騎兵戰爭油畫《維也納之戰》時，後方就是全館最關鍵的「雙向分岔指標」！",
-        deepStory: "這裡是嚴格單行道，下樓就完全無法回頭！指標會分成「Stanze di Raffaello（拉斐爾畫室）」與「Cappella Sistina - Percorso Breve（西斯汀快速捷徑）」。\n\n千萬別急著走快速捷徑下樓，否則會永久錯過《雅典學院》！務必認明「Stanze di Raffaello（拉斐爾畫室）」走過去，逛完一樣會順路接到西斯汀禮拜堂。",
+        deepStory: "指標會分成「Stanze di Raffaello（拉斐爾畫室）」與「Cappella Sistina - Percorso Breve（西斯汀快速捷徑）」。\n\n千萬別急著走快速捷徑下樓！務必認明「Stanze di Raffaello（拉斐爾畫室）」走過去。",
         signs: [
           { it: "Stanze di Raffaello", zh: "✅ 強烈建議走這條！往拉斐爾畫室（看雅典學院）" },
           { it: "Percorso Breve", zh: "⚠️ 快速捷徑（直下西斯汀，會永久錯過拉斐爾畫室！）" },
@@ -2751,8 +2749,8 @@
         funFacts: [
           {
             id: "fact-michelangelo-boots",
-            title: "🥾 趣味冷知識：為什麼《雅典學院》裡大家多數都赤腳，唯有米開朗基羅穿著大靴子？",
-            text: "畫中多數古希臘哲學家都赤腳，唯獨前排階梯上左手撐頭的米開朗基羅穿著大靴子！傳說當時他正掛在西斯汀高空鷹架趕畫《創世紀》，整整四年沒回家也沒脫靴子，靴子幾乎與腳合而為一，拉斐爾便幽默地如實畫進名作裡。"
+            title: "🥾 趣味冷知識：中央兩人拿的書，就是辨識身分的線索。",
+            text: "柏拉圖拿的是《蒂邁歐篇》，亞里斯多德拿的是《倫理學》。所以辨認他們，不必只靠紅衣、藍衣或手勢；書名也是拉斐爾留下的線索。"
           }
         ],
         signs: [
@@ -2839,7 +2837,7 @@
               {
                 url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Heraclitus.jpg?width=700",
                 shortLabel: "穿大靴子米開朗基羅",
-                caption: "《雅典學院》前排階梯放大截圖：左手撐頭、右手拿筆的米開朗基羅——畫中多數人赤腳，唯有他腳上穿著整整四年沒脫下來的大靴子！"
+                caption: "《雅典學院》前排階梯放大截圖：左手撐頭、右手拿筆，倚著石塊沉思的人，則是以米開朗基羅肖像呈現的赫拉克利特。"
               },
               {
                 url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Pythagoras.jpg?width=700",
@@ -2848,11 +2846,11 @@
               },
               {
                 url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Euclid.jpg?width=700",
-                shortLabel: "阿基米德拿圓規",
-                caption: "《雅典學院》右下方放大截圖：穿橘袍彎腰拿著圓規在黑板畫幾何圖形的是阿基米德（亦有稱歐幾里得），容貌仿自建築大師布拉曼特！"
+                shortLabel: "歐幾里得拿圓規",
+                caption: "《雅典學院》右下方放大截圖：歐幾里得正用圓規教授幾何。"
               }
             ],
-            tip: "拉斐爾巔峰神作！後方左為阿波羅、右為雅典娜；必找中央紅袍柏拉圖與藍袍亞里斯多德、右二黑帽拉斐爾自畫像、左下寫書畢達哥拉斯、右下拿圓規阿基米德，以及前排穿大靴子的米開朗基羅！"
+            tip: "拉斐爾巔峰神作！後方左為阿波羅、右為雅典娜；必找中央紅袍柏拉圖與藍袍亞里斯多德、右二黑帽拉斐爾自畫像、左下寫書畢達哥拉斯、右下拿圓規歐幾里得，以及前排穿大靴子，倚著石塊沉思的人，則是以米開朗基羅肖像呈現的赫拉克利特。"
           },
           {
             id: "art-borgo-fire",
@@ -2862,7 +2860,7 @@
             tip: "九世紀聖伯多祿教堂旁大火，災民攀牆背父逃生，遠方教宗利奧四世舉手祈禱後大火奇蹟熄滅。"
           }
         ],
-        speechText: "歡迎來到拉斐爾畫室，四間相通的教宗居室。第一間康斯坦丁大廳面積最大，由拉斐爾設計、學生完成，必看天際出現十字架預告勝利的十字架顯聖，以及康斯坦丁的洗禮。第二間伊利奧多羅廳彰顯神蹟，必看教宗良一世與匈奴領袖阿提拉的對峙，以及利用牆下真實門洞兩旁畫出階梯、天使施法營救聖伯多祿的透視神作。第三間簽字廳象徵真善美，一邊是聖禮的爭辯，對面就是不朽名作雅典學院！畫裡必找中央紅袍柏拉圖和藍袍亞里斯多德、右邊數來第二位戴黑帽的拉斐爾自己、左下寫書的畢達哥拉斯、右下拿圓規的阿基米德，還有前排唯一穿著大靴子的米開朗基羅，傳說他當時畫創世紀四年沒脫靴子。最後第四間博爾戈火災廳，看九世紀教堂旁大火在教宗祈禱下奇蹟熄滅。"
+        speechText: "歡迎來到拉斐爾畫室，四間相通的教宗居室。第一間康斯坦丁大廳面積最大，由拉斐爾設計、學生完成，必看天際出現十字架預告勝利的十字架顯聖，以及康斯坦丁的洗禮。第二間伊利奧多羅廳彰顯神蹟，必看教宗良一世與匈奴領袖阿提拉的對峙，以及利用牆下真實門洞兩旁畫出階梯、天使施法營救聖伯多祿的透視神作。第三間簽字廳象徵真善美，一邊是聖禮的爭辯，對面就是不朽名作雅典學院！畫裡必找中央紅袍柏拉圖和藍袍亞里斯多德、右邊數來第二位戴黑帽的拉斐爾自己、左下寫書的畢達哥拉斯、右下拿圓規的歐幾里得，還有前排唯一穿著大靴子的倚著石塊沉思的人，則是以米開朗基羅肖像呈現的赫拉克利特。最後第四間博爾戈火災廳，看九世紀教堂旁大火在教宗祈禱下奇蹟熄滅。"
       },
       {
         id: 9,
@@ -2959,7 +2957,7 @@
         floor: "1 樓折返動線（步行約 10～15 分鐘）",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_(1).JPG?width=900",
-        photoCaption: "實景對照：離開西斯汀禮拜堂後典雅明亮的梵諦岡圖書館折返長廊（沿途有書店與廁所）",
+        photoCaption: "實景對照：離開西斯汀禮拜堂後典雅明亮的梵諦岡圖書館折返長廊",
         checkLandmark: "看到這畫面就對了：整排壁畫天花板與典雅展示櫃的折返長廊",
         scene: "從西斯汀左後方出來，走上一條彩繪天花板綿延的典雅折返長廊（原梵諦岡圖書館展廊），沿途會經過洗手間與官方書店。",
         deepStory: "這段折返路步行約 10～15 分鐘，正好讓看天花板看酸的脖子休息一下。\n\n推薦在官方書店（Bookshop）買張名畫明信片，快到出口中庭時找黃色標誌的「Poste Vaticane（梵諦岡郵局）」貼郵票寄出，就能蓋上全世界最小國家的專屬郵戳！",
@@ -2972,7 +2970,7 @@
         warningType: "",
         warning: "",
         artworks: [],
-        speechText: "離開西斯汀禮拜堂後，這條典雅的折返長廊大約要走十到十五分鐘，剛好讓脖子放鬆一下。沿途有洗手間和官方紀念品書店，很推薦在書店買張明信片，快到出口中庭時找黃色標誌的梵諦岡郵局貼郵票寄回家，就能蓋上全世界最小國家的獨特郵戳。"
+        speechText: "離開西斯汀禮拜堂後，這條典雅的折返長廊大約要走十到十五分鐘，剛好讓脖子放鬆一下。沿途有官方紀念品書店，很推薦在書店買張明信片，快到出口中庭時找黃色標誌的梵諦岡郵局貼郵票寄回家，就能蓋上全世界最小國家的獨特郵戳。"
       },
       {
         id: 12,
@@ -3089,9 +3087,9 @@
           <text x="240" y="248" text-anchor="middle" fill="#1d3518" font-size="12.5" font-weight="900">草坪中央：裂開的金色《球中之球》</text>
           <rect x="16" y="110" width="128" height="48" rx="8" fill="#245c43"/>
           <text x="80" y="131" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">⬅ 面對松果往左</text>
-          <text x="80" y="148" text-anchor="middle" fill="#d4f5e4" font-size="11">進雕塑主館＆廁所</text>
+          <text x="80" y="148" text-anchor="middle" fill="#d4f5e4" font-size="11">進雕塑主館</text>
           <rect x="14" y="12" width="452" height="28" rx="6" fill="#7c1c26"/>
-          <text x="240" y="31" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">03 松果中庭地標辨識（記得先去洗手間！）</text>
+          <text x="240" y="31" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">03 松果中庭地標辨識</text>
         </svg>`,
         4: `<svg viewBox="0 0 480 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <rect width="480" height="260" fill="#f7f4ee"/>
@@ -3178,7 +3176,7 @@
           <circle cx="272" cy="145" r="22" fill="#2a5885"/>
           <text x="272" y="149" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">亞里斯多德</text>
           <rect x="148" y="186" width="110" height="36" rx="8" fill="#5d4037"/>
-          <text x="203" y="208" text-anchor="middle" fill="#ffebc2" font-size="11.5" font-weight="800">② 托腮米開朗基羅</text>
+          <text x="203" y="208" text-anchor="middle" fill="#ffebc2" font-size="11.5" font-weight="800">② 托腮的赫拉克利特。</text>
           <circle cx="388" cy="194" r="22" fill="#1e1a18" stroke="#f6d58b" stroke-width="2.5"/>
           <text x="388" y="198" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800">黑帽拉斐爾</text>
           <text x="372" y="164" text-anchor="middle" fill="#7c1c26" font-size="11" font-weight="900">③ 最右側自畫像</text>
