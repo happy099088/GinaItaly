@@ -2272,7 +2272,7 @@
         <button class="lightbox-nav prev" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="上一張圖片">❮</button>
         <img id="lightbox-img" class="lightbox-img" alt="放大實景圖" referrerpolicy="no-referrer" />
         <button class="lightbox-nav next" id="lightbox-next" onclick="stepLightbox(1)" aria-label="下一張圖片">❯</button>
-        <div class="lightbox-swipe-hint" id="lightbox-swipe-hint">👈 可左右滑動或點兩側按鈕看下一張 👉</div>
+        <div class="lightbox-swipe-hint" id="lightbox-swipe-hint">👈 點兩側按鈕看下一張 👉</div>
       </div>
       <div id="lightbox-caption" class="lightbox-caption"></div>
       <div class="lightbox-filmstrip" id="lightbox-filmstrip"></div>
@@ -2308,7 +2308,7 @@
           { it: "Bagni / Toilette", zh: "洗手間（大廳右側，建議先上）" }
         ],
         warningType: "warn",
-        warning: "⚠️ 進閘門前的決定：想去「繪畫館（Pinacoteca）」看達文西與卡拉瓦喬，過閘門後一定要立刻往右先去，走進主展覽館就無法回頭！",
+        warning: "進閘門前的決定：想去「繪畫館（Pinacoteca）」看達文西與卡拉瓦喬，過閘門後要立刻往右先去！",
         artworks: [],
         speechText: "沿著北側城牆往前走，最先看到的古典大拱門其實是出口，千萬別排錯。真正的入口在左手邊幾十公尺處，門楣上有米開朗基羅和拉斐爾雕像。有預約票直接走專用通道過安檢上樓。進玻璃大廳後，建議先在右手邊免費寄放大型背包、上完廁所再刷卡過閘門。過閘門後，想看達文西和卡拉瓦喬真跡，要立刻往右去獨立的繪畫館；不去的話，就直接往左前方走去松果中庭。"
       },
@@ -4214,7 +4214,7 @@
       if (stage && stage.classList.contains("use-svg")) return;
       const slides = STOPS_DATA.map(s => ({
         url: s.photoUrl,
-        title: `${s.num}. ${s.title} — 實景對照`,
+        title: `${s.num}. ${s.title}`,
         // caption: `📷 照片說明：${s.photoCaption}｜✓ ${s.checkLandmark}`
 		caption: `${s.photoCaption}`
       }));
