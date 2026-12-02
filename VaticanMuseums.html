@@ -1961,9 +1961,7 @@
       </div>
 
       <div class="toolbar-group">
-        <span>🎙️ 中文語音：</span>
-        <button class="tool-chip active" id="voice-ai" onclick="setVoiceMode('ai')">真人感</button>
-        <button class="tool-chip" id="voice-offline" onclick="setVoiceMode('offline')">純離線</button>
+        <span>🎙️ 中文語音</span>
       </div>
     </section>
 
@@ -2165,8 +2163,8 @@
                 <button class="btn-art-speak" data-audio-key="tip-voice-2" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-voice-2', '防踩雷錦囊 ▸ 純中文過濾說明')">🔊 聽這條</button>
               </div>
               <div class="tip-row" data-speech-block="tip-voice-3">
-                <div class="tip-row-text"><strong>真人感雙引擎＋耳機提醒</strong>：有網路時優先呼叫自然真人導覽語音，走進石牆深處沒訊號時自動無縫切換為逐句停頓的離線本機語音。建議戴單耳藍牙耳機邊看邊聽；進西斯汀禮拜堂前請先停止並收起手機。</div>
-                <button class="btn-art-speak" data-audio-key="tip-voice-3" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-voice-3', '防踩雷錦囊 ▸ 雙引擎與耳機提醒')">🔊 聽這條</button>
+                <div class="tip-row-text"><strong>裝置朗讀＋耳機提醒</strong>：本頁使用瀏覽器提供的裝置中文朗讀功能，聲音品質與能否離線使用依裝置、瀏覽器及已安裝的語音而異。建議出發前以飛航模式測試，並使用耳機聆聽；進入西斯汀禮拜堂前請先停止播放。</div>
+                <button class="btn-art-speak" data-audio-key="tip-voice-3" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-voice-3', '防踩雷錦囊 ▸ 裝置朗讀與耳機提醒')">🔊 聽這條</button>
               </div>
             </div>
           </div>
@@ -2243,7 +2241,7 @@
        ============================================================ -->
   <div class="audio-bar" id="audio-bar" role="region" aria-label="語音導覽控制器">
     <div class="audio-meta">
-      <div class="audio-status" id="audio-status">🔊 純中文自然導覽播放中</div>
+      <div class="audio-status" id="audio-status">🔊 朗讀中</div>
       <div class="audio-title" id="audio-title">第 01 站：入口城牆與安檢</div>
       <div class="audio-snippet" id="audio-snippet">準備朗讀中...</div>
       <div class="audio-progress-track">
@@ -3248,7 +3246,7 @@
 
     // Offline graceful artwork plaque fallback (shown automatically if offline)
     function getOfflineArtworkSvg(art, stopNum) {
-      const shortTitle = art.name.replace(/（[^）]*）/g, "").slice(0, 12);
+      const shortTitle = art.name.replace(/\([^)]*\)|（[^）]*）/g, "").slice(0, 12);
       return `<svg viewBox="0 0 240 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <rect width="240" height="180" fill="#f4ebda"/>
         <rect x="10" y="10" width="220" height="160" rx="8" fill="#fffdf9" stroke="#c28e2e" stroke-width="3"/>
@@ -3282,7 +3280,7 @@
       visualMode: {},
       textScale: 1,
       readingMode: "compact",
-      voiceMode: "ai",
+      voiceMode: "offline",
       speechRate: 1.0,
       artFilter: "all"
     };
@@ -3323,7 +3321,7 @@
       progressPct: 0,
       currentAudioEl: null,
       playToken: 0,
-      ttsCache: {},
+      // ttsCache: {},
       offlineChunks: [],
       offlineChunkIdx: 0
     };
@@ -3346,108 +3344,108 @@
         .trim();
     }
 
-    function base64ToArrayBuffer(base64) {
-      const binaryString = atob(base64);
-      const bytes = new Uint8Array(binaryString.length);
-      for (let i = 0; i < binaryString.length; i++) {
-        bytes[i] = binaryString.charCodeAt(i);
-      }
-      return bytes.buffer;
-    }
+    // function base64ToArrayBuffer(base64) {
+    //   const binaryString = atob(base64);
+    //   const bytes = new Uint8Array(binaryString.length);
+    //   for (let i = 0; i < binaryString.length; i++) {
+    //     bytes[i] = binaryString.charCodeAt(i);
+    //   }
+    //   return bytes.buffer;
+    // }
 
-    function pcmToWav(pcm16, sampleRate) {
-      const buffer = new ArrayBuffer(44 + pcm16.length * 2);
-      const view = new DataView(buffer);
-      const writeStr = (off, s) => {
-        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
-      };
-      writeStr(0, "RIFF");
-      view.setUint32(4, 36 + pcm16.length * 2, true);
-      writeStr(8, "WAVE");
-      writeStr(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, "data");
-      view.setUint32(40, pcm16.length * 2, true);
-      for (let i = 0, off = 44; i < pcm16.length; i++, off += 2) {
-        view.setInt16(off, pcm16[i], true);
-      }
-      return new Blob([buffer], { type: "audio/wav" });
-    }
+    // function pcmToWav(pcm16, sampleRate) {
+    //   const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+    //   const view = new DataView(buffer);
+    //   const writeStr = (off, s) => {
+    //     for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+    //   };
+    //   writeStr(0, "RIFF");
+    //   view.setUint32(4, 36 + pcm16.length * 2, true);
+    //   writeStr(8, "WAVE");
+    //   writeStr(12, "fmt ");
+    //   view.setUint32(16, 16, true);
+    //   view.setUint16(20, 1, true);
+    //   view.setUint16(22, 1, true);
+    //   view.setUint32(24, sampleRate, true);
+    //   view.setUint32(28, sampleRate * 2, true);
+    //   view.setUint16(32, 2, true);
+    //   view.setUint16(34, 16, true);
+    //   writeStr(36, "data");
+    //   view.setUint32(40, pcm16.length * 2, true);
+    //   for (let i = 0, off = 44; i < pcm16.length; i++, off += 2) {
+    //     view.setInt16(off, pcm16[i], true);
+    //   }
+    //   return new Blob([buffer], { type: "audio/wav" });
+    // }
 
-    async function fetchGeminiTtsUrl(pureChineseText) {
-      const cacheKey = pureChineseText.slice(0, 120) + "_" + pureChineseText.length;
-      if (audioState.ttsCache[cacheKey]) return audioState.ttsCache[cacheKey];
-      if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+    // async function fetchGeminiTtsUrl(pureChineseText) {
+    //   const cacheKey = pureChineseText.slice(0, 120) + "_" + pureChineseText.length;
+    //   if (audioState.ttsCache[cacheKey]) return audioState.ttsCache[cacheKey];
+    //   if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
 
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
-      const payload = {
-        contents: [{
-          parts: [{
-            text: `請用溫暖、自然、親切且富有人情味的專業博物館真人導遊口吻，以標準流暢的台灣繁體中文、適中語速與自然停頓念出以下導覽內容（請直接開始唸內容，不要加開場白或回應）：\n${pureChineseText}`
-          }]
-        }],
-        generationConfig: {
-          responseModalities: ["AUDIO"],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: "Sulafat" }
-            }
-          }
-        },
-        model: "gemini-2.5-flash-preview-tts"
-      };
+    //   const apiKey = "";
+    //   const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+    //   const payload = {
+    //     contents: [{
+    //       parts: [{
+    //         text: `請用溫暖、自然、親切且富有人情味的專業博物館真人導遊口吻，以標準流暢的台灣繁體中文、適中語速與自然停頓念出以下導覽內容（請直接開始唸內容，不要加開場白或回應）：\n${pureChineseText}`
+    //       }]
+    //     }],
+    //     generationConfig: {
+    //       responseModalities: ["AUDIO"],
+    //       speechConfig: {
+    //         voiceConfig: {
+    //           prebuiltVoiceConfig: { voiceName: "Sulafat" }
+    //         }
+    //       }
+    //     },
+    //     model: "gemini-2.5-flash-preview-tts"
+    //   };
 
-      const delays = [1000, 2000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 14000);
-          const res = await fetch(apiUrl, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            signal: controller.signal
-          });
-          clearTimeout(tid);
+    //   const delays = [1000, 2000];
+    //   for (let attempt = 0; attempt <= delays.length; attempt++) {
+    //     try {
+    //       const controller = new AbortController();
+    //       const tid = setTimeout(() => controller.abort(), 14000);
+    //       const res = await fetch(apiUrl, {
+    //         method: "POST",
+    //         headers: { "Content-Type": "application/json" },
+    //         body: JSON.stringify(payload),
+    //         signal: controller.signal
+    //       });
+    //       clearTimeout(tid);
 
-          if (!res.ok) {
-            if (attempt < delays.length && (res.status === 429 || res.status >= 500)) {
-              await new Promise(r => setTimeout(r, delays[attempt]));
-              continue;
-            }
-            return null;
-          }
+    //       if (!res.ok) {
+    //         if (attempt < delays.length && (res.status === 429 || res.status >= 500)) {
+    //           await new Promise(r => setTimeout(r, delays[attempt]));
+    //           continue;
+    //         }
+    //         return null;
+    //       }
 
-          const json = await res.json();
-          const part = json?.candidates?.[0]?.content?.parts?.[0];
-          const data = part?.inlineData?.data;
-          const mime = part?.inlineData?.mimeType || "";
-          if (data && mime.startsWith("audio/")) {
-            const rateMatch = mime.match(/rate=(\d+)/);
-            const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-            const wavBlob = pcmToWav(new Int16Array(base64ToArrayBuffer(data)), sampleRate);
-            const url = URL.createObjectURL(wavBlob);
-            audioState.ttsCache[cacheKey] = url;
-            return url;
-          }
-          return null;
-        } catch (err) {
-          if (attempt < delays.length) {
-            await new Promise(r => setTimeout(r, delays[attempt]));
-            continue;
-          }
-          return null;
-        }
-      }
-      return null;
-    }
+    //       const json = await res.json();
+    //       const part = json?.candidates?.[0]?.content?.parts?.[0];
+    //       const data = part?.inlineData?.data;
+    //       const mime = part?.inlineData?.mimeType || "";
+    //       if (data && mime.startsWith("audio/")) {
+    //         const rateMatch = mime.match(/rate=(\d+)/);
+    //         const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+    //         const wavBlob = pcmToWav(new Int16Array(base64ToArrayBuffer(data)), sampleRate);
+    //         const url = URL.createObjectURL(wavBlob);
+    //         audioState.ttsCache[cacheKey] = url;
+    //         return url;
+    //       }
+    //       return null;
+    //     } catch (err) {
+    //       if (attempt < delays.length) {
+    //         await new Promise(r => setTimeout(r, delays[attempt]));
+    //         continue;
+    //       }
+    //       return null;
+    //     }
+    //   }
+    //   return null;
+    // }
 
     function pickBestZhVoice() {
       if (!("speechSynthesis" in window)) return null;
@@ -3481,84 +3479,33 @@
     }
 
     async function speakText(key, title, rawText) {
-      if (audioState.activeKey === key && !audioState.isPaused) {
-        stopAudio();
-        return;
-      }
+  // 再點同一段的播放按鈕，就停止朗讀。
+  if (audioState.activeKey === key) {
+    stopAudio();
+    return;
+  }
 
-      const pureText = sanitizePureChineseSpeech(rawText);
-      if (!pureText) return;
+  const pureText = sanitizePureChineseSpeech(rawText);
+  if (!pureText) return;
 
-      stopEngines();
-      const myToken = audioState.playToken;
-      audioState.activeKey = key;
-      audioState.isPaused = false;
-      audioState.title = title;
-      audioState.currentText = pureText;
+  // 停止上一段，並取得這次播放的識別值。
+  stopEngines();
+  const myToken = audioState.playToken;
 
-      const sentences = splitNaturalSentences(pureText);
-      audioState.currentSnippet = sentences[0] || pureText.slice(0, 42);
-      audioState.progressPct = 5;
+  audioState.activeKey = key;
+  audioState.isPaused = false;
+  audioState.title = title;
+  audioState.currentText = pureText;
 
-      // Engine A: AI Natural Human Docent (when online & selected)
-      if (state.voiceMode === "ai" && navigator.onLine !== false) {
-        updateAudioUI(true, "✨ 正在準備自然真人中文語音...");
-        const wavUrl = await fetchGeminiTtsUrl(pureText);
-        if (myToken !== audioState.playToken) return;
+  const sentences = splitNaturalSentences(pureText);
+  audioState.currentSnippet =
+    sentences[0] || pureText.slice(0, 42);
 
-        if (wavUrl) {
-          try {
-            const audio = new Audio(wavUrl);
-            audio.playbackRate = state.speechRate || 1.0;
-            audioState.currentAudioEl = audio;
+  audioState.progressPct = 0;
 
-            const totalChars = sentences.reduce((sum, s) => sum + s.length, 0) || 1;
-            const sentenceEnds = [];
-            let acc = 0;
-            sentences.forEach(s => {
-              acc += s.length;
-              sentenceEnds.push(acc / totalChars);
-            });
-
-            audio.onplay = () => {
-              if (myToken !== audioState.playToken) return;
-              updateAudioUI(true, "✨ AI 真人自然中文導覽播放中");
-            };
-            audio.ontimeupdate = () => {
-              if (myToken !== audioState.playToken || !audio.duration) return;
-              const ratio = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
-              audioState.progressPct = Math.round(ratio * 100);
-              const idx = sentenceEnds.findIndex(end => ratio <= end);
-              const sIdx = idx === -1 ? sentences.length - 1 : idx;
-              audioState.currentSnippet = sentences[sIdx] || audioState.currentSnippet;
-              updateLiveReadingBar();
-            };
-            audio.onended = () => {
-              if (myToken !== audioState.playToken) return;
-              audioState.currentAudioEl = null;
-              audioState.activeKey = null;
-              audioState.isPaused = false;
-              audioState.progressPct = 0;
-              audioState.currentSnippet = "";
-              updateAudioUI(false);
-            };
-            audio.onerror = () => {
-              if (myToken !== audioState.playToken) return;
-              startOfflineChunkedSpeech(myToken, pureText);
-            };
-            await audio.play();
-            return;
-          } catch (e) {
-            // Seamlessly fall back to offline chunked natural speech
-          }
-        }
-      }
-
-      // Engine B: Offline Natural Chunked Local Speech
-      if (myToken === audioState.playToken) {
-        startOfflineChunkedSpeech(myToken, pureText);
-      }
-    }
+  // 不再呼叫 AI 語音服務，直接使用裝置朗讀。
+  startOfflineChunkedSpeech(myToken, pureText);
+}
 
     function startOfflineChunkedSpeech(myToken, pureText) {
       if (!("speechSynthesis" in window)) {
@@ -3570,7 +3517,7 @@
 
       audioState.offlineChunks = splitNaturalSentences(pureText);
       audioState.offlineChunkIdx = 0;
-      updateAudioUI(true, "📶 離線中文語音導覽播放中（逐句自然斷句）");
+      updateAudioUI(true, "📶 朗讀中");
 
       const speakNextChunk = () => {
         if (myToken !== audioState.playToken) return;
@@ -3851,21 +3798,24 @@
       }
     }
 
-    function setVoiceMode(mode) {
-      state.voiceMode = mode;
-      document.getElementById("voice-ai").classList.toggle("active", mode === "ai");
-      document.getElementById("voice-offline").classList.toggle("active", mode === "offline");
-      saveState();
-      showToast(mode === "ai" ? "✨ 已切為自然真人感中文導覽（沒網路時自動切換離線）" : "📶 已切為純離線本機中文導覽");
-    }
+    // function setVoiceMode(mode) {
+    //   state.voiceMode = mode;
+    //   document.getElementById("voice-ai").classList.toggle("active", mode === "ai");
+    //   document.getElementById("voice-offline").classList.toggle("active", mode === "offline");
+    //   saveState();
+    //   showToast(mode === "ai" ? "✨ 已切為自然真人感中文導覽" : "📶 已切為純離線本機中文導覽");
+    // }
 
     function updateAudioUI(isVisible, customStatus) {
       const bar = document.getElementById("audio-bar");
       bar.classList.toggle("visible", isVisible);
       document.getElementById("audio-title").textContent = audioState.title || "";
-      document.getElementById("audio-status").textContent = customStatus || (audioState.isPaused
-        ? "⏸ 語音導覽已暫停"
-        : "🔊 純中文自然導覽播放中");
+      document.getElementById("audio-status").textContent =
+		  customStatus || (
+		    audioState.isPaused
+		      ? "⏸ 朗讀已暫停"
+		      : "🔊 朗讀中"
+		  );
       document.getElementById("btn-audio-pause").textContent = audioState.isPaused ? "▶ 繼續" : "⏸ 暫停";
       document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
       updateLiveReadingBar();
@@ -4173,7 +4123,7 @@
       stop.artworks.forEach(art => {
         const cleanShort = art.name
           .replace(/^圓形大廳眾神[①-⑧]：|^希臘十字廳[①-③]：|^第[1-4]室/g, "")
-          .replace(/（[^）]*）/g, "")
+          .replace(/\([^)]*\)|（[^）]*）/g, "")
           .replace(/[《》〈〉]/g, "")
           .trim();
         slides.push({
@@ -4611,11 +4561,13 @@
        ============================================================ */
     window.onload = function () {
       loadState();
+		// 覆蓋裝置之前儲存的 AI 模式設定。
+		state.voiceMode = "offline";
       setTextScale(state.textScale || 1);
       document.getElementById("mode-compact").classList.toggle("active", state.readingMode === "compact");
       document.getElementById("mode-full").classList.toggle("active", state.readingMode === "full");
-      document.getElementById("voice-ai").classList.toggle("active", state.voiceMode !== "offline");
-      document.getElementById("voice-offline").classList.toggle("active", state.voiceMode === "offline");
+      // document.getElementById("voice-ai").classList.toggle("active", state.voiceMode !== "offline");
+      // document.getElementById("voice-offline").classList.toggle("active", state.voiceMode === "offline");
       document.querySelectorAll(".route-btn").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-route") === state.route);
       });
