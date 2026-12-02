@@ -3881,7 +3881,7 @@
               <!-- Visual Recognition Photo + Offline SVG Switcher (Pure Text Caption, No Voice Button) -->
               <div class="visual-box">
                 <div class="visual-topbar">
-                  <span>📷 走對確認圖（點圖片可全螢幕放大，左右滑看各站實景）</span>
+                  <span>📷 走對確認圖</span>
                   <div class="visual-toggle-group">
                     <button class="v-chip ${!useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'photo')">現場實景照</button>
                     <button class="v-chip ${useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'svg')">離線手繪辨識圖</button>
@@ -3900,7 +3900,8 @@
                 <div class="visual-caption">
                   <div style="flex:1;min-width:200px;">
                     <div>${stop.photoCaption}</div>
-                    <div style="margin-top:4px;"><span class="visual-check-pill">✓ ${stop.checkLandmark}</span></div>
+                    //  刪掉這行文字: 看到這畫面就對了……
+					// <div style="margin-top:4px;"><span class="visual-check-pill">✓ ${stop.checkLandmark}</span></div> 
                   </div>
                 </div>
               </div>
@@ -4216,7 +4217,8 @@
       const slides = STOPS_DATA.map(s => ({
         url: s.photoUrl,
         title: `${s.num}. ${s.title} — 實景對照`,
-        caption: `📷 照片說明：${s.photoCaption}｜✓ ${s.checkLandmark}`
+        // caption: `📷 照片說明：${s.photoCaption}｜✓ ${s.checkLandmark}`
+		caption: `${s.photoCaption}`
       }));
       const startIdx = STOPS_DATA.findIndex(s => s.id === stopId);
       openLightboxWithSlides(slides, startIdx >= 0 ? startIdx : 0);
