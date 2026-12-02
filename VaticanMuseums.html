@@ -2121,7 +2121,7 @@
           <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 12 站實景</button>
           <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🎨 必看名作圖鑑</button>
           <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 義中指標速查表</button>
-          <!-- <button class="tab-btn" id="tab-tips" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button> -->
+          <button class="tab-btn" id="tab-tips" style="display: none;" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button>
         </div>
 
         <!-- Panel 1: 12-Stop Guide -->
@@ -4429,8 +4429,8 @@
       state.activeTab = tabName;
       saveState();
       ["guide", "artworks", "signs", "tips"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("active", t === tabName);
-        document.getElementById(`panel-${t}`).classList.toggle("panel-hidden", t !== tabName);
+        document.getElementById(`tab-${t}`)?.classList.toggle("active", t === tabName);
+        document.getElementById(`panel-${t}`)?.classList.toggle("panel-hidden", t !== tabName);
       });
       syncReadingHighlight();
     }
