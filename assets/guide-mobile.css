@@ -384,7 +384,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   .lightbox-close { min-height: 40px; padding: 6px 14px; font-size: 14px; }
   .lightbox-nav { width: 44px; height: 44px; }
 
-  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 32px); }
+  .toast { max-width: calc(100vw - 32px); }
 }
 
 @media (max-width: 640px) {
