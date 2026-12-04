@@ -1,0 +1,3774 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>威尼斯總督宮（Palazzo Ducale）實景導覽</title>
+  <style>
+    /* ============================================================
+       Design Tokens & Venetian Istrian Stone / Crimson & Gold Theme
+       ============================================================ */
+    :root {
+      --bg: #f5efe6;
+      --surface: #fffdf9;
+      --surface-soft: #faf4ea;
+      --ink: #231c17;
+      --ink-muted: #5c5046;
+      --crimson: #8b261d;
+      --crimson-dark: #611711;
+      --gold: #c48c2c;
+      --gold-light: #f8ebd0;
+      --forest: #245c43;
+      --forest-light: #e5f3ec;
+      --blue: #234c78;
+      --blue-light: #e7f0fa;
+      --warn-bg: #fff3df;
+      --warn-border: #d9822b;
+      --danger-bg: #fdecec;
+      --danger-border: #c53030;
+      --border: #e2d4be;
+      --shadow: 0 6px 20px rgba(45, 30, 18, 0.07);
+      --radius: 14px;
+      --text-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 116px 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       Header Hero (Compact & High-Contrast for On-Site Reading)
+       ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, #4e1510 0%, #8b261d 55%, #a63429 100%);
+      color: #fffaf0;
+      padding: 18px 16px 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(20px, 4vw, 28px);
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: calc(13.8px * var(--text-scale));
+      color: #f7e9d4;
+      max-width: 820px;
+    }
+
+    .hero-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-stat {
+      background: rgba(25, 10, 12, 0.32);
+      border: 1px solid rgba(246, 217, 146, 0.4);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff5df;
+    }
+
+    .btn-hero {
+      background: var(--gold);
+      color: #241606;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffaf0;
+      border: 1px solid rgba(255, 240, 210, 0.45);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       Container & Toolbar
+       ============================================================ */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .reading-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .tool-chip {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-chip.active {
+      background: var(--crimson);
+      color: #fffaf0;
+      border-color: var(--crimson);
+    }
+
+    /* Route Selector */
+    .route-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .route-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .route-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(45, 30, 18, 0.04);
+    }
+
+    .route-btn.active {
+      background: linear-gradient(180deg, #fffcf5 0%, #f9edd3 100%);
+      border-color: var(--crimson);
+    }
+
+    .route-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .route-time {
+      font-size: 11px;
+      background: var(--gold-light);
+      color: #744d0e;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .route-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Main 2-column Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .main-grid > * { min-width: 0; }
+
+    @media (max-width: 940px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ============================================================
+       Left Interactive SVG Map
+       ============================================================ */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+    }
+
+    @media (max-width: 940px) {
+      .map-card {
+        position: static;
+      }
+    }
+
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .map-head h2 {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--crimson);
+    }
+
+    .quick-jump {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .svg-map-wrap {
+      background: #f8f2e6;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+    }
+
+    .svg-map-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+
+    .map-node.inactive-route {
+      opacity: 0.35;
+    }
+
+    .map-node.active-node circle.node-dot {
+      fill: #c48c2c !important;
+      stroke: #4e1510 !important;
+      stroke-width: 3.5 !important;
+    }
+
+    .map-node.visited-node circle.node-dot {
+      fill: #245c43;
+    }
+
+    .map-legend {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .map-mini-tip {
+      margin-top: 8px;
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #5b3406;
+    }
+
+    /* ============================================================
+       Right Panel Tabs & Cards
+       ============================================================ */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      flex: 1 1 120px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fffaf0;
+      border-color: var(--crimson);
+    }
+
+    .panel-hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       Stop Cards (Glance-Friendly Concise Design)
+       ============================================================ */
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stop-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 14px;
+    }
+
+    .stop-card.active-card {
+      border-color: var(--crimson);
+    }
+
+    .stop-card.skipped-route {
+      opacity: 0.68;
+      border-style: dashed;
+    }
+
+    .stop-head {
+      padding: 12px 14px;
+      background: linear-gradient(90deg, #fffdf9 0%, #faf2e2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stop-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .stop-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #fffaf0;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stop-card.visited .stop-num {
+      background: var(--forest);
+    }
+
+    .stop-title-block {
+      min-width: 0;
+    }
+
+    .stop-title {
+      font-size: calc(16px * var(--text-scale));
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.28;
+    }
+
+    .stop-it-sub {
+      font-size: calc(12px * var(--text-scale));
+      color: var(--ink-muted);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .floor-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .route-skip-tag {
+      background: #efe7da;
+      color: #6b5a45;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .head-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-speak {
+      background: var(--gold-light);
+      color: #694104;
+      border: 1.5px solid #dfb668;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-speak.speaking,
+    .btn-art-speak.speaking {
+      background: var(--crimson) !important;
+      color: #fff !important;
+      border-color: var(--crimson) !important;
+      animation: pulseSpeak 1.4s infinite;
+    }
+
+    @keyframes pulseSpeak {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 38, 29, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(139, 38, 29, 0); }
+    }
+
+    .toggle-chevron {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(139, 38, 29, 0.08);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform 0.2s;
+    }
+
+    .stop-card.collapsed .toggle-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .stop-card.collapsed .stop-body {
+      display: none;
+    }
+
+    .stop-body {
+      padding: 13px 14px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* ============================================================
+       3-Second Glance Bullet Box
+       ============================================================ */
+    .glance-box {
+      background: linear-gradient(180deg, #fffdf8 0%, #fcf4e3 100%);
+      border: 2px solid #dfba70;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .glance-list {
+      margin: 4px 0 0 0;
+      padding-left: 19px;
+      font-size: calc(14.5px * var(--text-scale));
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .glance-list li {
+      margin-bottom: 4px;
+    }
+
+    .glance-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Visual Verification Box */
+    .visual-box {
+      background: #efe6d6;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .visual-topbar {
+      padding: 7px 11px;
+      background: #2b211b;
+      color: #f8e9cb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .visual-toggle-group {
+      display: flex;
+      gap: 5px;
+    }
+
+    .v-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff4dd;
+      border: 1px solid rgba(223, 198, 144, 0.4);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v-chip.active {
+      background: var(--gold);
+      color: #241606;
+      border-color: var(--gold);
+    }
+
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #efe6d6;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .visual-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    .visual-svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #f5efe3;
+      padding: 6px;
+    }
+
+    .visual-stage.use-svg {
+      cursor: default;
+    }
+
+    .visual-stage.use-svg img {
+      display: none;
+    }
+
+    .visual-stage.use-svg .visual-svg-fallback {
+      display: flex;
+    }
+
+    .visual-caption {
+      padding: 8px 11px;
+      background: #241c17;
+      color: #eadbc2;
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    /* Info Blocks */
+    .info-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: calc(13.5px * var(--text-scale));
+    }
+
+    .info-label {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .section-head-row .info-label {
+      margin-bottom: 0;
+    }
+
+    /* Active Reading Highlight */
+    [data-speech-block] {
+      position: relative;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      scroll-margin-top: 22px;
+    }
+
+    .speaking-active {
+      background: #fff7df !important;
+      border-color: var(--crimson) !important;
+      box-shadow: 0 0 0 3px rgba(196, 140, 44, 0.36), 0 6px 16px rgba(139, 38, 29, 0.14) !important;
+    }
+
+    .stop-card.speaking-active {
+      background: var(--surface) !important;
+    }
+
+    .now-reading-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--crimson);
+      color: #fffaf0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .now-reading-badge.paused {
+      background: #875c15;
+    }
+
+    .reading-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .reading-eq i {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      background: #ffe194;
+      border-radius: 2px;
+      animation: eqBounce 0.75s ease-in-out infinite;
+    }
+
+    .reading-eq i:nth-child(2) { animation-delay: 0.2s; }
+    .reading-eq i:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    .sign-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .sign-chip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1.5px solid #d5c1a0;
+      border-left: 4px solid var(--crimson);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: calc(12.5px * var(--text-scale));
+    }
+
+    .sign-it {
+      font-weight: 900;
+      color: var(--crimson-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sign-zh {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: calc(13px * var(--text-scale));
+      color: #5b3104;
+    }
+
+    .danger-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: calc(13px * var(--text-scale));
+      color: #721313;
+    }
+
+    /* Optional Expandable Background */
+    .deep-story-box {
+      background: #fdf9f0;
+      border: 1.5px solid #e4d2b2;
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .deep-story-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .story-para {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid #eadcc4;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 7px;
+      font-size: calc(13.5px * var(--text-scale));
+    }
+
+    .story-para-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .btn-expand-text {
+      margin-top: 7px;
+      background: transparent;
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Compact Horizontal Mini-Thumb Strip */
+    .art-strip-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      background: #f5ede0;
+      border: 1.5px solid #e1d0b5;
+      border-radius: 11px;
+      padding: 6px;
+    }
+
+    .art-strip-track {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .art-strip-thumb {
+      width: 90px;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1.5px solid #d9c7aa;
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: zoom-in;
+      text-align: center;
+    }
+
+    .art-strip-img-box {
+      width: 100%;
+      height: 62px;
+      background: #efe6d6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-strip-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-strip-img-box.use-svg img { display: none; }
+    .art-strip-img-box.use-svg .art-thumb-fallback { display: flex; }
+
+    .art-strip-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 3px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Landmarks / Highlights List */
+    .art-section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .art-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .art-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .art-item.checked {
+      background: var(--forest-light);
+      border-color: #93c8ae;
+    }
+
+    .art-thumb-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #efe6d6;
+      border: 1.5px solid #d9c7aa;
+      cursor: zoom-in;
+    }
+
+    .art-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #f5efe3;
+    }
+
+    .art-thumb-wrap.use-svg {
+      cursor: default;
+    }
+
+    .art-thumb-wrap.use-svg img,
+    .art-thumb-wrap.use-svg .art-zoom-badge {
+      display: none;
+    }
+
+    .art-thumb-wrap.use-svg .art-thumb-fallback {
+      display: flex;
+    }
+
+    .art-zoom-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(24, 16, 14, 0.8);
+      color: #ffefd0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .art-checkbox {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .art-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .art-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .art-name {
+      font-size: calc(14px * var(--text-scale));
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .art-meta {
+      font-size: calc(11.5px * var(--text-scale));
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .art-tip {
+      font-size: calc(13px * var(--text-scale));
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .btn-art-speak {
+      background: var(--gold-light);
+      color: #694104;
+      border: 1.5px solid #dfb668;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stop-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-visited {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-visited.done {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .btn-next-stop {
+      background: var(--crimson);
+      color: #fffaf0;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       Gallery & Signs Panels
+       ============================================================ */
+    .card-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .gallery-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .art-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card.checked {
+      background: var(--forest-light);
+      border-color: #93c8ae;
+    }
+
+    .gallery-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efe6d6;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-img-wrap.use-svg {
+      cursor: default;
+    }
+
+    .gallery-img-wrap.use-svg img,
+    .gallery-img-wrap.use-svg .art-zoom-badge {
+      display: none;
+    }
+
+    .gallery-img-wrap.use-svg .art-thumb-fallback {
+      display: flex;
+    }
+
+    .gallery-stop-pill {
+      position: absolute;
+      left: 7px;
+      top: 7px;
+      background: rgba(139, 38, 29, 0.9);
+      color: #ffefd0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .gallery-card-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .gallery-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .gallery-card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-jump-stop {
+      background: var(--surface-soft);
+      color: var(--crimson);
+      border: 1.5px solid #d9c5a3;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 9px;
+    }
+
+    .sign-ref-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+
+    .sign-ref-card.cat-facility { border-left-color: var(--blue); }
+    .sign-ref-card.cat-art { border-left-color: var(--gold); }
+    .sign-ref-card.cat-warn { border-left-color: var(--danger-border); background: #fff7f7; }
+
+    .sign-ref-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sign-ref-it {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--crimson-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sign-ref-zh {
+      font-size: calc(13.5px * var(--text-scale));
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .sign-ref-note {
+      font-size: calc(12px * var(--text-scale));
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* ============================================================
+       Floating Audio Control Bar
+       ============================================================ */
+    .audio-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%) translateY(140%);
+      width: min(96vw, 840px);
+      background: linear-gradient(135deg, #2b1317 0%, #4e1510 100%);
+      color: #fffaf0;
+      border: 2px solid var(--gold);
+      border-radius: 15px;
+      padding: 9px 12px;
+      box-shadow: 0 12px 30px rgba(24, 10, 12, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 950;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .audio-bar.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .audio-meta {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .audio-status {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f8d88a;
+    }
+
+    .audio-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-snippet {
+      font-size: 11.5px;
+      color: #f3e0c2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .audio-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .audio-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #e0a938, #ffe194);
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .a-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffaf0;
+      border: 1px solid rgba(248, 216, 138, 0.45);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .a-locate {
+      background: var(--gold);
+      color: #241606;
+      border-color: var(--gold);
+    }
+
+    .a-stop {
+      background: #b92b2b;
+      border-color: #e26b6b;
+    }
+
+    /* ============================================================
+       Lightbox Modal
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 9, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      width: min(98vw, 940px);
+      max-height: 94vh;
+      background: #1c1512;
+      border: 1.5px solid var(--gold);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-head {
+      padding: 9px 12px;
+      background: #281e19;
+      color: #fff6e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lightbox-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .lightbox-counter {
+      background: var(--gold);
+      color: #241606;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      max-height: 62vh;
+      background: #0d0a09;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 50px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(246, 213, 139, 0.65);
+      background: rgba(24, 15, 13, 0.72);
+      color: #fff6e0;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .lightbox-nav.prev { left: 10px; }
+    .lightbox-nav.next { right: 10px; }
+    .lightbox-nav.hidden-nav { display: none; }
+
+    .lightbox-caption {
+      padding: 9px 12px;
+      background: #231a16;
+      color: #f1e3cc;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .lightbox-filmstrip {
+      display: flex;
+      gap: 6px;
+      padding: 7px 10px;
+      background: #15100e;
+      overflow-x: auto;
+    }
+
+    .lightbox-filmstrip.hidden-strip { display: none; }
+
+    .film-thumb {
+      width: 54px;
+      height: 40px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #221b18;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.58;
+    }
+
+    .film-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-thumb.active {
+      border-color: var(--gold);
+      opacity: 1;
+    }
+
+    .toast {
+      position: fixed;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #231618;
+      color: #fff5df;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 1200;
+      opacity: 0;
+      visibility: hidden;
+      transition: top 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      top: 14px;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .reading-toolbar, .route-selector, .view-tabs, .audio-bar, .lightbox,
+      .btn-hero, .btn-hero-ghost, .btn-speak, .btn-art-speak,
+      .btn-expand-text, .btn-next-stop, .visual-toggle-group { display: none !important; }
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+      .stop-card.collapsed .stop-body { display: flex !important; }
+      .panel-hidden { display: block !important; margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================================
+       HERO HEADER
+       ============================================================ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>🦁 威尼斯總督宮（Palazzo Ducale）</h1>
+      <div class="hero-actions">
+        <span class="hero-stat" id="visited-badge">📍 已走完站點：0 / 10</span>
+        <span class="hero-stat" id="progress-badge">🏛️ 必看亮點打卡：0 / 17</span>
+        <button class="btn-hero" id="btn-bundle-offline" onclick="downloadEmbeddedOfflineHtml()">📥 下載完全離線單檔（含實景圖）</button>
+        <button class="btn-hero" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+        <button class="btn-hero-ghost" id="btn-reset" onclick="confirmResetProgress()">↺ 重設打勾</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main class="container">
+    <!-- Toolbar -->
+    <section class="reading-toolbar" aria-label="閱讀與語音設定">
+      <div class="toolbar-group">
+        <span>🔤 字體：</span>
+        <button class="tool-chip" data-scale="0.95" onclick="setTextScale(0.95)">A清楚</button>
+        <button class="tool-chip active" data-scale="1.05" onclick="setTextScale(1.05)">A+ 大字</button>
+        <button class="tool-chip" data-scale="1.2" onclick="setTextScale(1.2)">A++ 護眼</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span>📖 展開：</span>
+        <button class="tool-chip active" id="mode-compact" onclick="setReadingMode('compact')">精簡摺疊</button>
+        <button class="tool-chip" id="mode-full" onclick="setReadingMode('full')">全部攤開細讀</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="tool-chip active" style="cursor:default;">🎙️ 中文語音</span>
+      </div>
+    </section>
+
+    <!-- 3 Route Plans (Full -> Classic [Default] -> Fast) -->
+    <section class="route-selector" aria-label="參觀路線切換">
+      <button class="route-btn" data-route="full" onclick="setRoute('full')">
+        <div class="route-title"><span>👑 完整深度版（全 10 站）</span><span class="route-time">約 2.5～3 小時</span></div>
+        <div class="route-desc">含需額外預約官方導覽團才能進入的「06 秘密行程（鉛屋監獄與刑訊室）」。</div>
+      </button>
+      <button class="route-btn active" data-route="classic" onclick="setRoute('classic')">
+        <div class="route-title"><span>⭐ 精華順路版（預設・9 站）</span><span class="route-time">約 1.5～2 小時</span></div>
+        <div class="route-desc">一般門票即可走完，略過需特別票的 06 秘密行程，其餘 9 站依館內單向動線走完。</div>
+      </button>
+      <button class="route-btn" data-route="fast" onclick="setRoute('fast')">
+        <div class="route-title"><span>⚡ 核心重點版（5 站）</span><span class="route-time">約 50～60 分鐘</span></div>
+        <div class="route-desc">只看核心 5 站：02 巨人與黃金階梯 ➔ 03 四門與候見廳 ➔ 05 十人議會與獅子口 ➔ 08 大議會廳 ➔ 09 嘆息橋與新監獄。</div>
+      </button>
+    </section>
+
+    <!-- Main 2-Column Interactive Grid -->
+    <div class="main-grid">
+      <!-- LEFT: Interactive Offline SVG Map -->
+      <aside class="map-card">
+        <div class="map-head">
+          <h2>🗺️ 總督宮三層動線圖</h2>
+          <span style="font-size:11.5px;color:var(--ink-muted);font-weight:700;">點圓圈直達站點</span>
+        </div>
+
+        <select id="quick-jump" class="quick-jump" onchange="selectStop(Number(this.value))" aria-label="快速跳轉站點">
+          <option value="1">01. 入口（小麥門）、哥德立面與中庭</option>
+          <option value="2">02. 巨人階梯與黃金階梯</option>
+          <option value="3">03. 四門廳與候見廳</option>
+          <option value="4">04. 議事廳與元老院廳</option>
+          <option value="5">05. 十人議會廳、指南針廳與「獅子口」</option>
+          <option value="6">06. 秘密行程區：刑訊室、鉛屋監獄與卡薩諾瓦</option>
+          <option value="7">07. 兵器庫</option>
+          <option value="8">08. 大議會廳</option>
+          <option value="9">09. 投票廳、嘆息橋與新監獄</option>
+          <option value="10">10. 總督府公寓與文件門出口</option>
+        </select>
+
+        <div class="svg-map-wrap">
+          <svg viewBox="0 0 360 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="威尼斯總督宮三層參觀動線圖">
+            <!-- Zone 1: Courtyard & Ground Floor (1F) -->
+            <rect x="8" y="8" width="344" height="146" rx="12" fill="#f7e8e3" stroke="#d8b5ab" stroke-width="1.5"/>
+            <text x="18" y="26" fill="#8b261d" font-size="11.5" font-weight="900">區塊一：中庭與底層（1F・入口／出口）</text>
+
+            <!-- Zone 2: 3F Councils & Secret Chambers -->
+            <rect x="8" y="164" width="344" height="196" rx="12" fill="#efe6d5" stroke="#d4c2a3" stroke-width="1.5"/>
+            <text x="18" y="182" fill="#6b440e" font-size="11.5" font-weight="900">區塊二：3 樓議事與密審核心（Piano delle Logge / 3F）</text>
+
+            <!-- Zone 3: 2F Great Hall, Armory & Prisons -->
+            <rect x="8" y="370" width="344" height="132" rx="12" fill="#e6f2eb" stroke="#b0d1be" stroke-width="1.5"/>
+            <text x="18" y="388" fill="#245c43" font-size="11.5" font-weight="900">區塊三：2 樓大廳、兵器與監獄（2F ➔ 過橋）</text>
+
+            <!-- Main Route Path: 01 -> 02 -> 03 -> 04 -> 05 -> 07 -> 08 -> 09 -> 10 -->
+            <path d="M 68 78 L 180 78 L 180 144 L 68 144 L 68 220 L 180 220 L 292 220 L 292 356 L 68 356 L 68 434 L 180 434 L 292 434" stroke="#8b261d" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+
+            <!-- Branch to 06 Secret Itineraries (Dashed Gold) -->
+            <path d="M 292 220 L 292 298 L 180 298" stroke="#c48c2c" stroke-width="2.4" stroke-dasharray="4 4" fill="none" stroke-linejoin="round"/>
+            <text x="236" y="291" text-anchor="middle" fill="#875c15" font-size="9.5" font-weight="800">預約團分支</text>
+
+            <!-- Return path from 09 New Prisons back to 10 Courtyard Exit (Dashed Forest) -->
+            <path d="M 292 434 L 334 434 L 334 78 L 292 78" stroke="#245c43" stroke-width="2.4" stroke-dasharray="5 4" fill="none" stroke-linejoin="round"/>
+            <text x="326" y="266" text-anchor="end" fill="#245c43" font-size="9.5" font-weight="800" transform="rotate(-90 326 266)">過橋繞回中庭離場</text>
+
+            <!-- Nodes: Zone 1 (1F) -->
+            <g class="map-node" data-stop="1" onclick="selectStop(1)">
+              <circle class="node-dot" cx="68" cy="78" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="68" y="82" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">01</text>
+              <text x="68" y="106" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">入口與中庭</text>
+            </g>
+
+            <g class="map-node" data-stop="2" onclick="selectStop(2)">
+              <circle class="node-dot" cx="180" cy="78" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="180" y="82" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">02</text>
+              <text x="180" y="106" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">巨人/黃金階梯</text>
+            </g>
+
+            <g class="map-node" data-stop="10" onclick="selectStop(10)">
+              <circle class="node-dot" cx="292" cy="78" r="16" fill="#245c43" stroke="#f6d58b" stroke-width="3"/>
+              <text x="292" y="82" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">10</text>
+              <text x="292" y="106" text-anchor="middle" fill="#245c43" font-size="10.5" font-weight="900">工程館/文件門</text>
+            </g>
+
+            <!-- Nodes: Zone 2 (3F) -->
+            <g class="map-node" data-stop="3" onclick="selectStop(3)">
+              <circle class="node-dot" cx="68" cy="220" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="68" y="224" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">03</text>
+              <text x="68" y="248" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">四門與候見廳</text>
+            </g>
+
+            <g class="map-node" data-stop="4" onclick="selectStop(4)">
+              <circle class="node-dot" cx="180" cy="220" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="180" y="224" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">04</text>
+              <text x="180" y="248" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">議事/元老院廳</text>
+            </g>
+
+            <g class="map-node" data-stop="5" onclick="selectStop(5)">
+              <circle class="node-dot" cx="292" cy="220" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="292" y="224" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">05</text>
+              <text x="292" y="248" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">十人議會/獅子口</text>
+            </g>
+
+            <g class="map-node" data-stop="6" onclick="selectStop(6)">
+              <circle class="node-dot" cx="180" cy="298" r="15" fill="#c48c2c" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="180" y="302" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">06</text>
+              <text x="180" y="326" text-anchor="middle" fill="#6b440e" font-size="10.5" font-weight="800">秘密行程：鉛屋監獄</text>
+            </g>
+
+            <!-- Nodes: Zone 3 (2F & Bridge) -->
+            <g class="map-node" data-stop="7" onclick="selectStop(7)">
+              <circle class="node-dot" cx="68" cy="434" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="68" y="438" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">07</text>
+              <text x="68" y="462" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">兵器庫</text>
+            </g>
+
+            <g class="map-node" data-stop="8" onclick="selectStop(8)">
+              <circle class="node-dot" cx="180" cy="434" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="180" y="438" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">08</text>
+              <text x="180" y="462" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">大議會廳</text>
+            </g>
+
+            <g class="map-node" data-stop="9" onclick="selectStop(9)">
+              <circle class="node-dot" cx="292" cy="434" r="15" fill="#245c43" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="292" y="438" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">09</text>
+              <text x="292" y="462" text-anchor="middle" fill="#245c43" font-size="10.5" font-weight="800">投票廳/嘆息橋/監獄</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot" style="background:#8b261d"></span>主線必走</span>
+          <span class="legend-item"><span class="dot" style="background:#c48c2c"></span>特別票區 / 當前站</span>
+          <span class="legend-item"><span class="dot" style="background:#245c43"></span>過橋與出口 / 已完成</span>
+        </div>
+
+        <div class="map-mini-tip">
+          <strong>⚠️ 參觀動線與票務提醒：</strong><br>
+          ① 總督宮館內為單向動線，走過嘆息橋進入新監獄後會繞回中庭離場，大議會廳請看仔細再往下走。<br>
+          ② 一般門票為聖馬可廣場博物館聯票，同票可進科雷爾博物館、考古博物館與馬爾恰納圖書館（各館限進一次）。
+        </div>
+      </aside>
+
+      <!-- RIGHT: Tabs + Panels -->
+      <section>
+        <div class="view-tabs" role="tablist">
+          <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 實景與語音</button>
+          <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🏛️ 圖鑑</button>
+          <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 義中指標速查</button>
+        </div>
+
+        <!-- Panel 1: 10-Stop Guide -->
+        <div id="panel-guide" class="stops-list"></div>
+
+        <!-- Panel 2: Landmarks Gallery -->
+        <div id="panel-artworks" class="card-panel panel-hidden">
+          <h2 style="margin:0 0 6px 0;font-size:16.5px;color:var(--crimson);">🏛️ 總督宮必看作品與建築亮點圖鑑</h2>
+          <p style="margin:0 0 10px 0;font-size:12.5px;color:var(--ink-muted);">點圖片全螢幕放大（可左右滑動切換），打勾紀錄看過的項目，或點 <strong>🔊 聽重點</strong>。</p>
+          <input type="text" id="art-search" class="search-input" placeholder="🔍 搜尋作品或空間（例如：天堂、獅子口、黃金階梯、嘆息橋、歐羅巴、黑布）..." oninput="renderArtworkGallery()" />
+          <div class="gallery-filter-bar">
+            <button class="tool-chip active" id="art-filter-all" onclick="setArtFilter('all')">全部亮點</button>
+            <button class="tool-chip" id="art-filter-republic" onclick="setArtFilter('republic')">🏛️ 威尼斯權力核心</button>
+            <button class="tool-chip" id="art-filter-todo" onclick="setArtFilter('todo')">⬜ 還沒看過</button>
+            <button class="tool-chip" id="art-filter-done" onclick="setArtFilter('done')">✅ 已打卡看完</button>
+          </div>
+          <div id="art-gallery-grid" class="art-gallery-grid"></div>
+        </div>
+
+        <!-- Panel 3: Italian -> Chinese Signs -->
+        <div id="panel-signs" class="card-panel panel-hidden">
+          <h2 style="margin:0 0 6px 0;font-size:16.5px;color:var(--crimson);">🪧 現場抬頭指標・義大利文 ➔ 中文速查</h2>
+          <p style="margin:0 0 10px 0;font-size:12.5px;color:var(--ink-muted);">館內廳室名稱與設施指標皆以義大利文標示，可直接搜尋對照。</p>
+          <input type="text" id="sign-search" class="search-input" placeholder="🔍 搜尋義大利文或中文（例如：Scala、Dieci、Bocca、Sospiri、Bagni）..." oninput="renderSigns()" />
+          <div id="sign-grid" class="sign-grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FLOATING AUDIO CONTROL BAR
+       ============================================================ -->
+  <div class="audio-bar" id="audio-bar" role="region" aria-label="語音導覽控制器">
+    <div class="audio-meta">
+      <div class="audio-status" id="audio-status">🔊 純中文自然導覽播放中</div>
+      <div class="audio-title" id="audio-title">第 01 站</div>
+      <div class="audio-snippet" id="audio-snippet">準備朗讀中...</div>
+      <div class="audio-progress-track">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+    </div>
+    <div class="audio-controls">
+      <button class="a-btn a-locate" onclick="scrollToActiveSpeechBlock()">📍 跳到這段</button>
+      <button class="a-btn" id="btn-audio-speed" onclick="cycleSpeechRate()">1.0x</button>
+      <button class="a-btn" id="btn-audio-pause" onclick="togglePauseAudio()">⏸ 暫停</button>
+      <button class="a-btn a-stop" onclick="stopAudio()">⏹ 停止</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       IMAGE LIGHTBOX MODAL
+       ============================================================ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-head">
+        <div class="lightbox-head-left">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <span id="lightbox-title">實景放大檢視</span>
+        </div>
+        <button class="lightbox-close" onclick="closeLightbox()">✕ 關閉</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button class="lightbox-nav prev" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="上一張">❮</button>
+        <img id="lightbox-img" class="lightbox-img" alt="放大實景圖" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'lightbox')" />
+        <button class="lightbox-nav next" id="lightbox-next" onclick="stepLightbox(1)" aria-label="下一張">❯</button>
+      </div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-filmstrip" id="lightbox-filmstrip"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       1. Concise 10-Stop Data with Canonical Verified Wikimedia URLs
+       ============================================================ */
+    const STOPS_DATA = [
+      {
+        id: 1,
+        num: "01",
+        title: "入口（小麥門）、哥德立面與中庭",
+        it: "Porta del Frumento & Cortile（1 樓入口與中庭）",
+        floor: "1 樓入口層（面向瀉湖南側進場）",
+        routes: ["classic", "full"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale,_Cortile.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale_12.JPG?width=900"
+        ],
+        photoCaption: "穿過小麥門後進入的總督宮中庭，中央可見兩口 16 世紀青銅水井，正前方東側為巨人階梯。",
+        glancePoints: [
+          "入口位於面向瀉湖的南側「小麥門（Porta del Frumento）」，非聖馬可教堂旁的文件門。",
+          "進場前先看面對小廣場立面二樓外廊第 9、10 根粉紅色大理石柱（其餘為白色），該處為古代公開宣讀死刑判決的位置。",
+          "進入中庭後可先使用 1 樓洗手間與寄物處；中庭中央有兩口 16 世紀青銅水井。"
+        ],
+        deepStory: "總督宮在歷史上同時兼具三種機能：威尼斯總督官邸、共和國政府與議會所在地，以及最高法院與監獄。現存外觀成形於 14 至 15 世紀，建築結構採「上重下輕」設計：下方為兩層通透的哥德式拱廊，上方則是粉白雙色大理石砌成的厚實牆面。\n\n中庭中央的兩口青銅水井屬於威尼斯傳統蓄水系統。由於潟湖島嶼缺乏天然淡水河，中庭地下其實鋪設了多層砂石，用來過濾屋頂收集的雨水再匯入中央井底，供宮內人員與市民取用。",
+        signs: [
+          { it: "Porta del Frumento", zh: "小麥門・遊客入口" },
+          { it: "Guardaroba", zh: "免費寄物處" },
+          { it: "Biglietteria", zh: "售票與換票處" },
+          { it: "Bagni", zh: "洗手間（中庭左側）" }
+        ],
+        warningType: "warn",
+        warning: "🎒 中型背包可免費寄物，館內多數展廳禁止使用閃光燈。",
+        artworks: [
+          {
+            id: "art-ducale-facade",
+            name: "總督宮粉白格立面與兩根粉紅石柱",
+            itName: "Facciata Gotica（14–15 世紀・南側與西側外牆）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale_12.JPG?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "作為中世紀哥德式建築代表，汲取拜占庭東方建築為靈感，以文藝復興與後期矯飾主義為裝飾。面對小廣場立面第 9、10 根粉紅柱之間是死刑宣判處。"
+          },
+		  {
+            id: "art-ducale-facade2",
+            name: "《亞當與夏娃的墮落》",
+            itName: "西南側",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_d5fc47467a9b48d7ada544d858bba883~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_d5fc47467a9b48d7ada544d858bba883~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "描繪《聖經》中亞當與夏娃在伊甸園受蛇誘惑、嘗禁果的故事，中間以無花果樹與枝葉分隔兩人，並以葉片遮掩身體。"
+          },
+		  {
+            id: "art-ducale-facade3",
+            name: "上方的大天使米迦勒",
+            itName: "亞當與夏娃上方",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_d8ec2b1370c94d7686c9c8b69daf3ab4~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_d8ec2b1370c94d7686c9c8b69daf3ab4~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "銘文寫著：「用劍保護好人，並懲罰壞人的罪行」，作為上帝公義的擁護者，按公義將亞當與夏娃驅逐出伊甸園。"
+          },
+		  {
+            id: "art-ducale-facade4",
+            name: "《挪亞之醉》",
+            itName: "麥桿橋（Ponte della Paglia）轉角處",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_25b7b495f3c4425faf5e7360458518f8~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_25b7b495f3c4425faf5e7360458518f8~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "故事經過： 挪亞喝醉酒在帳篷裡沒穿衣服。二兒子「含」看到後不但沒遮掩，還跑出去嘲笑宣揚；另外兩個兒子「閃」和「雅弗」則低頭倒退走進去，背對著幫父親蓋上衣服，維護父親的尊嚴。詛咒的隱藏真相： 挪亞酒醒後，氣得詛咒「含」的兒子「迦南」世世代代當奴僕。學者指出，古猶太語中的「看見父親下體」其實是「與母親（挪亞之妻）亂倫」的委婉說法，而「迦南」正是兩人生下的私生子，所以詛咒才會直接落在他身上。雕塑寓意： 威尼斯總督宮把這個故事刻在建築上，是為了警告官員與市民：要敬重權威與長輩、守住道德底線，否則就會受到嚴厲懲罰。"
+			},
+			{
+            id: "art-ducale-facade5",
+            name: "大天使拉斐爾和托比亞",
+            itName: "上方雕塑",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_371d8b98bd57471bb8b6f4fc277706fd~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_371d8b98bd57471bb8b6f4fc277706fd~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "祈求大天使拉斐爾帶來風浪平息。"
+          },
+		  {
+            id: "art-ducale-facade6",
+            name: "兩個立柱",
+            itName: "聖馬可小廣場",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_1ca7e7122fb54bfc9bdd5ef9a76eadf7~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_1ca7e7122fb54bfc9bdd5ef9a76eadf7~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "威尼斯的官方迎賓大門。一個是威尼斯代表San Marco聖馬可的翼獅，另一個則是San Teodoro聖托達洛為威尼斯早期的守護者，腳下踩著一隻鱷魚身形的龍，象徵著其消滅惡魔的力量。"
+          },
+		  {
+            id: "art-ducale-facade7",
+            name: "所羅門的審判",
+            itName: "粉紅色柱子旁的第三個轉角處的雕塑",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_2cde99c0fb0940adb555bfa40cfdcc04~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_2cde99c0fb0940adb555bfa40cfdcc04~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "生動的刻劃兩位聲稱為孩子的母親，面對所羅門要求士兵將嬰兒切成對半均分的個別動作與神情。"
+          },
+		  {
+            id: "art-ducale-facade8",
+            name: "大天使加百列",
+            itName: "上方雕塑",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_0029ae16c7bd4103b0d7fdb51e6600de~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_0029ae16c7bd4103b0d7fdb51e6600de~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "上帝的信使，也是智慧的象徵，代上帝傳遞訊息宣布彌賽亞的到來，從舊約過渡到新約。"
+          },
+          {
+            id: "art-courtyard-wells",
+            name: "中庭青銅水井",
+            itName: "Vere da Pozzo（16 世紀・中庭中央）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale,_Cortile.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=700"
+            ],
+            tip: "威尼斯無淡水河，水井實為雨水過濾儲水池，井口青銅浮雕由當時鑄砲廠工匠製作。"
+          }
+        ],
+        speechText: "總督宮的遊客入口位於面向潟湖的南側小麥門，不是聖馬可教堂旁邊的文件門。進場前可以先看面向小廣場二樓外廊的柱子，其中第九和第十根是粉紅色大理石，其餘都是白色，古代就在這兩根柱子之間公開宣讀死刑判決。刷票走進中庭後，提醒你中型包包、背包及其他經館方認定不適合帶入展廳的物品，須免費寄放。也可以順道先使用中庭左側的洗手間。中庭中央有兩口十六世紀的青銅水井，因為威尼斯沒有淡水河，這其實是地下鋪設砂層的雨水過濾儲水池，井口浮雕是由當時的鑄砲廠工匠鑄造的。"
+      },
+      {
+        id: 2,
+        num: "02",
+        title: "巨人階梯與黃金階梯",
+        it: "Scala dei Giganti & Scala d'Oro（中庭 ➔ 2 樓／3 樓）",
+        floor: "中庭東側 ➔ 上行至 3 樓",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/La_scala_d%27oro_del_Palazzo_Ducale_(6056059008).jpg?width=900"
+        ],
+        photoCaption: "頂端左右為戰神瑪爾斯與海神涅普頓雕像。",
+        glancePoints: [
+          "頂端左右兩尊巨像為戰神瑪爾斯與海神涅普頓，象徵著威尼斯在陸地和海洋上的強大力量，完美展現了威尼斯共和國的海陸霸權。",
+          "巨人階梯頂端平台曾是威尼斯總督舉行隆重加冕儀式的地方。",
+          "遊客實際上樓走的是「審查官階梯」，上樓後進入「黃金階梯」。"
+        ],
+        deepStory: "巨人階梯建於 15 世紀末，16 世紀中葉才由建築師兼雕塑家桑索維諾補上頂端的兩尊大理石像。選擇戰神與海神，直接說明威尼斯共和國的立國基礎：陸地軍力與海洋貿易。\n\n進到室內的黃金階梯建於 1554 至 1559 年，連接二樓柱廊與三樓議事核心。拱頂以高浮雕灰泥框出神話與美德寓言畫，並貼覆 24K 金箔。在共和國體制下，非《金書》（Libro d'Oro）登錄的貴族不得走這座樓梯，藉此區分身分並向外國使節展現國力。",
+        signs: [
+          { it: "Scala dei Giganti", zh: "巨人階梯（僅供中庭仰望，不開放上下）" },
+          { it: "Scala dei Censori", zh: "審查官階梯（遊客實際上樓動線）" },
+          { it: "Scala d'Oro", zh: "黃金階梯（通往 3 樓議事核心）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-giants-staircase",
+            name: "巨人階梯與戰神／海神像",
+            itName: "Scala dei Giganti（1554–1567 年・中庭東側）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale,_Cortile.jpg?width=700"
+            ],
+            tip: "兩尊大理石巨像象徵威尼斯兼控陸地與海洋貿易；平台中央是總督宣誓就職地點。"
+          },
+          {
+            id: "art-golden-staircase",
+            republicCore: true,
+            name: "【威尼斯權力核心】黃金階梯",
+            itName: "Scala d'Oro（1554–1559 年・2 樓至 3 樓室內階梯）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/La_scala_d%27oro_del_Palazzo_Ducale_(6056059008).jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=700"
+            ],
+            tip: "由桑索維諾設計、維多利亞（Alessandro Vittoria）完成灰泥與 24K 金箔拱頂，用以向登階的外國使節展示共和國財力。"
+          }
+        ],
+        speechText: "面向中庭東側這座白色大理石階梯就是巨人階梯。頂端左右兩尊雕像分別是戰神瑪爾斯與海神涅普頓，代表威尼斯同時掌握陸地軍力與海洋貿易。平台中央是總督宣誓就職地點。而西元一三五五年意圖政變的總督馬里諾・法利耶羅，也是在這座階梯的舊址底端被公開斬首。巨人階梯目前不開放通行，遊客會走旁邊的審查官階梯上樓，接著進入室內的黃金階梯。黃金階梯拱頂以白色灰泥和二十四K金箔裝飾，古代只有記載在貴族名冊金書上的成員與外國使節才能從這裡上樓。"
+      },
+      {
+        id: 3,
+        num: "03",
+        title: "四門廳與候見廳",
+        it: "Sala delle Quattro Porte & Sala dell'Anticollegio（3 樓議事區第一段）",
+        floor: "3 樓（黃金階梯頂端即達）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Bacchus,_Venus_and_Ariadne_-_WGA22618.jpg?width=900"
+        ],
+        photoCaption: "四門廳為 3 樓交通樞紐，帕拉迪奧設計的四座大理石門框通往不同決策機構，續行進入候見廳觀賞名畫。",
+        glancePoints: [
+          "四門廳是 3 樓樞紐，四扇帕拉迪奧（Palladio）設計的大理石門分別通往議事廳、元老院、十人議會與秘書處，門楣雕像對應各機構職能。",
+          "進入「候見廳（Anticollegio）」：此處為外國大使等候總督接見的空間，牆面集中威尼斯畫派兩位大師代表作。",
+          "必看兩幅畫：正面牆上的委羅內塞《歐羅巴的劫掠》，以及丁托列托的《巴克斯、維納斯與阿里阿德涅》。"
+        ],
+        deepStory: "1574 年總督宮三樓遭遇嚴重火災，修復工程交由建築師帕拉迪奧與魯斯科尼主導，四門廳因此成為空間分流中心。每扇大理石門上方的三尊寓言雕像都標示了門後的權責，例如通往議事廳的門楣刻有「謹慎、和平、雄辯」。\n\n隔壁的候見廳空間不大，專供等待召見的外國使節停留。廳內壁畫刻意挑選古典神話題材，藉以傳達威尼斯共和國的和諧治理與海洋主權；四幅丁托列托神話畫原為宮內其他房間繪製，18 世紀才移置於此與委羅內塞的《歐羅巴的劫掠》並列。",
+        signs: [
+          { it: "Sala delle Quattro Porte", zh: "四門廳（3 樓樞紐）" },
+          { it: "Sala dell'Anticollegio", zh: "候見廳（委羅內塞與丁托列托名畫室）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-rape-of-europa",
+            name: "委羅內塞《歐羅巴的劫掠》",
+            itName: "Il ratto d'Europa（約 1576–1580 年・候見廳正面牆）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_-_The_Rape_of_Europa_(detail)_-_WGA24933.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Veronese_-_Rape_of_Europa_-_Google_Art_Project.jpg?width=700"
+            ],
+            tip: "採連續敘事構圖，同一畫面從前景跨上化為白牛的宙斯，到中景步入海面、遠景渡海而去，色彩明亮、服飾描繪具 16 世紀威尼斯貴族風格。"
+          },
+          {
+            id: "art-bacchus-ariadne",
+            name: "丁托列托《巴克斯、維納斯與阿里阿德涅》",
+            itName: "Bacco, Venere e Arianna（1576–1577 年・候見廳）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Bacchus,_Venus_and_Ariadne_-_WGA22618.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg?width=700"
+            ],
+            tip: "候見廳四幅神話寓言組畫之一，以酒神贈戒給阿里阿德涅象徵威尼斯「與大海結婚」的統治正當性，人物呈旋風式對角線構圖。"
+          }
+        ],
+        speechText: "走上黃金階梯後第一個房間是四門廳，它是三樓各主要決策機構的樞紐，四扇由建築師帕拉迪奧設計的大理石門，分別通往議事廳、元老院、十人議會與秘書處，門楣雕像對應各單位職責。接著進入候見廳，這裡是外國大使等候總督接見的空間，聚集了兩位威尼斯畫派大師的作品。正面牆上是委羅內塞的《歐羅巴的劫掠》，同一張畫裡用前景、中景和遠景交代了歐羅巴騎上白牛、走進海裡到渡海的連續過程；另一側是丁托列托的《巴克斯、維納斯與阿里阿德涅》，藉酒神贈送戒指的畫面，象徵威尼斯與大海結婚的統治正當性。"
+      },
+      {
+        id: 4,
+        num: "04",
+        title: "議事廳與元老院廳",
+        it: "Sala del Collegio & Sala del Senato（3 樓外交與政策中樞）",
+        floor: "3 樓（緊接候見廳）",
+        routes: ["classic", "full"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_del_Collegio_di_Palazzo_Ducale_(6055642507).jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg?width=900"
+        ],
+        photoCaption: "議事廳（Collegio）內側設有總督與顧問高台，天花板保留 11 幅委羅內塞木框油畫；相鄰為元老院廳。",
+        glancePoints: [
+          "議事廳（Collegio）是內閣與外交接見室：總督與 6 名顧問坐在最內側高台，各國使節坐於兩側木椅匯報國事。",
+          "抬頭看議事廳天花板（委羅內塞的畫作鑲嵌在繁複的鍍金木框之中）：正中央為威尼斯女神坐在地球儀上，接受正義與和平獻上天秤與橄欖枝；高台後方大畫紀念 1571 年勒班陀海戰。",
+          "隔壁元老院廳（Senato）為最高外交、航運貿易與宣戰決策機構，留意牆上的大型雙面天文鐘（標示月份與黃道十二宮）及丁托列托的天花板《威尼斯海神女王》。"
+        ],
+        deepStory: "威尼斯的政治運作重視合議與制衡。所有提交給元老院討論的議案與外交報告，都必須先在議事廳（Collegio）由總督、6 名總督顧問與 16 名「賢人」（Savi）組成的內閣會議先行審查與擬定草案。\n\n草案完成後，才會送進隔壁的元老院廳（Sala del Senato，又稱 Pregadi 廳）表決。元老院由約 200 至 300 名資深貴族組成，掌握國家財政、外交條約、商船護航與宣戰權，是共和國日常施政的實質核心。",
+        signs: [
+          { it: "Sala del Collegio", zh: "議事廳（內閣會議與接見外使）" },
+          { it: "Sala del Senato", zh: "元老院廳（外交、貿易與軍事決策）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-collegio-ceiling",
+            name: "議事廳天花板與高台壁畫",
+            itName: "Sala del Collegio（1575–1578 年・委羅內塞繪）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_del_Collegio_di_Palazzo_Ducale_(6055642507).jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Veronese_-_Palazzo_Ducale_(Sala_del_Collegio)_-_The_Blinding_of_Seleucus,_1575-1582.jpg?width=700"
+            ],
+            tip: "木造鍍金天花共 11 幅委羅內塞畫作；高台後方描繪總督塞巴斯蒂亞諾・維尼爾感謝基督賜予勒班陀海戰勝利。"
+          },
+          {
+            id: "art-senato-hall",
+            name: "元老院廳與天文鐘",
+            itName: "Sala del Senato（兩排胡桃木長椅與大型雙面鐘）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_del_Collegio_di_Palazzo_Ducale_(6055642507).jpg?width=700"
+            ],
+            tip: "約 200～300 名元老在此議政，兩側保留雙排胡桃木長椅，正中天花為丁托列托《海洋女神向威尼斯進貢》。"
+          }
+        ],
+        speechText: "從候見廳走進來就是議事廳，相當於威尼斯的內閣與外交接見室。最內側高台是總督與六名顧問的座位，各國大使則坐在兩側木椅上匯報國事。抬頭可以看到委羅內塞繪製的十一幅天花板油畫，正中央描繪威尼斯女神坐在地球儀上，接受正義與和平的獻禮；高台後方的大幅畫作則紀念西元一五七一年威尼斯在勒班陀海戰擊敗鄂圖曼帝國。隔壁是元老院廳，約有兩百到三百名元老在此決定外交條約、航運貿易與宣戰事宜，可以留意兩側的雙排胡桃木長椅、牆上的大型雙面天文鐘，以及丁托列托的天花板畫。"
+      },
+      {
+        id: 5,
+        num: "05",
+        title: "十人議會廳、指南針廳與「獅子口」",
+        it: "Sala del Consiglio dei Dieci & Sala della Bussola（3 樓情報與密審核心）",
+        floor: "3 樓（安全與司法審理區）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg?width=900"
+        ],
+        photoCaption: "十人議會廳內採半圓木座配置，出口相連指南針廳，外牆即為著名的檢舉箱「獅子口」。",
+        glancePoints: [
+          "十人議會成立於 1310 年政變之後，專責反叛國、間諜與國家安全案件，權力獨立且審理保密，為防止濫權，成員任期僅 1 年且不得連任。",
+          "走出十人議會廳即達「指南針廳（Sala della Bussola）」：此處為受審嫌犯與證人的候審室，角落大型木門曾直通密審審訊室。",
+          "必看牆面石雕「獅子口（Bocca di Leone）」：獅子口曾接收匿名的犯罪或貪腐檢舉。"
+        ],
+        deepStory: "十人議會最初只是 1310 年蒂耶波洛（Tiepolo）叛變後的臨時安全委員會，後來轉為常設機構。實務上開會時共有 17 人出席（10 名委員、總督及 6 名總督顧問），負責監控貴族動向、處理偽幣與國家機密洩漏案件。\n\n相鄰的指南針廳得名於角落一座像羅盤外殼般的木造雙門隔間（Bussola），門後直通最高機密的「三大國安審判官室」。牆上鑲嵌的「獅子口」是散布威尼斯全城的舉報信箱之一，主要受理逃稅、官員貪瀆與叛國檢舉。",
+        signs: [
+          { it: "Sala del Consiglio dei Dieci", zh: "十人議會廳（國安與反叛國法庭）" },
+          { it: "Sala della Bussola", zh: "指南針廳（嫌犯與證人候審室）" },
+          { it: "Bocca di Leone", zh: "獅子口（官方秘密舉報箱）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-council-of-ten",
+            name: "十人議會廳天花板畫",
+            itName: "Sala del Consiglio dei Dieci（1553–1554 年）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg?width=700"
+            ],
+            tip: "中央原為委羅內塞《朱庇特懲戒罪惡》（拿破崙時期被掠至羅浮宮，現為複製品），周邊仍保留委羅內塞與龐基諾真跡。"
+          },
+          {
+            id: "art-bocca-di-leone",
+            republicCore: true,
+            name: "【威尼斯權力核心】獅子口",
+            itName: "Bocca di Leone（指南針廳外牆・秘密舉報箱）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venedig_BW_1.JPG?width=700"
+            ],
+            tip: "上方刻有「秘密檢舉（DENONTIE SECRETE）」字樣，專收逃稅、貪瀆與叛國線報。"
+          }
+        ],
+        speechText: "十人議會成立於西元一三一零年政變之後，專門處理叛國、間諜與國家安全案件，審理過程完全保密。為了避免委員濫權，規定任期只有一年而且不能連任。天花板正中央原本是委羅內塞的《朱庇特懲戒罪惡》，原作在拿破崙時期被帶走，現在放在羅浮宮，現場看到的是複製品，但周圍仍保有委羅內塞與龐基諾的真跡。走出這個房間會到達指南針廳，以前嫌犯和證人都在這裡等待傳喚。留意牆上刻著秘密檢舉字樣的石雕獅子口，這是威尼斯官方的檢舉信箱。"
+      },
+      {
+        id: 6,
+        num: "06",
+        title: "秘密行程區：刑訊室、鉛屋監獄與卡薩諾瓦",
+        it: "Itinerari Segreti: Sala della Tortura & I Piombi（3F～4F 閣樓特別票區）",
+        floor: "3 樓～4 樓閣樓（需預約官方特別導覽團）",
+        routes: ["full"],
+        skipLabel: "需特別票（精華版略過）",
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/I_Piombi_(6055658247).jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Casanova_being_placed_under_arrest..jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png?width=900"
+        ],
+        photoCaption: "位在總督宮屋頂閣樓的「鉛屋監獄（I Piombi）」，以厚重木板隔間與小鐵窗構成，僅能透過秘密行程導覽進入。",
+        glancePoints: [
+          "此區僅能購買官方「Secret Itineraries（秘密行程）」導覽團進入（約 75 分鐘，英/義/法語，不可自行進出），空間狹窄且階梯陡峭。",
+          "刑訊室（Sala della Tortura）：保留懸吊天花板的滑輪機關，古代將嫌犯反綁雙手吊起後驟降逼供（Tratto di corda），實務上須有醫師與書記官在場記錄。",
+          "閣樓「鉛屋監獄（I Piombi）」：因屋頂鋪設鉛板得名，夏酷熱冬嚴寒，關押政治犯與貴族；1756 年卡薩諾瓦（Giacomo Casanova）與鄰室神父鑿穿天花板、翻過屋頂後由宮內下樓成功越獄。"
+        ],
+        deepStory: "總督宮在主要議事大廳背後，藏著一整套行政辦公與秘密司法通道，包含大法官辦公室、檔案室、三大國安審判官室、刑訊室與閣樓監獄。威尼斯在 16 世紀後即明文規範刑求程序，禁止造成永久殘廢或死亡，且過程需由書記官逐字記錄口供。\n\n1755 年,作家兼冒險家卡薩諾瓦因涉嫌散布異端思想與無神論被關進鉛屋。1756 年 11 月 1 日凌晨,他與鄰室的巴爾比神父利用藏匿的鐵棒鑿開牢房天花板,爬上鉛板屋頂後潛入閣樓與大法官室,最後由宮內管理員誤認其為留滯訪客而開門放行,成為唯一在史料中留下完整越獄紀錄的鉛屋囚犯。",
+        signs: [
+          { it: "Itinerari Segreti", zh: "秘密行程集合點（中庭內）" },
+          { it: "Sala della Tortura", zh: "刑訊室（保留天花滑輪機關）" },
+          { it: "I Piombi", zh: "閣樓鉛屋監獄（卡薩諾瓦關押處）" },
+          { it: "Sala dei Tre Inquisitori", zh: "三大國安審判官室" }
+        ],
+        warningType: "warn",
+        warning: "🎫 參加秘密行程須提前於官網預約固定場次（6 歲以下不得參加）；行程結束後可直接銜接一般館區自由參觀。",
+        artworks: [
+          {
+            id: "art-piombi-casanova",
+            republicCore: true,
+            name: "【威尼斯權力核心】鉛屋監獄與卡薩諾瓦牢房",
+            itName: "I Piombi（4 樓屋頂閣樓・秘密行程專屬）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/I_Piombi_(6055658247).jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Casanova_being_placed_under_arrest..jpg?width=700"
+            ],
+            tip: "低矮木板隔間與小鐵窗，與一般票參觀的新監獄石造牢房不同；卡薩諾瓦在此寫下越獄回憶錄，成為唯一成功逃出鉛屋的著名囚犯。"
+          }
+        ],
+        speechText: "這一站屬於官方的秘密行程區域，必須提前預約導覽團才能跟隨工作人員進入，無法持一般門票自行進出。動線會穿過大法官辦公室、三大國安審判官室與刑訊室。刑訊室的天花板還留著滑輪，古代審問時會把嫌犯反綁雙手吊起再驟降逼供，依法必須有醫師和書記官在場記錄。最上層閣樓是鉛屋監獄，因為屋頂鋪著鉛板，夏天悶熱、冬天嚴寒，專門關押政治犯與貴族。西元一七五六年，作家卡薩諾瓦和隔壁牢房的神父鑿穿天花板、翻過鉛板屋頂再從宮內下樓，成功逃出這座監獄。"
+      },
+      {
+        id: 7,
+        num: "07",
+        title: "兵器庫",
+        it: "Sale d'Armi / Armeria（2 樓四間兵器展室）",
+        floor: "2 樓（由 3 樓下樓銜接）",
+        routes: ["classic", "full"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Armeria_di_Palazzo_Ducale.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg?width=900"
+        ],
+        photoCaption: "兵器庫共 4 間展室，陳列超過 2,000 件 15 至 17 世紀盔甲、火器與勒班陀海戰戰利品。",
+        glancePoints: [
+          "兵器庫原由十人議會直管，用以確保總督宮遇突發政變或暴動時可立即武裝侍衛，共 4 室，藏品超過 2,000 件。",
+		  "第二室有法國國王亨利四世於 1604 年贈送的盔甲，以及1571 年勒班陀海戰取得的鄂圖曼土耳其軍旗。",
+          "第三、四室：20 管連發輪式火銃（早期多管武器）、以及開啟即觸發四把隱藏手槍的箱子。"
+        ],
+        deepStory: "兵器庫的設立可追溯至 14 世紀，由十人議會直接管轄並由軍械官負責保養，全盛時期的庫存足以武裝超過一千名守衛。為了避免政變者奪取武器，兵器庫刻意設在總督宮內部高樓層，並與外部出入口隔離。\n\n除了實戰武器外，這裡也收藏各國贈禮與海戰戰利品。第四室展示櫃中有若干過去被稱作「中世紀貞操帶」與奇異刑具的金屬器物。",
+        signs: [
+          { it: "Armeria / Sale d'Armi", zh: "兵器庫（共 1～4 室）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-armory-collection",
+            name: "兵器庫盔甲與戰利品收藏",
+            itName: "Armeria di Palazzo Ducale（15–17 世紀・共四室）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Armeria_di_Palazzo_Ducale.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg?width=700"
+            ],
+            tip: "展櫃內包含勒班陀海戰戰利品、多管火銃、十字弓與會觸發藏在其中的四把手槍的魔鬼箱。"
+          }
+        ],
+        speechText: "離開三樓往下走會進入兵器庫。這四間展室以前直接由十人議會管轄，目的是在發生暴動或政變時，能立刻武裝宮內守衛，目前收藏超過兩千件武器與盔甲。第二室可以看到法國國王亨利四世贈送的戰甲、十六世紀的盔甲與馬匹頭部護甲，以及西元一五七一年勒班陀海戰取得的鄂圖曼土耳其軍旗。往第三和第四室走，重點是二十管連發輪式火銃，還有一打開就會觸發四把隱藏手槍的箱子。"
+      },
+      {
+        id: 8,
+        num: "08",
+        title: "大議會廳",
+        it: "Sala del Maggior Consiglio（2 樓全館核心大廳）",
+        floor: "2 樓南側主體（全館最大空間）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale,_Venezia.JPG?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg?width=900"
+        ],
+        photoCaption: "長 53 公尺的大議會廳，盡頭整面牆為丁托列托《天堂》，天花板中央為委羅內塞《威尼斯的勝利》，上緣環繞歷代總督肖像帶。",
+        glancePoints: [
+          "全館最大空間（長 53 公尺、寬 25 公尺、無中柱支撐），最多容納 2,000 名年滿 25 歲的貴族開會立法並啟動總督選舉程序。",
+          "正面整面牆：丁托列托父子與工坊繪製的《天堂》（22 × 7 公尺，全球最大畫布油畫之一），畫面描繪約 500 位聖人與天使圍繞基督與聖母，位置正好在總督寶座正後方。",
+          "天花板中央偏後（靠近寶座側）：委羅內塞《威尼斯的勝利》橢圓油畫，採極端仰角透視。",
+          "視線移到牆壁最上方一圈「76 位歷代總督肖像帶」：靠近《天堂》右側角落有一格被「黑布」覆蓋，為 1355 年政變被斬首的第 55 任總督馬里諾・法利耶羅（Marino Faliero）。"
+        ],
+        deepStory: "大議會（Maggior Consiglio）是威尼斯共和國的最高主權機關，凡年滿 25 歲的世襲貴族男性皆具出席資格，負責制定基本法律、核准官員任命與啟動總督選舉。1577 年一場大火燒毀了原本貝里尼與提香等名家留下的壁畫，共和國隨即在原址展開重建，由丁托列托與委羅內塞團隊完成現今所見的巨幅畫作。\n\n牆面最上方的總督肖像帶從第 1 任畫到第 76 任（其餘 39 任延續到隔壁投票廳），由丁托列托之子多明尼哥等人繪製。第 55 任總督馬里諾・法利耶羅在 1355 年密謀推翻貴族議會、建立個人獨裁，事跡敗露後被迅速斬首，共和國特別在他的肖像位置畫上黑布並題上罪狀拉丁文，作為對後世統治者的公開警示。",
+        signs: [
+          { it: "Sala del Maggior Consiglio", zh: "大議會廳（全館核心大廳）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+		  {
+            id: "art-council-of-ten2",
+            name: "《天堂》（Il Paradiso）",
+            itName: "丁托列托（Tintoretto）的史詩鉅作",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg/960px-%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg?utm_source=zh.wikipedia.org&utm_campaign=parser&utm_content=thumbnail?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg?width=700"
+            ],
+            tip: "這是世界上最大的油畫之一，由丁托列托繪製，他是一位威尼斯染匠的兒子。 這幅畫描繪了天堂的場景，其中有各種宗教人物。中軸線以耶穌、聖母與光束串聯，寓意總督受神明啟示統治。"
+          },
+          {
+            id: "art-triumph-venice",
+            name: "委羅內塞《威尼斯的勝利》",
+            itName: "Il Trionfo di Venezia（約 1585 年・天花板橢圓畫框）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24943.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24942.jpg?width=700"
+            ],
+            tip: "位於天花板橢圓畫框內，分三層構圖：頂端勝利女神為威尼斯加冕、中層為和平與正義等美德、底層為歡呼的威尼斯市民與士兵。"
+          },
+          {
+            id: "art-marino-faliero",
+            republicCore: true,
+            name: "【威尼斯權力核心】總督肖像帶與「黑布覆蓋的馬里諾・法利耶羅」",
+            itName: "Marino Faliero（牆面上緣・靠近《天堂》右側角落）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia-PalazzoDucale-SalaDelMaggiorConsiglio.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale,_Venezia.JPG?width=700"
+            ],
+            tip: "拉丁文題字「HIC EST LOCUS MARINI FALETRI DECAPITATI PRO CRIMINIBUS」（此處為因叛國罪斬首之馬里諾・法利耶羅之位），用以警示繼任者不得企圖獨裁。"
+          }
+        ],
+        speechText: "這裡是全館最大的大議會廳，長五十三公尺、寬二十五公尺，內部沒有任何中柱支撐，以前最多可容納兩千名年滿二十五歲的貴族開會立法。進門後有三個必看重點。第一，總督寶座正後方的整面牆，是丁托列托父子繪製的《天堂》，寬二十二公尺、高七公尺，是世界上最大的畫布油畫之一，畫了約五百位聖人與天使圍繞基督與聖母。第二，抬頭看靠近寶座上方的天花板橢圓畫框，是委羅內塞的《威尼斯的勝利》，由上而下分為加冕、美德與市民三層構圖。第三，視線移到牆壁最上方一圈的七十六位總督肖像帶，靠近《天堂》右側角落有一格被黑布蓋住，那是西元一三五五年因意圖政變獨裁而被斬首的第五十五任總督馬里諾・法利耶羅，黑布上的拉丁文寫明他的罪名，用來提醒後來的總督不得企圖專權。"
+      },
+      {
+        id: 9,
+        num: "09",
+        title: "投票廳、嘆息橋與新監獄",
+        it: "Sala dello Scrutinio, Ponte dei Sospiri & Prigioni Nuove（2F ➔ 過橋 ➔ 監獄）",
+        floor: "2 樓西側 ➔ 跨河密閉橋 ➔ 新監獄",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_dei_Sospiri.JPG?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Prigioni_nuove.JPG?width=900"
+        ],
+        photoCaption: "連接總督宮審訊法庭與對岸新監獄的巴洛克式石造「嘆息橋」，內部由石牆隔成兩條獨立走道。",
+        glancePoints: [
+          "離開大議會廳先經「投票廳（Sala dello Scrutinio）」：專用於點算複雜的總督多輪抽籤與投票結果，牆面延續後 39 位總督肖像至末代總督（1797 年）。",
+          "循動線下樓走進「嘆息橋（Ponte dei Sospiri）」內部：建於 1600 年，橋身內部以石牆隔成兩條獨立走道（避免去程與回程囚犯碰面），透過狹小石花窗可看見瀉湖與運河。",
+		  "透過橋上細小的石格窗望出去，正是昔日囚犯入獄前最後一眼望見威尼斯潟湖的視角",
+		  "過橋進入「新監獄（Prigioni Nuove）」：比舊地下井牢（Pozzi）乾燥通風，仍保留粗厚鐵柵、雙層石牆與囚犯在牆面留下的刻字與塗鴉。"
+        ],
+        deepStory: "威尼斯的總督選舉制度極為繁複，為防止家族串通賄選，須在大議會廳與投票廳之間交替進行 9 輪抽籤與投票，從數百名貴族層層篩選出 41 名最終選舉人，再表決選出新任總督，因此投票廳的空間規模僅次於大議會廳。\n\n16 世紀末，威尼斯決定改善原本位在總督宮底層、潮濕陰暗的「井牢（Pozzi）」，於是在運河對岸新建獨立的「新監獄（Prigioni Nuove）」，並在 1600 年架設密閉的嘆息橋作為押解通道。這座橋原本並無浪漫含意，直到 19 世紀英國詩人拜倫在詩作中寫到囚犯走過橋時透過石格窗最後一眼望見外界而嘆息，「嘆息橋」之名才廣為流傳。",
+        signs: [
+          { it: "Sala dello Scrutinio", zh: "投票廳（總督選舉計票廳）" },
+          { it: "Ponte dei Sospiri", zh: "嘆息橋（內部雙道密閉橋）" },
+          { it: "Prigioni Nuove", zh: "新監獄（運河對岸石造囚室）" },
+          { it: "Uscita Prigioni", zh: "繞回總督宮中庭出口方向" }
+        ],
+        warningType: "warn",
+        warning: "⚠️ 嘆息橋內走道狹窄且人流慢，請隨動線前進勿長時間擋道；過橋參觀完監獄後可能無法返回大議會廳。",
+        artworks: [
+          {
+            id: "art-scrutinio",
+            name: "投票廳與莫羅西尼凱旋門",
+            itName: "Sala dello Scrutinio（含後 39 位總督肖像帶）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_La_Sala_dello_Scrutinio_in_Palazzo_Ducale_con_l%27Arco_Morosini_-_Museo_Correr.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venice,_Palazzo_Ducale,_Sala_dello_Scrutinio,_painting,_Museo_Correr.jpg?width=700"
+            ],
+            tip: "入口對面牆為小帕爾馬《最後的審判》，另一端為紀念總督莫羅西尼戰功的凱旋門；總督選舉須歷經 9 輪抽籤與投票以杜絕賄選。"
+          },
+          {
+            id: "art-bridge-of-sighs",
+            republicCore: true,
+            name: "【威尼斯權力核心】嘆息橋內部視角與石格窗",
+            itName: "Ponte dei Sospiri（1600 年・跨運河押解通道）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_dei_Sospiri.JPG?width=700"
+            ],
+            tip: "19 世紀詩人拜倫命名「嘆息橋」，指判刑囚犯經此押赴監獄時透過石格窗最後一眼望見自由世界而嘆息。"
+          },
+          {
+            id: "art-new-prisons",
+            name: "新監獄石造牢房",
+            itName: "Prigioni Nuove（16 世紀末–17 世紀初）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Prigioni_nuove.JPG?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png?width=700"
+            ],
+            tip: "由建築師安東尼奧・達・龐特設計，為歐洲最早專門興建的獨立監獄建築之一，走廊與囚室留有歷史刻痕。"
+          }
+        ],
+        speechText: "離開大議會廳會先進入投票廳。為了防止家族賄選，威尼斯選總督必須經過九輪抽籤和投票，計票作業都在這裡進行；牆上延續繪製了最後三十九位總督的肖像，直到一七九七年共和國結束為止。順著動線下樓，就會走進西元一六零零年完工的嘆息橋內部。橋裡面用石牆隔成兩條走道，避免去程和回程的囚犯見面，透過鏤空的石格窗可以看到外面的運河與潟湖。過橋後就是新監獄，它比舊的地下井牢乾燥通風，是歐洲最早專門興建的獨立監獄建築之一，囚室牆壁上還能看到過去囚犯留下的刻字。參觀完監獄就會循單向動線繞回總督宮中庭，可能無法再回到樓上的大議會廳。"
+      },
+      {
+        id: 10,
+        num: "10",
+        title: "總督府公寓與文件門出口",
+        it: "Appartamento del Doge & Porta della Carta（1F 離場動線）",
+        floor: "西側文件門離場",
+        routes: ["classic", "full"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_(Venice)_-_Porta_della_carta.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg?width=900"
+        ],
+        photoCaption: "位在總督宮與聖馬可教堂之間的「文件門（Porta della Carta）」，為參觀結束後的出口位置。",
+        glancePoints: [
+          "出口彩蛋：聖狄奧多「真跡」雕像。經過咖啡廳後，元老小中庭（Cortiletto dei Senatori）的拱廊。聖馬可小廣場海濱雙柱上矗立的那尊「聖狄奧多屠龍雕像」其實是複製品，走進總督宮，才能親眼見到它的歷史原件！",
+          "記得至入口旁領回寄放背包；從中庭西側「文件門（Porta della Carta）」離開總督宮，出門後回頭看門楣：總督福斯卡里跪在聖馬可飛獅前的哥德式雕塑（原件 1797 年遭拿破崙軍隊毀壞，現為 19 世紀復刻）。",
+          "離場後別丟門票：此票同時包含聖馬可廣場對面的科雷爾博物館（Museo Correr）、國家考古博物館與馬爾恰納圖書館。"
+        ],
+        deepStory: "19 世紀大規模修復總督宮外牆時，工程單位將風化嚴重的 14 世紀原始石柱柱頭取下，另雕複製品裝回外廊，真品則集中在「建築工程博物館（Museo dell'Opera）」保護展出。這些柱頭雕刻涵蓋職業工匠、美德與惡行、動物與星座，是研究威尼斯中世紀雕刻工藝的一手材料。\n\n文件門（Porta della Carta）建於 1438 至 1442 年，由波恩父子（Giovanni & Bartolomeo Bon）打造，過去是總督宮與聖馬可教堂之間的正式儀式門廊。名稱由來有兩說：一是古代會在此張貼共和國新頒法令，二是旁側曾設檔案與公文登記處。",
+        signs: [
+          { it: "Porta della Carta", zh: "文件門（總督宮出口）" },
+          { it: "Bookshop", zh: "紀念品書店" },
+          { it: "Museo Correr", zh: "科雷爾博物館（同張聯票可逛，位於聖馬可廣場對面）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+		  {
+            id: "art-porta-della-carta",
+            name: "文件門",
+            itName: "Porta della Carta（1438–1442 年・中庭西側出口）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_(Venice)_-_Porta_della_carta.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg?width=700"
+            ],
+            tip: "原為總督宮正門，因古代於門廊張貼公文法令或鄰近檔案室而得名，頂端立有正義女神像，下方為總督向聖馬可飛獅宣誓之雕像。"
+          },
+		  {
+            id: "art-ducale-facade9",
+            name: "聖馬可獅子",
+            itName: "上方雕塑",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_3495f73df942429f9a11e7b218882f9b~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_3495f73df942429f9a11e7b218882f9b~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "中央立著總督屈服跪於福音使徒聖馬可獅子前，兩側雕像展現身為政府領導應具備「強韌、審慎、慈悲和希望」的四個美德。"
+          },
+		  {
+            id: "art-ducale-facade10",
+            name: "正義女神像下方的窗戶設計",
+            itName: "上方雕塑",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_8a40ab2936ea4da2975c75fe422fd8c1~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_8a40ab2936ea4da2975c75fe422fd8c1~mv2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+            ],
+            tip: "受總督宮原四葉窗飾啟發，葉中又插入三葉。"
+          }
+        ],
+        speechText: "離開前記得到寄物處領回背包，接著從中庭西側的文件門離場。走出文件門後可以回頭看一眼門楣，上方有正義女神，下方是總督福斯卡里跪在聖馬可飛獅前的雕塑，原件在一七九七年被拿破崙軍隊毀壞，現在看到的是十九世紀復刻品。最後提醒你門票不要丟掉，憑這張聯票還能免費進入聖馬可廣場對面的科雷爾博物館、考古博物館與馬爾恰納圖書館。"
+      }
+    ];
+
+    /* ============================================================
+       2. Italian -> Chinese Field Sign Dictionary
+       ============================================================ */
+    const SIGNS_DATA = [
+      { id: "sg-1", it: "Porta del Frumento", zh: "小麥門（遊客入口）", cat: "main", note: "位於面向瀉湖的南側立面，一般票與預約票皆由此安檢入場。" },
+      { id: "sg-2", it: "Guardaroba", zh: "免費寄物處", cat: "facility", note: "中庭入口旁，中型背包須先寄放。" },
+      { id: "sg-3", it: "Scala dei Giganti", zh: "巨人階梯", cat: "art", note: "中庭東側白色大理石階梯，頂端為戰神與海神像，僅供仰望不開放通行。" },
+      { id: "sg-4", it: "Scala d'Oro", zh: "黃金階梯", cat: "art", note: "24K 金箔灰泥拱頂室內階梯，通往 3 樓議事核心。" },
+      { id: "sg-5", it: "Sala delle Quattro Porte", zh: "四門廳", cat: "main", note: "3 樓交通樞紐，帕拉迪奧設計四扇門通往各主要議事廳。" },
+      { id: "sg-6", it: "Sala dell'Anticollegio", zh: "候見廳", cat: "art", note: "外賓候見室，展出委羅內塞《歐羅巴的劫掠》與丁托列托神話畫。" },
+      { id: "sg-7", it: "Sala del Collegio", zh: "議事廳", cat: "art", note: "內閣會議與外交接見室，天花板為 11 幅委羅內塞油畫。" },
+      { id: "sg-8", it: "Sala del Senato", zh: "元老院廳", cat: "art", note: "負責外交、航運貿易與軍事決策，內有雙排胡桃木長椅與大型天文鐘。" },
+      { id: "sg-9", it: "Sala del Consiglio dei Dieci", zh: "十人議會廳", cat: "art", note: "專責反叛國與國家安全密審的法庭空間。" },
+      { id: "sg-10", it: "Bocca di Leone", zh: "獅子口（秘密舉報箱）", cat: "art", note: "位於指南針廳外牆，獅子口曾接收匿名的犯罪或貪腐檢舉。" },
+      { id: "sg-11", it: "Sala del Maggior Consiglio", zh: "大議會廳", cat: "art", note: "全館最大展廳，內有丁托列托《天堂》、委羅內塞《威尼斯的勝利》與總督肖像黑布。" },
+      { id: "sg-12", it: "Ponte dei Sospiri", zh: "嘆息橋", cat: "warn", note: "跨河密閉押解通道，走過即往新監獄。" },
+      { id: "sg-13", it: "Prigioni Nuove", zh: "新監獄", cat: "main", note: "過嘆息橋後進入的石造牢房區，參觀完繞回中庭離場。" },
+      { id: "sg-14", it: "Porta della Carta", zh: "文件門（出口）", cat: "warn", note: "總督宮西側出口（鄰近聖馬可教堂），走出即無法重返館內。" },
+      { id: "sg-15", it: "Bagni", zh: "洗手間／廁所", cat: "facility", note: "位於 1 樓中庭左側（建議上樓前先使用）。" }
+    ];
+
+    /* ============================================================
+       3. Offline Handcrafted SVG Landmark Diagrams (10 Unique Scenes)
+       ============================================================ */
+    function getOfflineSceneSvg(stopId) {
+      const svgs = {
+        1: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="48" width="210" height="156" rx="10" fill="#efe2cc" stroke="#8b261d" stroke-width="3"/>
+          <text x="129" y="80" text-anchor="middle" fill="#8b261d" font-size="13" font-weight="900">小廣場側二樓外廊</text>
+          <rect x="52" y="102" width="16" height="72" fill="#fff" stroke="#8b261d"/>
+          <rect x="82" y="102" width="16" height="72" fill="#e09a92" stroke="#8b261d" stroke-width="2"/>
+          <rect x="112" y="102" width="16" height="72" fill="#e09a92" stroke="#8b261d" stroke-width="2"/>
+          <rect x="142" y="102" width="16" height="72" fill="#fff" stroke="#8b261d"/>
+          <rect x="172" y="102" width="16" height="72" fill="#fff" stroke="#8b261d"/>
+          <text x="105" y="192" text-anchor="middle" fill="#8b261d" font-size="11.5" font-weight="800">第 9、10 根粉紅柱（死刑宣判處）</text>
+          <rect x="252" y="48" width="204" height="156" rx="10" fill="#fff" stroke="#245c43" stroke-width="3"/>
+          <text x="354" y="82" text-anchor="middle" fill="#245c43" font-size="13" font-weight="900">中庭 1F（小麥門進入）</text>
+          <circle cx="318" cy="130" r="22" fill="#d9c097" stroke="#8b261d" stroke-width="2"/>
+          <circle cx="390" cy="130" r="22" fill="#d9c097" stroke="#8b261d" stroke-width="2"/>
+          <text x="354" y="172" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">兩口 16 世紀青銅水井</text>
+          <text x="354" y="192" text-anchor="middle" fill="#234c78" font-size="11" font-weight="800">🎒 旁有免費寄物與洗手間</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">01 南側小麥門進場：粉紅石柱、免費寄物與中庭水井</text>
+        </svg>`,
+        2: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="50" width="208" height="160" rx="10" fill="#fff" stroke="#8b261d" stroke-width="3"/>
+          <text x="128" y="80" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">巨人階梯（中庭仰望）</text>
+          <rect x="64" y="96" width="40" height="44" rx="5" fill="#e8dcc8" stroke="#8b261d"/>
+          <text x="84" y="122" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">戰神</text>
+          <rect x="152" y="96" width="40" height="44" rx="5" fill="#e8dcc8" stroke="#8b261d"/>
+          <text x="172" y="122" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">海神</text>
+          <text x="128" y="166" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">頂端平台＝總督加冕處</text>
+          <text x="128" y="190" text-anchor="middle" fill="#5c5046" font-size="11">不開放通行，走旁側審查官階梯</text>
+          <rect x="248" y="50" width="208" height="160" rx="10" fill="#fcf3dc" stroke="#c48c2c" stroke-width="3"/>
+          <text x="352" y="84" text-anchor="middle" fill="#875c15" font-size="13.5" font-weight="900">黃金階梯 Scala d'Oro</text>
+          <text x="352" y="120" text-anchor="middle" fill="#231c17" font-size="12" font-weight="800">24K 金箔灰泥拱頂</text>
+          <text x="352" y="148" text-anchor="middle" fill="#5c5046" font-size="11.5">古代限《金書》貴族與外賓通行</text>
+          <text x="352" y="182" text-anchor="middle" fill="#8b261d" font-size="12" font-weight="900">⬆ 上行直達 3 樓四門廳</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">02 巨人階梯（戰神/海神）➔ 審查官階梯 ➔ 黃金階梯</text>
+        </svg>`,
+        3: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="50" width="194" height="160" rx="10" fill="#fff" stroke="#8b261d" stroke-width="3"/>
+          <text x="121" y="84" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">四門廳（3F 樞紐）</text>
+          <text x="121" y="118" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">帕拉迪奧設計 4 扇大理石門</text>
+          <text x="121" y="144" text-anchor="middle" fill="#5c5046" font-size="11">分通議事廳／元老院</text>
+          <text x="121" y="164" text-anchor="middle" fill="#5c5046" font-size="11">十人議會／秘書處</text>
+          <rect x="236" y="50" width="220" height="160" rx="10" fill="#fcf4e3" stroke="#c48c2c" stroke-width="3"/>
+          <text x="346" y="82" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">候見廳（兩大必看名畫）</text>
+          <rect x="252" y="98" width="188" height="44" rx="7" fill="#fff" stroke="#8b261d"/>
+          <text x="346" y="118" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="900">① 委羅內塞《歐羅巴的劫掠》</text>
+          <text x="346" y="135" text-anchor="middle" fill="#5c5046" font-size="10.5">正面牆・連續敘事構圖</text>
+          <rect x="252" y="152" width="188" height="44" rx="7" fill="#fff" stroke="#234c78"/>
+          <text x="346" y="172" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="900">② 丁托列托《巴克斯與阿里阿德涅》</text>
+          <text x="346" y="189" text-anchor="middle" fill="#5c5046" font-size="10.5">酒神贈戒・象徵與海結婚</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">03 四門廳樞紐 ➔ 候見廳（威尼斯畫派名作室）</text>
+        </svg>`,
+        4: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="50" width="210" height="160" rx="10" fill="#fff" stroke="#8b261d" stroke-width="3"/>
+          <text x="129" y="80" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">議事廳（Collegio）</text>
+          <text x="129" y="108" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">• 內側高台：總督＋6 名顧問</text>
+          <text x="129" y="134" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">• 天花：11 幅委羅內塞油畫</text>
+          <text x="129" y="160" text-anchor="middle" fill="#5c5046" font-size="11">高台後大畫＝勒班陀海戰紀念</text>
+          <rect x="248" y="50" width="208" height="160" rx="10" fill="#fff" stroke="#234c78" stroke-width="3"/>
+          <text x="352" y="80" text-anchor="middle" fill="#234c78" font-size="13.5" font-weight="900">元老院廳（Senato）</text>
+          <text x="352" y="108" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">• 200～300 名元老議政</text>
+          <text x="352" y="134" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">• 兩側雙排胡桃木長椅</text>
+          <text x="352" y="160" text-anchor="middle" fill="#5c5046" font-size="11">牆上雙面天文鐘＋丁托列托天花</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">04 議事廳（內閣接見）➔ 元老院廳（外交貿易決策）</text>
+        </svg>`,
+        5: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="50" width="208" height="160" rx="10" fill="#fff" stroke="#8b261d" stroke-width="3"/>
+          <text x="128" y="82" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">十人議會廳</text>
+          <text x="128" y="114" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">反叛國與國家安全密審機構</text>
+          <text x="128" y="140" text-anchor="middle" fill="#5c5046" font-size="11">任期僅 1 年・不得連任防濫權</text>
+          <text x="128" y="168" text-anchor="middle" fill="#5c5046" font-size="11">天花中央：朱庇特懲戒罪惡複製品</text>
+          <rect x="248" y="50" width="208" height="160" rx="10" fill="#fcf4e3" stroke="#c48c2c" stroke-width="3"/>
+          <text x="352" y="82" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">指南針廳 ＆ 獅子口</text>
+          <rect x="304" y="98" width="96" height="46" rx="8" fill="#e9dac0" stroke="#8b261d" stroke-width="2"/>
+          <text x="352" y="120" text-anchor="middle" fill="#8b261d" font-size="12" font-weight="900">🦁 獅子口</text>
+          <text x="352" y="136" text-anchor="middle" fill="#5c5046" font-size="9.5">DENONTIE SECRETE</text>
+          <text x="352" y="168" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">收匿名的犯罪或貪腐檢舉</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">05 十人議會廳 ➔ 指南針廳候審室與牆面「獅子口」</text>
+        </svg>`,
+        6: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="50" width="208" height="160" rx="10" fill="#fff" stroke="#c48c2c" stroke-width="3"/>
+          <text x="128" y="84" text-anchor="middle" fill="#875c15" font-size="13.5" font-weight="900">刑訊室（3F 內側）</text>
+          <text x="128" y="118" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">保留天花滑輪吊繩機關</text>
+          <text x="128" y="146" text-anchor="middle" fill="#5c5046" font-size="11">審訊須有醫師與書記官在場</text>
+          <text x="128" y="176" text-anchor="middle" fill="#8b261d" font-size="11" font-weight="800">須提前預約官方秘密行程</text>
+          <rect x="248" y="50" width="208" height="160" rx="10" fill="#5e4637" stroke="#c48c2c" stroke-width="3"/>
+          <text x="352" y="84" text-anchor="middle" fill="#ffe194" font-size="13.5" font-weight="900">鉛屋監獄（4F 閣樓）</text>
+          <text x="352" y="116" text-anchor="middle" fill="#fff" font-size="11.5">屋頂鋪鉛板・夏熱冬冷</text>
+          <text x="352" y="142" text-anchor="middle" fill="#f2dec0" font-size="11">1756 年卡薩諾瓦鑿穿天花</text>
+          <text x="352" y="164" text-anchor="middle" fill="#f2dec0" font-size="11">翻過屋頂由宮內下樓越獄</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#875c15"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">06 秘密行程特別票區：刑訊室與閣樓鉛屋監獄</text>
+        </svg>`,
+        7: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="52" width="100" height="148" rx="8" fill="#fff" stroke="#8b261d" stroke-width="2.5"/>
+          <text x="74" y="84" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">第 2 室</text>
+          <text x="74" y="114" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">加塔梅拉塔廳</text>
+          <text x="74" y="138" text-anchor="middle" fill="#5c5046" font-size="10">盔甲與武器</text>
+          <rect x="134" y="52" width="100" height="148" rx="8" fill="#fff" stroke="#8b261d" stroke-width="2.5"/>
+          <text x="184" y="84" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">第 2 室</text>
+          <text x="184" y="114" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">亨利四世贈甲</text>
+          <text x="184" y="138" text-anchor="middle" fill="#5c5046" font-size="10">鄂圖曼軍旗</text>
+          <rect x="244" y="52" width="100" height="148" rx="8" fill="#fcf4e3" stroke="#c48c2c" stroke-width="2.5"/>
+          <text x="294" y="84" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">第 3 室</text>
+          <text x="294" y="114" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">莫羅西尼廳</text>
+          <text x="294" y="138" text-anchor="middle" fill="#5c5046" font-size="10">20 管輪式火銃</text>
+          <rect x="354" y="52" width="102" height="148" rx="8" fill="#fcf4e3" stroke="#c48c2c" stroke-width="2.5"/>
+          <text x="405" y="84" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">第 4 室</text>
+          <text x="405" y="114" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">觸發隱藏手槍</text>
+          <text x="405" y="138" text-anchor="middle" fill="#5c5046" font-size="10">十字弓與短槍</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">07 兵器庫（2 樓四間展室・十人議會直管武庫）</text>
+        </svg>`,
+        8: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="48" width="432" height="162" rx="10" fill="#fff" stroke="#8b261d" stroke-width="3"/>
+          <rect x="36" y="60" width="408" height="24" rx="5" fill="#2b211b"/>
+          <text x="240" y="76" text-anchor="middle" fill="#ffe194" font-size="11" font-weight="800">牆面上緣：76 位總督肖像帶（靠近《天堂》右側角落＝法利耶羅黑布）</text>
+          <rect x="36" y="96" width="198" height="98" rx="8" fill="#fcf4e3" stroke="#c48c2c" stroke-width="2.5"/>
+          <text x="135" y="126" text-anchor="middle" fill="#8b261d" font-size="13" font-weight="900">正面主牆：丁托列托《天堂》</text>
+          <text x="135" y="150" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">22 × 7 公尺・約 500 人物</text>
+          <text x="135" y="172" text-anchor="middle" fill="#5c5046" font-size="10.5">位於總督寶座正後方</text>
+          <rect x="246" y="96" width="198" height="98" rx="8" fill="#eef4fa" stroke="#234c78" stroke-width="2.5"/>
+          <text x="345" y="126" text-anchor="middle" fill="#234c78" font-size="13" font-weight="900">天花板：委羅內塞《威尼斯的勝利》</text>
+          <text x="345" y="150" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">寶座側上方橢圓畫框</text>
+          <text x="345" y="172" text-anchor="middle" fill="#5c5046" font-size="10.5">三層透視構圖（加冕／美德／市民）</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">08 大議會廳（53 × 25 公尺無柱大廳・三大重點位置）</text>
+        </svg>`,
+        9: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#e7f3ec"/>
+          <rect x="20" y="54" width="132" height="148" rx="9" fill="#fff" stroke="#8b261d" stroke-width="2.5"/>
+          <text x="86" y="88" text-anchor="middle" fill="#8b261d" font-size="13" font-weight="900">① 投票廳</text>
+          <text x="86" y="116" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">9 輪抽籤與計票</text>
+          <text x="86" y="140" text-anchor="middle" fill="#5c5046" font-size="10.5">延續後 39 位總督像</text>
+          <rect x="170" y="82" width="140" height="92" rx="9" fill="#fcf4e3" stroke="#c48c2c" stroke-width="3"/>
+          <text x="240" y="114" text-anchor="middle" fill="#8b261d" font-size="13" font-weight="900">② 嘆息橋內部</text>
+          <text x="240" y="138" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">雙走道石牆分隔</text>
+          <text x="240" y="158" text-anchor="middle" fill="#5c5046" font-size="10.5">石花窗望運河瀉湖</text>
+          <rect x="328" y="54" width="132" height="148" rx="9" fill="#fff" stroke="#245c43" stroke-width="2.5"/>
+          <text x="394" y="88" text-anchor="middle" fill="#245c43" font-size="13" font-weight="900">③ 新監獄</text>
+          <text x="394" y="116" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">雙層石牆與鐵柵</text>
+          <text x="394" y="140" text-anchor="middle" fill="#5c5046" font-size="10.5">看囚犯牆面刻字</text>
+          <text x="394" y="168" text-anchor="middle" fill="#245c43" font-size="10.5" font-weight="800">➔ 繞回中庭離場</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#245c43"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">09 單向動線：投票廳 ➔ 嘆息橋 ➔ 新監獄</text>
+        </svg>`,
+        10: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#eef6fb"/>
+          <rect x="24" y="52" width="206" height="156" rx="10" fill="#fff" stroke="#234c78" stroke-width="2.5"/>
+          <text x="127" y="84" text-anchor="middle" fill="#234c78" font-size="13" font-weight="900">寄物處</text>
+          <text x="127" y="114" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">🎒 領背包</text>
+          <text x="127" y="140" text-anchor="middle" fill="#5c5046" font-size="11"></text>
+          <text x="127" y="176" text-anchor="middle" fill="#8b261d" font-size="11.5" font-weight="800"></text>
+          <rect x="248" y="52" width="208" height="156" rx="10" fill="#fff" stroke="#245c43" stroke-width="3"/>
+          <text x="352" y="84" text-anchor="middle" fill="#245c43" font-size="13.5" font-weight="900">文件門出口（西側）</text>
+          <text x="352" y="114" text-anchor="middle" fill="#231c17" font-size="11.5" font-weight="800">出門回頭看總督跪飛獅像</text>
+          <text x="352" y="142" text-anchor="middle" fill="#5c5046" font-size="11">保留聯票續逛聖馬可廣場對面：</text>
+          <text x="352" y="164" text-anchor="middle" fill="#245c43" font-size="11" font-weight="800">科雷爾博物館／考古館／圖書館</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#245c43"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">10 領包 ➔ 文件門離場（保留聯票）</text>
+        </svg>`
+      };
+      return svgs[stopId] || svgs[1];
+    }
+
+    function getOfflineArtworkSvg(art, stopNum) {
+      const shortTitle = art.name.replace(/【[^】]*】/g, "").replace(/（[^）]*）/g, "").replace(/[《》]/g, "").slice(0, 12);
+      return `<svg viewBox="0 0 240 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="180" fill="#f4ebda"/>
+        <rect x="10" y="10" width="220" height="160" rx="8" fill="#fffdf9" stroke="#c48c2c" stroke-width="3"/>
+        <rect x="66" y="28" width="108" height="22" rx="11" fill="#8b261d"/>
+        <text x="120" y="43" text-anchor="middle" fill="#ffefd0" font-size="11" font-weight="800">第 ${stopNum} 站 必看亮點</text>
+        <text x="120" y="92" text-anchor="middle" fill="#231c17" font-size="14" font-weight="900">${shortTitle}</text>
+        <text x="120" y="124" text-anchor="middle" fill="#8b261d" font-size="11" font-weight="700">🏛️ 離線實景辨識卡</text>
+      </svg>`;
+    }
+
+    /* Multi-Fallback Image Loader with 429 retry before offline SVG */
+    function handleImgFallback(imgEl, kind, stopId) {
+      if (!imgEl) return;
+      const retried = imgEl.getAttribute("data-retried") === "1";
+      if (!retried && navigator.onLine !== false) {
+        imgEl.setAttribute("data-retried", "1");
+        const curSrc = imgEl.src;
+        const jitter = 400 + Math.floor(Math.random() * 800);
+        setTimeout(() => {
+          imgEl.src = curSrc;
+        }, jitter);
+        return;
+      }
+
+      let fallbacks = [];
+      try {
+        fallbacks = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
+      } catch (e) {}
+
+      if (fallbacks.length > 0) {
+        const nextUrl = fallbacks.shift();
+        imgEl.setAttribute("data-fallbacks", JSON.stringify(fallbacks));
+        imgEl.setAttribute("data-retried", "0");
+        imgEl.src = nextUrl;
+        return;
+      }
+
+      if (kind === "stop" && stopId) {
+        const stage = document.getElementById(`vstage-${stopId}`);
+        if (stage) stage.classList.add("use-svg");
+        state.visualMode[stopId] = "svg";
+        const box = stage && stage.closest(".visual-box");
+        if (box) {
+          const chips = box.querySelectorAll(".v-chip");
+          if (chips[0]) chips[0].classList.remove("active");
+          if (chips[1]) chips[1].classList.add("active");
+        }
+      } else {
+        const wrap = imgEl.parentElement;
+        if (wrap) wrap.classList.add("use-svg");
+      }
+    }
+    window.handleImgFallback = handleImgFallback;
+
+    /* ============================================================
+       4. State Management
+       ============================================================ */
+    const STORAGE_KEY = "palazzo_ducale_concise_guide_2027_v1";
+    let state = {
+      route: "classic",
+      activeStop: 1,
+      activeTab: "guide",
+      checkedArts: {},
+      visitedStops: {},
+      collapsedStops: {},
+      expandedTexts: {},
+      visualMode: {},
+      textScale: 1.05,
+      readingMode: "compact",
+      voiceMode: "ai",
+      speechRate: 1.0,
+      artFilter: "all"
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+          state.visualMode = {}; // Always retry live photos on reload
+        } else {
+          STOPS_DATA.forEach(s => {
+            state.collapsedStops[s.id] = s.id !== 1;
+            state.expandedTexts[s.id] = false;
+          });
+        }
+      } catch (e) {
+        STOPS_DATA.forEach(s => {
+          state.collapsedStops[s.id] = s.id !== 1;
+        });
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* ============================================================
+       5. Pure-Chinese Dual-Engine Audio Guide
+       ============================================================ */
+    const audioState = {
+      activeKey: null,
+      isPaused: false,
+      title: "",
+      currentText: "",
+      currentSnippet: "",
+      progressPct: 0,
+      currentAudioEl: null,
+      playToken: 0,
+      ttsCache: {},
+      offlineChunks: [],
+      offlineChunkIdx: 0
+    };
+
+    function sanitizePureChineseSpeech(raw) {
+      if (!raw) return "";
+      return raw
+        .replace(/1F/gi, "一樓")
+        .replace(/2F/gi, "二樓")
+        .replace(/3F/gi, "三樓")
+        .replace(/4F/gi, "四樓")
+        .replace(/24K/gi, "二十四K")
+        .replace(/[（(][^）)]*[A-Za-zÀ-ÿ][^）)]*[）)]/g, "")
+        .replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’\-–—\s\/\.]*[A-Za-zÀ-ÿ]/g, "")
+        .replace(/\b[A-Za-zÀ-ÿ]\b/g, "")
+        .replace(/[⚠️🚨💡📸🚻📮✨👑⭐⚡★①②③④⑤🚪🎨📷🗺️🔊🎙️📖🪧🧭✅❌⛔⬅➡⬆⬇⛪🎒📍✓○🎫👟💧🦁]/g, "")
+        .replace(/\n+/g, "。")
+        .replace(/[\s]{2,}/g, " ")
+        .replace(/。{2,}/g, "。")
+        .trim();
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binaryString = atob(base64);
+      const bytes = new Uint8Array(binaryString.length);
+      for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function pcmToWav(pcm16, sampleRate) {
+      const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + pcm16.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, pcm16.length * 2, true);
+      for (let i = 0, off = 44; i < pcm16.length; i++, off += 2) view.setInt16(off, pcm16[i], true);
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    async function fetchGeminiTtsUrl(pureChineseText) {
+      const cacheKey = pureChineseText.slice(0, 120) + "_" + pureChineseText.length;
+      if (audioState.ttsCache[cacheKey]) return audioState.ttsCache[cacheKey];
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `請用平實、清楚、自然的導覽口吻，以標準流暢的台灣繁體中文念出以下導覽內容（直接開始念，不要加開場白）：\n${pureChineseText}`
+          }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Sulafat" } } }
+        },
+        model: "gemini-2.5-flash-preview-tts"
+      };
+
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 12000);
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const part = json?.candidates?.[0]?.content?.parts?.[0];
+        const data = part?.inlineData?.data;
+        const mime = part?.inlineData?.mimeType || "";
+        if (data && mime.startsWith("audio/")) {
+          const rateMatch = mime.match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          const wavBlob = pcmToWav(new Int16Array(base64ToArrayBuffer(data)), sampleRate);
+          const url = URL.createObjectURL(wavBlob);
+          audioState.ttsCache[cacheKey] = url;
+          return url;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function pickBestZhVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const zhTw = voices.filter(v => v.lang && (v.lang.toLowerCase().includes("zh-tw") || v.lang.toLowerCase().includes("zh_tw")));
+      const preferred = ["Natural", "Neural", "Enhanced", "Premium", "HsiaoChen", "YunJhe", "Meijia", "Google"];
+      for (const kw of preferred) {
+        const found = zhTw.find(v => v.name && v.name.includes(kw));
+        if (found) return found;
+      }
+      return zhTw[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh")) || null;
+    }
+
+    function splitNaturalSentences(text) {
+      const parts = text.match(/[^。！？；]+[。！？；]?/g) || [text];
+      return parts.map(s => s.trim()).filter(Boolean);
+    }
+
+    function stopEngines() {
+      audioState.playToken++;
+      if (audioState.currentAudioEl) {
+        try { audioState.currentAudioEl.pause(); audioState.currentAudioEl.src = ""; } catch (e) {}
+        audioState.currentAudioEl = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    async function speakText(key, title, rawText) {
+      if (audioState.activeKey === key && !audioState.isPaused) {
+        stopAudio();
+        return;
+      }
+      const pureText = sanitizePureChineseSpeech(rawText);
+      if (!pureText) return;
+
+      stopEngines();
+      const myToken = audioState.playToken;
+      audioState.activeKey = key;
+      audioState.isPaused = false;
+      audioState.title = title;
+      audioState.currentText = pureText;
+
+      const sentences = splitNaturalSentences(pureText);
+      audioState.currentSnippet = sentences[0] || pureText.slice(0, 38);
+      audioState.progressPct = 5;
+
+      if (state.voiceMode === "ai" && navigator.onLine !== false) {
+        updateAudioUI(true, "✨ 正在準備自然中文語音...");
+        const wavUrl = await fetchGeminiTtsUrl(pureText);
+        if (myToken !== audioState.playToken) return;
+        if (wavUrl) {
+          try {
+            const audio = new Audio(wavUrl);
+            audio.playbackRate = state.speechRate || 1.0;
+            audioState.currentAudioEl = audio;
+            const totalChars = sentences.reduce((sum, s) => sum + s.length, 0) || 1;
+            const sentenceEnds = [];
+            let acc = 0;
+            sentences.forEach(s => { acc += s.length; sentenceEnds.push(acc / totalChars); });
+
+            audio.onplay = () => { if (myToken === audioState.playToken) updateAudioUI(true, "✨ AI 自然中文導覽播放中"); };
+            audio.ontimeupdate = () => {
+              if (myToken !== audioState.playToken || !audio.duration) return;
+              const ratio = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
+              audioState.progressPct = Math.round(ratio * 100);
+              const idx = sentenceEnds.findIndex(end => ratio <= end);
+              audioState.currentSnippet = sentences[idx === -1 ? sentences.length - 1 : idx] || audioState.currentSnippet;
+              updateLiveReadingBar();
+            };
+            audio.onended = () => {
+              if (myToken !== audioState.playToken) return;
+              audioState.currentAudioEl = null;
+              audioState.activeKey = null;
+              audioState.isPaused = false;
+              audioState.progressPct = 0;
+              audioState.currentSnippet = "";
+              updateAudioUI(false);
+            };
+            audio.onerror = () => { if (myToken === audioState.playToken) startOfflineChunkedSpeech(myToken, pureText); };
+            await audio.play();
+            return;
+          } catch (e) {}
+        }
+      }
+
+      if (myToken === audioState.playToken) {
+        startOfflineChunkedSpeech(myToken, pureText);
+      }
+    }
+
+    function startOfflineChunkedSpeech(myToken, pureText) {
+      if (!("speechSynthesis" in window)) {
+        showToast("目前瀏覽器不支援語音播放功能。");
+        audioState.activeKey = null;
+        updateAudioUI(false);
+        return;
+      }
+      audioState.offlineChunks = splitNaturalSentences(pureText);
+      audioState.offlineChunkIdx = 0;
+      updateAudioUI(true, "📶 離線中文語音導覽播放中");
+
+      const speakNextChunk = () => {
+        if (myToken !== audioState.playToken) return;
+        if (audioState.offlineChunkIdx >= audioState.offlineChunks.length) {
+          audioState.activeKey = null;
+          audioState.isPaused = false;
+          audioState.progressPct = 0;
+          audioState.currentSnippet = "";
+          updateAudioUI(false);
+          return;
+        }
+        const sentence = audioState.offlineChunks[audioState.offlineChunkIdx];
+        audioState.currentSnippet = sentence;
+        audioState.progressPct = Math.round(((audioState.offlineChunkIdx + 1) / audioState.offlineChunks.length) * 100);
+        updateLiveReadingBar();
+
+        const utter = new SpeechSynthesisUtterance(sentence);
+        utter.lang = "zh-TW";
+        utter.rate = Math.max(0.75, Math.min(1.45, (state.speechRate || 1.0) * 0.96));
+        utter.pitch = 1.02;
+        const voice = pickBestZhVoice();
+        if (voice) utter.voice = voice;
+
+        utter.onend = () => {
+          if (myToken !== audioState.playToken) return;
+          audioState.offlineChunkIdx++;
+          setTimeout(speakNextChunk, 200);
+        };
+        utter.onerror = () => {
+          if (myToken !== audioState.playToken) return;
+          audioState.activeKey = null;
+          audioState.isPaused = false;
+          updateAudioUI(false);
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      try {
+        window.speechSynthesis.cancel();
+        speakNextChunk();
+      } catch (e) {}
+    }
+
+    function speakStop(event, stopId) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      speakText(`stop-${stop.id}`, `第 ${stop.num} 站 ▸ ${stop.title}`, stop.speechText);
+    }
+
+    function speakSection(event, stopId, sectionType, paraIdx) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      if (sectionType === "glance") {
+        speakText(`glance-${stop.id}`, `第 ${stop.num} 站 ▸ ⚡ 3秒一眼看點`, stop.glancePoints.join("。"));
+      } else if (sectionType === "warn" && stop.warning) {
+        speakText(`warn-${stop.id}`, `第 ${stop.num} 站 ▸ ⚠️ 關鍵提醒`, stop.warning);
+      } else if (sectionType === "signs") {
+        const signText = `第 ${stop.num} 站現場指標中文對照。` + stop.signs.map((sg, idx) => `第 ${idx + 1} 個指標是，${sg.zh}`).join("。");
+        speakText(`signs-${stop.id}`, `第 ${stop.num} 站 ▸ 🪧 現場指標`, signText);
+      } else if (sectionType === "deep-para") {
+        const paras = stop.deepStory.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+        if (paras[paraIdx]) speakText(`deep-${stop.id}-p${paraIdx}`, `第 ${stop.num} 站 ▸ 補充資料第 ${paraIdx + 1} 段`, paras[paraIdx]);
+      }
+    }
+
+    function speakArtwork(event, stopId, artId) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      const art = stop.artworks.find(a => a.id === artId);
+      if (!art) return;
+      speakText(`art-${art.id}`, `第 ${stop.num} 站 ▸ ${art.name}`, `${art.name}。${art.tip}`);
+    }
+
+    function speakSignRef(event, signId) {
+      if (event) event.stopPropagation();
+      const item = SIGNS_DATA.find(s => s.id === signId);
+      if (!item) return;
+      speakText(`signref-${item.id}`, `指標速查 ▸ ${item.zh}`, `這個指標的意思是，${item.zh}。${item.note}`);
+    }
+
+    function scrollToActiveSpeechBlock() {
+      if (!audioState.activeKey) return;
+      const candidates = Array.from(document.querySelectorAll(`[data-speech-block="${audioState.activeKey}"]`));
+      const target = candidates.find(el => el.offsetParent !== null) || candidates[0];
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function updateLiveReadingBar() {
+      const snipEl = document.getElementById("audio-snippet");
+      const fillEl = document.getElementById("audio-progress-fill");
+      if (snipEl) snipEl.textContent = audioState.currentSnippet ? `正念到：「${audioState.currentSnippet}」` : "";
+      if (fillEl) fillEl.style.width = `${audioState.progressPct || 0}%`;
+    }
+
+    function syncReadingHighlight() {
+      document.querySelectorAll(".speaking-active").forEach(el => el.classList.remove("speaking-active"));
+      document.querySelectorAll(".now-reading-badge").forEach(el => el.remove());
+      if (!audioState.activeKey) return;
+      document.querySelectorAll(`[data-speech-block="${audioState.activeKey}"]`).forEach(target => {
+        target.classList.add("speaking-active");
+        const badge = document.createElement("div");
+        badge.className = `now-reading-badge ${audioState.isPaused ? "paused" : ""}`;
+        badge.innerHTML = `<span class="reading-eq"><i></i><i></i><i></i></span><span>${audioState.isPaused ? "⏸ 已暫停" : "正在朗讀這一段"}</span>`;
+        if (target.classList.contains("stop-card")) {
+          const host = target.classList.contains("collapsed") ? target.querySelector(".stop-title-block") : target.querySelector(".stop-body");
+          if (host) host.prepend(badge);
+        } else {
+          target.prepend(badge);
+        }
+      });
+    }
+
+    function togglePauseAudio() {
+      if (!audioState.activeKey) return;
+      if (audioState.currentAudioEl) {
+        if (audioState.isPaused) { audioState.currentAudioEl.play(); audioState.isPaused = false; }
+        else { audioState.currentAudioEl.pause(); audioState.isPaused = true; }
+        updateAudioUI(true);
+        return;
+      }
+      if ("speechSynthesis" in window) {
+        if (audioState.isPaused) { window.speechSynthesis.resume(); audioState.isPaused = false; }
+        else { window.speechSynthesis.pause(); audioState.isPaused = true; }
+        updateAudioUI(true);
+      }
+    }
+
+    function stopAudio() {
+      stopEngines();
+      audioState.activeKey = null;
+      audioState.isPaused = false;
+      audioState.progressPct = 0;
+      audioState.currentSnippet = "";
+      updateAudioUI(false);
+    }
+
+    function cycleSpeechRate() {
+      const rates = [0.9, 1.0, 1.15, 1.3];
+      state.speechRate = rates[(rates.indexOf(state.speechRate) + 1) % rates.length];
+      saveState();
+      document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      if (audioState.currentAudioEl) audioState.currentAudioEl.playbackRate = state.speechRate;
+    }
+
+    function updateAudioUI(isVisible, customStatus) {
+      document.getElementById("audio-bar").classList.toggle("visible", isVisible);
+      document.getElementById("audio-title").textContent = audioState.title || "";
+      document.getElementById("audio-status").textContent = customStatus || (audioState.isPaused ? "⏸ 語音已暫停" : "🔊 純中文自然導覽播放中");
+      document.getElementById("btn-audio-pause").textContent = audioState.isPaused ? "▶ 繼續" : "⏸ 暫停";
+      document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      updateLiveReadingBar();
+
+      document.querySelectorAll("[data-audio-key]").forEach(btn => {
+        const isThis = btn.getAttribute("data-audio-key") === audioState.activeKey;
+        btn.classList.toggle("speaking", isThis);
+        btn.textContent = isThis ? "⏹ 停止" : (btn.getAttribute("data-default-label") || "🔊 聽");
+      });
+      syncReadingHighlight();
+    }
+
+    function escapeAttrJson(arr) {
+      return JSON.stringify(arr || []).replace(/'/g, "&#39;");
+    }
+
+    /* ============================================================
+       6. Render Stop Cards, Gallery, Signs & Interactions
+       ============================================================ */
+    function renderStops() {
+      const container = document.getElementById("panel-guide");
+      container.innerHTML = STOPS_DATA.map(stop => {
+        const inRoute = stop.routes.includes(state.route);
+        const isVisited = !!state.visitedStops[stop.id];
+        const isCollapsed = !!state.collapsedStops[stop.id];
+        const isActive = state.activeStop === stop.id;
+        const isStoryExpanded = state.readingMode === "full" || !!state.expandedTexts[stop.id];
+        const useSvg = state.visualMode[stop.id] === "svg";
+        const isSpeakingStop = audioState.activeKey === `stop-${stop.id}`;
+        const isSpeakingGlance = audioState.activeKey === `glance-${stop.id}`;
+        const isSpeakingWarn = audioState.activeKey === `warn-${stop.id}`;
+        const isSpeakingSigns = audioState.activeKey === `signs-${stop.id}`;
+        const deepParas = stop.deepStory.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+        const nextStop = getNextRouteStop(stop.id);
+
+        return `
+          <article id="stop-card-${stop.id}" data-speech-block="stop-${stop.id}" class="stop-card ${isActive ? "active-card" : ""} ${isVisited ? "visited" : ""} ${isCollapsed ? "collapsed" : ""} ${!inRoute ? "skipped-route" : ""}">
+            <div class="stop-head" onclick="toggleCardCollapse(${stop.id})">
+              <div class="stop-head-left">
+                <div class="stop-num">${isVisited ? "✓" : stop.num}</div>
+                <div class="stop-title-block">
+                  <div class="stop-title">${stop.title}</div>
+                  <div class="stop-it-sub">
+                    <span>🇮🇹 ${stop.it}</span>
+                    <span class="floor-badge">${stop.floor}</span>
+                    ${!inRoute ? `<span class="route-skip-tag">${stop.skipLabel || "目前路線略過"}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="head-right-controls">
+                <button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})">
+                  ${isSpeakingStop ? "⏹ 停止" : "🔊 聽全站"}
+                </button>
+                <div class="toggle-chevron" aria-label="展開或收合">▾</div>
+              </div>
+            </div>
+
+            <div class="stop-body">
+              <!-- 3-Second Glance Bullet Box -->
+              <div class="glance-box" data-speech-block="glance-${stop.id}">
+                <div class="section-head-row">
+                  <div class="info-label">⚡ 3 秒一眼看點（看現場重點）</div>
+                  <button class="btn-art-speak ${isSpeakingGlance ? "speaking" : ""}" data-audio-key="glance-${stop.id}" data-default-label="🔊 聽重點" onclick="speakSection(event, ${stop.id}, 'glance')">
+                    ${isSpeakingGlance ? "⏹ 停止" : "🔊 聽重點"}
+                  </button>
+                </div>
+                <ul class="glance-list">
+                  ${stop.glancePoints.map(pt => `<li>${pt}</li>`).join("")}
+                </ul>
+              </div>
+
+              ${stop.warning ? `
+                <div class="${stop.warningType === "danger" ? "danger-box" : "warn-box"}" data-speech-block="warn-${stop.id}">
+                  <div class="section-head-row">
+                    <strong>${stop.warning}</strong>
+                    <button class="btn-art-speak ${isSpeakingWarn ? "speaking" : ""}" data-audio-key="warn-${stop.id}" data-default-label="🔊 聽" onclick="speakSection(event, ${stop.id}, 'warn')">
+                      ${isSpeakingWarn ? "⏹ 停止" : "🔊 聽"}
+                    </button>
+                  </div>
+                </div>
+              ` : ""}
+
+              <!-- Visual Recognition Photo + Offline SVG -->
+              <div class="visual-box">
+                <div class="visual-topbar">
+                  <span>📷 實景</span>
+                  <div class="visual-toggle-group">
+                    <button class="v-chip ${!useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'photo')">實景照</button>
+                    <button class="v-chip ${useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'svg')">離線簡圖</button>
+                  </div>
+                </div>
+                <div class="visual-stage ${useSvg ? "use-svg" : ""}" id="vstage-${stop.id}" onclick="openLightbox(${stop.id})">
+                  <img src="${stop.photoUrl}" data-fallbacks='${escapeAttrJson(stop.photoFallbacks)}' alt="${stop.title}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'stop', ${stop.id})" />
+                  <div class="visual-svg-fallback">${getOfflineSceneSvg(stop.id)}</div>
+                </div>
+                <div class="visual-caption">
+                  <div>${stop.photoCaption}</div>
+                </div>
+              </div>
+
+              <!-- Italian Signs -->
+              <div class="info-box" data-speech-block="signs-${stop.id}">
+                <div class="section-head-row">
+                  <div class="info-label">🪧 現場抬頭指標（義 ➔ 中）</div>
+                  <button class="btn-art-speak ${isSpeakingSigns ? "speaking" : ""}" data-audio-key="signs-${stop.id}" data-default-label="🔊 聽指標" onclick="speakSection(event, ${stop.id}, 'signs')">
+                    ${isSpeakingSigns ? "⏹ 停止" : "🔊 聽指標"}
+                  </button>
+                </div>
+                <div class="sign-chips">
+                  ${stop.signs.map(sg => `
+                    <span class="sign-chip">
+                      <span class="sign-it">${sg.it}</span>
+                      <span class="sign-zh">➔ ${sg.zh}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Must-See Landmarks Checklist + Horizontal Quick Strip -->
+              ${stop.artworks.length > 0 ? `
+                <div>
+                  <div class="art-section-title">
+                    <span>🏛️ 本站必看亮點</span>
+                    <span style="font-size:11.5px;color:var(--ink-muted);">共 ${stop.artworks.length} 項</span>
+                  </div>
+                  ${stop.artworks.length > 1 ? `
+                    <div class="art-strip-wrap">
+                      <div class="art-strip-track">
+                        ${stop.artworks.map(art => `
+                          <div class="art-strip-thumb" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)" title="${art.name}">
+                            <div class="art-strip-img-box">
+                              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                              <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+                            </div>
+                            <div class="art-strip-label">${art.name.replace(/【[^】]*】/g, "").replace(/（[^）]*）/g, "").replace(/[《》]/g, "")}</div>
+                          </div>
+                        `).join("")}
+                      </div>
+                    </div>
+                  ` : ""}
+                  <div class="art-list">
+                    ${stop.artworks.map(art => {
+                      const isChecked = !!state.checkedArts[art.id];
+                      const isArtSpeak = audioState.activeKey === `art-${art.id}`;
+                      return `
+                        <div class="art-item ${isChecked ? "checked" : ""}" data-speech-block="art-${art.id}">
+                          <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" aria-label="標記已看 ${art.name}" />
+                          <div class="art-thumb-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)">
+                            <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                            <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+                            <span class="art-zoom-badge">🔍 放大</span>
+                          </div>
+                          <div class="art-content">
+                            <div class="art-top">
+                              <div class="art-name">${art.name}</div>
+                              <button class="btn-art-speak ${isArtSpeak ? "speaking" : ""}" data-audio-key="art-${art.id}" data-default-label="🔊 聽" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                                ${isArtSpeak ? "⏹ 停止" : "🔊 聽"}
+                              </button>
+                            </div>
+                            <div class="art-meta">🇮🇹 ${art.itName}</div>
+                            <div class="art-tip">${art.tip}</div>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              <!-- Optional Collapsed Background -->
+              <div class="deep-story-box">
+                <div class="deep-story-head">
+                  <div class="info-label" style="margin:0;">📖 補充背景資料</div>
+                  ${state.readingMode !== "full" ? `
+                    <button class="btn-expand-text" style="margin-top:0;" onclick="toggleDeepText(${stop.id})">
+                      ${isStoryExpanded ? "▲ 收合資料" : `▼ 展開 (${deepParas.length} 短段)`}
+                    </button>
+                  ` : ""}
+                </div>
+                ${isStoryExpanded ? `
+                  <div>
+                    ${deepParas.map((para, pIdx) => {
+                      const pKey = `deep-${stop.id}-p${pIdx}`;
+                      const isSpeakingPara = audioState.activeKey === pKey;
+                      return `
+                        <div class="story-para" data-speech-block="${pKey}">
+                          <div class="story-para-head">
+                            <span>第 ${pIdx + 1} 段</span>
+                            <button class="btn-art-speak ${isSpeakingPara ? "speaking" : ""}" data-audio-key="${pKey}" data-default-label="🔊 聽這段" onclick="speakSection(event, ${stop.id}, 'deep-para', ${pIdx})">
+                              ${isSpeakingPara ? "⏹ 停止" : "🔊 聽這段"}
+                            </button>
+                          </div>
+                          <div>${para}</div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <!-- Footer -->
+              <div class="stop-footer">
+                <button class="btn-visited ${isVisited ? "done" : ""}" onclick="toggleVisited(${stop.id})">
+                  ${isVisited ? "✓ 已走完本站" : "○ 標記已走過"}
+                </button>
+                ${nextStop ? `
+                  <button class="btn-next-stop" onclick="selectStop(${nextStop.id})">
+                    下一站：${nextStop.num}. ${nextStop.title.slice(0, 11)} ➔
+                  </button>
+                ` : `<span style="font-size:12.5px;font-weight:800;color:var(--forest);">✓ 已抵達文件門出口，聯票請保留</span>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateProgressStats();
+      updateMapVisuals();
+      syncReadingHighlight();
+    }
+
+    function setVisualMode(stopId, mode) {
+      state.visualMode[stopId] = mode;
+      saveState();
+      renderStops();
+    }
+
+    /* ============================================================
+       Lightbox (Uses Currently Resolved Img Src if Available)
+       ============================================================ */
+    const lightboxState = { slides: [], index: 0, touchStartX: 0 };
+
+    function openLightboxWithSlides(slides, startIdx) {
+      if (!slides || !slides.length) return;
+      lightboxState.slides = slides;
+      lightboxState.index = Math.max(0, Math.min(startIdx || 0, slides.length - 1));
+      renderLightboxSlide();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function renderLightboxSlide() {
+      const slides = lightboxState.slides;
+      const cur = slides[lightboxState.index];
+      const total = slides.length;
+      document.getElementById("lightbox-counter").textContent = `${lightboxState.index + 1} / ${total}`;
+      document.getElementById("lightbox-title").textContent = cur.title;
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.setAttribute("data-fallbacks", JSON.stringify(cur.fallbacks || []));
+      imgEl.setAttribute("data-retried", "0");
+      imgEl.src = cur.url;
+      document.getElementById("lightbox-caption").textContent = cur.caption || "";
+      document.getElementById("lightbox-prev").classList.toggle("hidden-nav", total <= 1);
+      document.getElementById("lightbox-next").classList.toggle("hidden-nav", total <= 1);
+
+      const stripEl = document.getElementById("lightbox-filmstrip");
+      if (total > 1) {
+        stripEl.classList.remove("hidden-strip");
+        stripEl.innerHTML = slides.map((s, idx) => `
+          <button class="film-thumb ${idx === lightboxState.index ? "active" : ""}" onclick="jumpLightboxSlide(${idx})">
+            <img src="${s.url}" alt="${s.title}" loading="eager" referrerpolicy="no-referrer" />
+          </button>
+        `).join("");
+      } else {
+        stripEl.classList.add("hidden-strip");
+      }
+    }
+
+    function stepLightbox(delta) {
+      const total = lightboxState.slides.length;
+      if (total <= 1) return;
+      lightboxState.index = (lightboxState.index + delta + total) % total;
+      renderLightboxSlide();
+    }
+
+    function jumpLightboxSlide(idx) {
+      lightboxState.index = idx;
+      renderLightboxSlide();
+    }
+
+    function openLightbox(stopId) {
+      if (state.visualMode[stopId] === "svg") return;
+      const slides = STOPS_DATA.map(s => {
+        const renderedImg = document.querySelector(`#vstage-${s.id} img`);
+        return {
+          url: (renderedImg && renderedImg.currentSrc) ? renderedImg.currentSrc : s.photoUrl,
+          fallbacks: s.photoFallbacks || [],
+          title: `${s.num}. ${s.title}`,
+          caption: s.photoCaption
+        };
+      });
+      const idx = STOPS_DATA.findIndex(s => s.id === stopId);
+      openLightboxWithSlides(slides, idx >= 0 ? idx : 0);
+    }
+
+    function openArtworkLightbox(event, stopId, artId, useAll) {
+      if (event) event.stopPropagation();
+      const slides = [];
+      (useAll ? STOPS_DATA : STOPS_DATA.filter(s => s.id === stopId)).forEach(st => {
+        st.artworks.forEach(a => {
+          const domImg = document.querySelector(`[data-speech-block="art-${a.id}"] img`);
+          slides.push({
+            url: (domImg && domImg.currentSrc) ? domImg.currentSrc : a.photoUrl,
+            fallbacks: a.photoFallbacks || [],
+            title: `${a.name}（第 ${st.num} 站）`,
+            caption: `${a.name}（${a.itName}）— ${a.tip}`,
+            artId: a.id
+          });
+        });
+      });
+      const idx = slides.findIndex(s => s.artId === artId);
+      openLightboxWithSlides(slides, idx >= 0 ? idx : 0);
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    (function setupSwipe() {
+      const stage = document.getElementById("lightbox-stage");
+      if (!stage) return;
+      stage.addEventListener("touchstart", e => { if (e.touches.length === 1) lightboxState.touchStartX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - lightboxState.touchStartX;
+        if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    function toggleCardCollapse(stopId) {
+      state.activeStop = stopId;
+      state.collapsedStops[stopId] = !state.collapsedStops[stopId];
+      saveState();
+      renderStops();
+    }
+
+    function toggleDeepText(stopId) {
+      state.expandedTexts[stopId] = !state.expandedTexts[stopId];
+      saveState();
+      renderStops();
+    }
+
+    function toggleArtwork(artId) {
+      state.checkedArts[artId] = !state.checkedArts[artId];
+      saveState();
+      renderStops();
+      renderArtworkGallery();
+    }
+
+    function toggleVisited(stopId) {
+      state.visitedStops[stopId] = !state.visitedStops[stopId];
+      saveState();
+      renderStops();
+    }
+
+    function getNextRouteStop(currentId) {
+      const idx = STOPS_DATA.findIndex(s => s.id === currentId);
+      for (let i = idx + 1; i < STOPS_DATA.length; i++) {
+        if (STOPS_DATA[i].routes.includes(state.route)) return STOPS_DATA[i];
+      }
+      return null;
+    }
+
+    function selectStop(stopId) {
+      state.activeStop = stopId;
+      switchTab("guide");
+      if (state.readingMode === "compact") {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = s.id !== stopId; });
+      } else {
+        state.collapsedStops[stopId] = false;
+      }
+      saveState();
+      renderStops();
+      const el = document.getElementById(`stop-card-${stopId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setRoute(routeKey) {
+      state.route = routeKey;
+      document.querySelectorAll(".route-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-route") === routeKey);
+      });
+      saveState();
+      renderStops();
+      const names = { full: "完整深度版（全 10 站）", classic: "精華順路版（9 站）", fast: "核心重點版（5 站）" };
+      showToast(`已切換為：${names[routeKey]}`);
+    }
+
+    function setTextScale(scale) {
+      state.textScale = scale;
+      document.documentElement.style.setProperty("--text-scale", String(scale));
+      document.querySelectorAll("[data-scale]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-scale")) === scale);
+      });
+      saveState();
+    }
+
+    function setReadingMode(mode) {
+      state.readingMode = mode;
+      document.getElementById("mode-compact").classList.toggle("active", mode === "compact");
+      document.getElementById("mode-full").classList.toggle("active", mode === "full");
+      if (mode === "full") {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = false; state.expandedTexts[s.id] = true; });
+      } else {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = s.id !== state.activeStop; state.expandedTexts[s.id] = false; });
+      }
+      saveState();
+      renderStops();
+    }
+
+    function switchTab(tabName) {
+      const validTabs = ["guide", "artworks", "signs"];
+      const targetTab = validTabs.includes(tabName) ? tabName : "guide";
+      state.activeTab = targetTab;
+      saveState();
+      validTabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) btn.classList.toggle("active", t === targetTab);
+        if (panel) panel.classList.toggle("panel-hidden", t !== targetTab);
+      });
+      syncReadingHighlight();
+    }
+
+    function setArtFilter(filter) {
+      state.artFilter = filter;
+      ["all", "republic", "todo", "done"].forEach(f => {
+        const el = document.getElementById(`art-filter-${f}`);
+        if (el) el.classList.toggle("active", f === filter);
+      });
+      saveState();
+      renderArtworkGallery();
+    }
+
+    function renderArtworkGallery() {
+      const grid = document.getElementById("art-gallery-grid");
+      if (!grid) return;
+      const q = (document.getElementById("art-search")?.value || "").trim().toLowerCase();
+      const allArtworks = [];
+      STOPS_DATA.forEach(stop => stop.artworks.forEach(art => allArtworks.push({ stop, art })));
+
+      const republicCount = allArtworks.filter(({ art }) => !!art.republicCore).length;
+      const doneCount = allArtworks.filter(({ art }) => !!state.checkedArts[art.id]).length;
+      document.getElementById("art-filter-all").textContent = `全部亮點 (${allArtworks.length})`;
+      document.getElementById("art-filter-republic").textContent = `🏛️ 威尼斯權力核心 (${republicCount})`;
+      document.getElementById("art-filter-todo").textContent = `⬜ 還沒看過 (${allArtworks.length - doneCount})`;
+      document.getElementById("art-filter-done").textContent = `✅ 已打卡看完 (${doneCount})`;
+
+      const filtered = allArtworks.filter(({ stop, art }) => {
+        const isChecked = !!state.checkedArts[art.id];
+        if (state.artFilter === "republic" && !art.republicCore) return false;
+        if (state.artFilter === "todo" && isChecked) return false;
+        if (state.artFilter === "done" && !isChecked) return false;
+        if (!q) return true;
+        return art.name.toLowerCase().includes(q) || art.itName.toLowerCase().includes(q) || art.tip.toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.map(({ stop, art }) => {
+        const isChecked = !!state.checkedArts[art.id];
+        const key = `art-${art.id}`;
+        const isSpeaking = audioState.activeKey === key;
+        return `
+          <article class="gallery-card ${isChecked ? "checked" : ""}" data-speech-block="${key}">
+            <div class="gallery-img-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', true)">
+              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+              <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+              <span class="gallery-stop-pill">第 ${stop.num} 站</span>
+              <span class="art-zoom-badge">🔍 放大</span>
+            </div>
+            <div class="gallery-card-body">
+              <div class="gallery-card-head">
+                <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" />
+                <div style="min-width:0;flex:1;">
+                  <div class="art-name">${art.name}</div>
+                  <div class="art-meta">🇮🇹 ${art.itName}</div>
+                </div>
+              </div>
+              <div class="art-tip">${art.tip}</div>
+              <div class="gallery-card-footer">
+                <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽重點" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                  ${isSpeaking ? "⏹ 停止" : "🔊 聽重點"}
+                </button>
+                <button class="btn-jump-stop" onclick="selectStop(${stop.id})">📍 第 ${stop.num} 站 ➔</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      syncReadingHighlight();
+    }
+
+    function updateMapVisuals() {
+      document.querySelectorAll(".map-node").forEach(node => {
+        const sid = Number(node.getAttribute("data-stop"));
+        const stopObj = STOPS_DATA.find(s => s.id === sid);
+        const inRoute = stopObj && stopObj.routes.includes(state.route);
+        node.classList.toggle("active-node", sid === state.activeStop);
+        node.classList.toggle("visited-node", !!state.visitedStops[sid]);
+        node.classList.toggle("inactive-route", !inRoute);
+      });
+      const jump = document.getElementById("quick-jump");
+      if (jump) jump.value = String(state.activeStop);
+    }
+
+    function updateProgressStats() {
+      const totalArts = STOPS_DATA.reduce((sum, s) => sum + s.artworks.length, 0);
+      const checkedCount = Object.values(state.checkedArts).filter(Boolean).length;
+      const visitedCount = Object.values(state.visitedStops).filter(Boolean).length;
+      document.getElementById("progress-badge").textContent = `🏛️ 必看亮點打卡：${checkedCount} / ${totalArts}`;
+      document.getElementById("visited-badge").textContent = `📍 已走完站點：${visitedCount} / ${STOPS_DATA.length}`;
+    }
+
+    function renderSigns() {
+      const q = (document.getElementById("sign-search")?.value || "").trim().toLowerCase();
+      const filtered = SIGNS_DATA.filter(item => !q || item.it.toLowerCase().includes(q) || item.zh.includes(q) || item.note.includes(q));
+      document.getElementById("sign-grid").innerHTML = filtered.map(item => {
+        const key = `signref-${item.id}`;
+        const isSpeaking = audioState.activeKey === key;
+        return `
+          <div class="sign-ref-card cat-${item.cat}" data-speech-block="${key}">
+            <div class="sign-ref-top">
+              <div class="sign-ref-it">${item.it}</div>
+              <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽" onclick="speakSignRef(event, '${item.id}')">
+                ${isSpeaking ? "⏹ 停止" : "🔊 聽"}
+              </button>
+            </div>
+            <div class="sign-ref-zh">➔ ${item.zh}</div>
+            <div class="sign-ref-note">${item.note}</div>
+          </div>
+        `;
+      }).join("");
+      syncReadingHighlight();
+    }
+
+    let resetArmed = false;
+    let resetTimer = null;
+    function confirmResetProgress() {
+      const btn = document.getElementById("btn-reset");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "⚠️ 再點一次確認清空";
+        showToast("請在 4 秒內再點一次以清空打勾紀錄");
+        resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "↺ 重設打勾"; }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "↺ 重設打勾";
+      state.checkedArts = {};
+      state.visitedStops = {};
+      saveState();
+      renderStops();
+      renderArtworkGallery();
+      showToast("已清空打勾進度");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    /* ============================================================
+       One-Click Offline HTML Bundler (Embeds Loaded Images as Data URLs)
+       ============================================================ */
+    async function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function imageElementToDataUrl(imgEl) {
+      if (!imgEl || !imgEl.currentSrc || imgEl.currentSrc.startsWith("data:")) {
+        return imgEl && imgEl.currentSrc ? imgEl.currentSrc : "";
+      }
+      try {
+        const res = await fetch(imgEl.currentSrc, { mode: "cors" });
+        if (res.ok) {
+          const blob = await res.blob();
+          if (blob && blob.type.startsWith("image/")) {
+            return await blobToDataUrl(blob);
+          }
+        }
+      } catch (e) {}
+      try {
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          canvas.width = Math.round(imgEl.naturalWidth * scale);
+          canvas.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+          return canvas.toDataURL("image/jpeg", 0.82);
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    async function downloadEmbeddedOfflineHtml() {
+      const btn = document.getElementById("btn-bundle-offline");
+      if (btn && btn.disabled) return;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ 正在打包實景圖...";
+      }
+      showToast("正在將目前載入的實景圖轉為離線內嵌格式，請稍候...");
+
+      try {
+        const allImgs = Array.from(document.querySelectorAll("img"));
+        const srcToDataUrl = {};
+
+        for (const img of allImgs) {
+          const rawSrc = img.getAttribute("src") || "";
+          if (!rawSrc || rawSrc.startsWith("data:")) continue;
+          if (!srcToDataUrl[rawSrc]) {
+            const dataUrl = await imageElementToDataUrl(img);
+            if (dataUrl && dataUrl.startsWith("data:image/")) {
+              srcToDataUrl[rawSrc] = dataUrl;
+            }
+          }
+        }
+
+        const clonedStops = JSON.parse(JSON.stringify(STOPS_DATA));
+        let embeddedCount = 0;
+
+        clonedStops.forEach(stop => {
+          if (srcToDataUrl[stop.photoUrl]) {
+            stop.photoUrl = srcToDataUrl[stop.photoUrl];
+            stop.photoFallbacks = [];
+            embeddedCount++;
+          }
+          (stop.artworks || []).forEach(art => {
+            if (srcToDataUrl[art.photoUrl]) {
+              art.photoUrl = srcToDataUrl[art.photoUrl];
+              art.photoFallbacks = [];
+              embeddedCount++;
+            }
+          });
+        });
+
+        let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const stopsMarkerStart = fullHtml.indexOf("const STOPS_DATA = [");
+        const stopsMarkerEnd = fullHtml.indexOf("/* ============================================================\n       2. Italian -> Chinese Field Sign Dictionary");
+        if (stopsMarkerStart !== -1 && stopsMarkerEnd !== -1) {
+          fullHtml =
+            fullHtml.slice(0, stopsMarkerStart) +
+            "const STOPS_DATA = " +
+            JSON.stringify(clonedStops) +
+            ";\n\n    " +
+            fullHtml.slice(stopsMarkerEnd);
+        }
+
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "威尼斯總督宮_完全離線版.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+        showToast(`✅ 已打包 ${embeddedCount} 張實景圖並下載離線單檔`);
+      } catch (e) {
+        showToast("打包時遇到部分圖片限制，已保留可用實景圖。");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "📥 下載完全離線單檔（含實景圖）";
+        }
+      }
+    }
+
+    window.onload = function () {
+      loadState();
+      setTextScale(state.textScale || 1.05);
+      document.getElementById("mode-compact").classList.toggle("active", state.readingMode === "compact");
+      document.getElementById("mode-full").classList.toggle("active", state.readingMode === "full");
+
+      document.querySelectorAll(".route-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-route") === state.route);
+      });
+      renderSigns();
+      renderStops();
+      renderArtworkGallery();
+      setArtFilter(state.artFilter || "all");
+      switchTab(state.activeTab || "guide");
+    };
+  </script>
+</body>
+</html>
