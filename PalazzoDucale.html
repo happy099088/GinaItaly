@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>威尼斯總督宮（Palazzo Ducale）實景導覽</title>
   <style>
     /* ============================================================
@@ -1563,6 +1563,404 @@
       .panel-hidden { display: block !important; margin-top: 14px; }
     }
   </style>
+<!-- gx:mobile:start (generated from assets/guide-mobile.css by tools/build-inline.cjs) -->
+  <meta name="theme-color" content="#5c1a14" />
+  <style id="gx-mobile">
+/* ==========================================================================
+   Shared mobile UI/UX layer for the guide pages (Roma / PalazzoDucale /
+   VaticanMuseums). Source of truth: assets/guide-mobile.css.
+   tools/build-inline.cjs copies it inline into each page so every page
+   (and its "download offline single file" export) stays self-contained.
+   Only layout/size rules: no guide text lives here.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ---------- "Back to index" link in the hero (all widths) ---------- */
+.gx-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.14);
+  border: 1px solid rgba(246, 217, 146, 0.45);
+  color: #ffefd0;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.gx-home:active { background: rgba(255, 250, 240, 0.26); }
+
+/* ---------- Map collapse toggle (only shown when the map is not a sidebar) ---------- */
+.gx-map-toggle { display: none; }
+
+@media (max-width: 960px) {
+  .gx-map-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft, #faf4ea);
+    color: var(--crimson);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .map-card.gx-map-collapsed .svg-map-wrap,
+  .map-card.gx-map-collapsed .map-legend,
+  .map-card.gx-map-collapsed .map-head > span { display: none !important; }
+}
+
+/* ---------- Floating buttons: station list + back to top ---------- */
+.gx-fab {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 940;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: bottom 0.25s ease;
+}
+.gx-fab button {
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #4e1510 0%, var(--crimson) 100%);
+  color: #fffaf0;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(24, 10, 12, 0.35);
+  cursor: pointer;
+}
+.gx-fab-stops {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gx-fab-stops small { font-size: 12px; font-weight: 800; color: #f8d88a; }
+.gx-fab-stops,
+.gx-fab-top {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.gx-fab-stops.show,
+.gx-fab-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.gx-fab-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+}
+/* Lift above the audio player while it is open */
+body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 960px) {
+  .gx-fab { display: flex; }
+}
+
+/* ---------- Station list bottom sheet ---------- */
+.gx-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  background: rgba(24, 12, 10, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.gx-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  max-height: min(78vh, 640px);
+  margin: 0 auto;
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 34px rgba(24, 10, 12, 0.3);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0.25s ease;
+}
+.gx-sheet-open .gx-sheet { transform: none; visibility: visible; }
+.gx-sheet-open .gx-sheet-backdrop { opacity: 1; visibility: visible; }
+.gx-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.gx-sheet-head strong { font-size: 17px; color: var(--crimson); }
+.gx-sheet-head span { font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+.gx-sheet-close {
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft, #faf4ea);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gx-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.gx-sheet-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 8px 10px;
+  margin: 0 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gx-sheet-item.is-active { border-color: var(--crimson); background: var(--gold-light); }
+.gx-sheet-item.is-skipped { opacity: 0.62; border-style: dashed; }
+.gx-sheet-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--crimson);
+  color: #fffaf0;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gx-sheet-item.is-visited .gx-sheet-num { background: var(--forest); }
+.gx-sheet-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.gx-sheet-tag {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe7da;
+  color: #6b5a45;
+}
+.gx-sheet-item.is-visited .gx-sheet-tag { background: var(--forest-light, #e5f3ec); color: var(--forest); }
+.gx-sheet-item.is-active .gx-sheet-tag { background: var(--crimson); color: #fffaf0; }
+
+/* ==========================================================================
+   Phone layout (≤ 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  /* Hero: two stat tiles side by side, buttons in a tidy grid */
+  .hero { padding: 12px 14px 14px; }
+  .hero h1 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .hero-actions > * { width: 100%; }
+  .hero-stat {
+    text-align: center;
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  .btn-hero,
+  .btn-hero-ghost {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+  #btn-bundle-offline { grid-column: 1 / -1; }
+
+  /* Reading toolbar: label + equal-width segmented buttons */
+  .container { padding: 12px 12px; }
+  .reading-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding: 11px 12px;
+  }
+  .toolbar-group { flex-wrap: nowrap; gap: 6px; }
+  .toolbar-group > span:first-child:not(.tool-chip) {
+    flex: 0 0 auto;
+    min-width: 4.6em;
+    font-size: 13.5px;
+  }
+  .toolbar-group > .tool-chip:only-child { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; }
+  .toolbar-group .tool-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Route cards: comfortable tap size, readable text */
+  .route-selector { gap: 8px; }
+  .route-btn { padding: 11px 13px; }
+  .route-title { font-size: 15.5px; flex-wrap: wrap; }
+  .route-time { font-size: 12.5px; }
+  .route-desc { font-size: 13.5px; line-height: 1.5; }
+
+  /* Map card */
+  .map-card { padding: 12px; }
+  .map-head h2 { font-size: 16px; }
+  .quick-jump { min-height: 44px; font-size: 15px; }
+
+  /* Tabs: one row, stays on screen while scrolling the stops */
+  .view-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -12px 12px;
+    padding: 8px 12px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 12px -10px rgba(45, 30, 18, 0.45);
+  }
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .stop-card { scroll-margin-top: 72px; }
+
+  /* Stop header: title gets the full width, controls drop below it */
+  .stop-head {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px 52px 12px 13px;
+  }
+  .stop-head-left { flex: 1 1 100%; align-items: flex-start; }
+  .stop-num { width: 38px; height: 38px; font-size: 15px; }
+  .stop-title { font-size: calc(17px * var(--text-scale)); }
+  .stop-it-sub { font-size: calc(13px * var(--text-scale)); }
+  .floor-badge,
+  .route-skip-tag { font-size: 12px; padding: 2px 7px; }
+  .head-right-controls { margin-left: 48px; }
+  /* Vatican page keeps the speak button under the number: move it under the title */
+  .stop-head-left:has(.stop-num-col) {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  .stop-num-col { display: contents; }
+  .stop-num-col .stop-num { grid-column: 1; grid-row: 1; }
+  .stop-head-left:has(.stop-num-col) .stop-title-block { grid-column: 2; grid-row: 1; }
+  .stop-num-col .btn-speak { grid-column: 2; grid-row: 2; justify-self: start; }
+  .btn-speak { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+  .toggle-chevron {
+    position: absolute;
+    top: 12px;
+    right: 11px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    border-radius: 10px;
+  }
+  .stop-body { padding: 12px; }
+
+  /* Small speak buttons inside a stop: real tap targets */
+  .btn-art-speak { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+  .btn-expand-text { min-height: 40px; font-size: 14px; }
+  .btn-next-stop { min-height: 46px; font-size: 15px; width: 100%; justify-content: center; }
+
+  /* Must-see items: checkbox sits on the photo, text gets the room */
+  .art-item { position: relative; gap: 11px; padding: 10px; }
+  .art-item .art-checkbox {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .art-thumb-wrap { width: 104px; height: 104px; }
+  .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
+  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; }
+  .art-meta { font-size: calc(12.5px * var(--text-scale)); }
+  .art-tip { font-size: calc(14px * var(--text-scale)); }
+
+  /* Signs */
+  .sign-chip { max-width: 100%; }
+
+  /* Audio player: full-width controls, clear of the home indicator */
+  .audio-bar {
+    width: calc(100vw - 16px);
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 10px 12px;
+  }
+  .audio-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .a-btn { min-height: 40px; font-size: 13.5px; padding: 6px 4px; white-space: nowrap; }
+
+  /* Lightbox close button easy to hit */
+  .lightbox-close { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  .lightbox-nav { width: 44px; height: 44px; }
+
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 32px); }
+}
+
+@media (max-width: 640px) {
+  /* Header whose controls hold only the (absolutely placed) chevron: no empty row */
+  .head-right-controls:not(:has(.btn-speak)) { margin: -8px 0 0; }
+}
+  </style>
+  <!-- gx:mobile:end -->
 </head>
 <body>
   <!-- ============================================================
@@ -1838,10 +2236,10 @@
         it: "Porta del Frumento & Cortile（1 樓入口與中庭）",
         floor: "1 樓入口層（面向瀉湖南側進場）",
         routes: ["classic", "full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale,_Cortile.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Palazzo_Ducale%2C_Cortile.jpg/960px-Palazzo_Ducale%2C_Cortile.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale_12.JPG?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg",
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Palazzo_ducale_12.JPG/960px-Palazzo_ducale_12.JPG"
         ],
         photoCaption: "穿過小麥門後進入的總督宮中庭，中央可見兩口 16 世紀青銅水井，正前方東側為巨人階梯。",
         glancePoints: [
@@ -1863,9 +2261,9 @@
             id: "art-ducale-facade",
             name: "總督宮粉白格立面與兩根粉紅石柱",
             itName: "Facciata Gotica（14–15 世紀・南側與西側外牆）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale_12.JPG?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Palazzo_ducale_12.JPG/960px-Palazzo_ducale_12.JPG",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "作為中世紀哥德式建築代表，汲取拜占庭東方建築為靈感，以文藝復興與後期矯飾主義為裝飾。面對小廣場立面第 9、10 根粉紅柱之間是死刑宣判處。"
           },
@@ -1873,9 +2271,9 @@
             id: "art-ducale-facade2",
             name: "《亞當與夏娃的墮落》",
             itName: "西南側",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_d5fc47467a9b48d7ada544d858bba883~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_d5fc47467a9b48d7ada544d858bba883~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_d5fc47467a9b48d7ada544d858bba883~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_d5fc47467a9b48d7ada544d858bba883~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "描繪《聖經》中亞當與夏娃在伊甸園受蛇誘惑、嘗禁果的故事，中間以無花果樹與枝葉分隔兩人，並以葉片遮掩身體。"
           },
@@ -1883,9 +2281,9 @@
             id: "art-ducale-facade3",
             name: "上方的大天使米迦勒",
             itName: "亞當與夏娃上方",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_d8ec2b1370c94d7686c9c8b69daf3ab4~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_d8ec2b1370c94d7686c9c8b69daf3ab4~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_d8ec2b1370c94d7686c9c8b69daf3ab4~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_d8ec2b1370c94d7686c9c8b69daf3ab4~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "銘文寫著：「用劍保護好人，並懲罰壞人的罪行」，作為上帝公義的擁護者，按公義將亞當與夏娃驅逐出伊甸園。"
           },
@@ -1893,9 +2291,9 @@
             id: "art-ducale-facade4",
             name: "《挪亞之醉》",
             itName: "麥桿橋（Ponte della Paglia）轉角處",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_25b7b495f3c4425faf5e7360458518f8~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_25b7b495f3c4425faf5e7360458518f8~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_25b7b495f3c4425faf5e7360458518f8~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_25b7b495f3c4425faf5e7360458518f8~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "故事經過： 挪亞喝醉酒在帳篷裡沒穿衣服。二兒子「含」看到後不但沒遮掩，還跑出去嘲笑宣揚；另外兩個兒子「閃」和「雅弗」則低頭倒退走進去，背對著幫父親蓋上衣服，維護父親的尊嚴。詛咒的隱藏真相： 挪亞酒醒後，氣得詛咒「含」的兒子「迦南」世世代代當奴僕。學者指出，古猶太語中的「看見父親下體」其實是「與母親（挪亞之妻）亂倫」的委婉說法，而「迦南」正是兩人生下的私生子，所以詛咒才會直接落在他身上。雕塑寓意： 威尼斯總督宮把這個故事刻在建築上，是為了警告官員與市民：要敬重權威與長輩、守住道德底線，否則就會受到嚴厲懲罰。"
 			},
@@ -1903,9 +2301,9 @@
             id: "art-ducale-facade5",
             name: "大天使拉斐爾和托比亞",
             itName: "上方雕塑",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_371d8b98bd57471bb8b6f4fc277706fd~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_371d8b98bd57471bb8b6f4fc277706fd~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_371d8b98bd57471bb8b6f4fc277706fd~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_371d8b98bd57471bb8b6f4fc277706fd~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "祈求大天使拉斐爾帶來風浪平息。"
           },
@@ -1913,9 +2311,9 @@
             id: "art-ducale-facade6",
             name: "兩個立柱",
             itName: "聖馬可小廣場",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_1ca7e7122fb54bfc9bdd5ef9a76eadf7~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_1ca7e7122fb54bfc9bdd5ef9a76eadf7~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_1ca7e7122fb54bfc9bdd5ef9a76eadf7~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_1ca7e7122fb54bfc9bdd5ef9a76eadf7~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "威尼斯的官方迎賓大門。一個是威尼斯代表San Marco聖馬可的翼獅，另一個則是San Teodoro聖托達洛為威尼斯早期的守護者，腳下踩著一隻鱷魚身形的龍，象徵著其消滅惡魔的力量。"
           },
@@ -1923,9 +2321,9 @@
             id: "art-ducale-facade7",
             name: "所羅門的審判",
             itName: "粉紅色柱子旁的第三個轉角處的雕塑",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_2cde99c0fb0940adb555bfa40cfdcc04~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_2cde99c0fb0940adb555bfa40cfdcc04~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_2cde99c0fb0940adb555bfa40cfdcc04~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_2cde99c0fb0940adb555bfa40cfdcc04~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "生動的刻劃兩位聲稱為孩子的母親，面對所羅門要求士兵將嬰兒切成對半均分的個別動作與神情。"
           },
@@ -1933,9 +2331,9 @@
             id: "art-ducale-facade8",
             name: "大天使加百列",
             itName: "上方雕塑",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_0029ae16c7bd4103b0d7fdb51e6600de~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_0029ae16c7bd4103b0d7fdb51e6600de~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_0029ae16c7bd4103b0d7fdb51e6600de~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_0029ae16c7bd4103b0d7fdb51e6600de~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "上帝的信使，也是智慧的象徵，代上帝傳遞訊息宣布彌賽亞的到來，從舊約過渡到新約。"
           },
@@ -1943,9 +2341,9 @@
             id: "art-courtyard-wells",
             name: "中庭青銅水井",
             itName: "Vere da Pozzo（16 世紀・中庭中央）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale,_Cortile.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Palazzo_Ducale%2C_Cortile.jpg/960px-Palazzo_Ducale%2C_Cortile.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Palazzo_ducale%2C_scala_dei_giganti_02.jpg/960px-Palazzo_ducale%2C_scala_dei_giganti_02.jpg"
             ],
             tip: "威尼斯無淡水河，水井實為雨水過濾儲水池，井口青銅浮雕由當時鑄砲廠工匠製作。"
           }
@@ -1959,9 +2357,9 @@
         it: "Scala dei Giganti & Scala d'Oro（中庭 ➔ 2 樓／3 樓）",
         floor: "中庭東側 ➔ 上行至 3 樓",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Palazzo_ducale%2C_scala_dei_giganti_02.jpg/960px-Palazzo_ducale%2C_scala_dei_giganti_02.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/La_scala_d%27oro_del_Palazzo_Ducale_(6056059008).jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/La_scala_d%27oro_del_Palazzo_Ducale_%286056059008%29.jpg/960px-La_scala_d%27oro_del_Palazzo_Ducale_%286056059008%29.jpg"
         ],
         photoCaption: "頂端左右為戰神瑪爾斯與海神涅普頓雕像。",
         glancePoints: [
@@ -1982,9 +2380,9 @@
             id: "art-giants-staircase",
             name: "巨人階梯與戰神／海神像",
             itName: "Scala dei Giganti（1554–1567 年・中庭東側）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Palazzo_ducale%2C_scala_dei_giganti_02.jpg/960px-Palazzo_ducale%2C_scala_dei_giganti_02.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale,_Cortile.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Palazzo_Ducale%2C_Cortile.jpg/960px-Palazzo_Ducale%2C_Cortile.jpg"
             ],
             tip: "兩尊大理石巨像象徵威尼斯兼控陸地與海洋貿易；平台中央是總督宣誓就職地點。"
           },
@@ -1993,9 +2391,9 @@
             republicCore: true,
             name: "【威尼斯權力核心】黃金階梯",
             itName: "Scala d'Oro（1554–1559 年・2 樓至 3 樓室內階梯）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/La_scala_d%27oro_del_Palazzo_Ducale_(6056059008).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/La_scala_d%27oro_del_Palazzo_Ducale_%286056059008%29.jpg/960px-La_scala_d%27oro_del_Palazzo_Ducale_%286056059008%29.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_ducale,_scala_dei_giganti_02.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Palazzo_ducale%2C_scala_dei_giganti_02.jpg/960px-Palazzo_ducale%2C_scala_dei_giganti_02.jpg"
             ],
             tip: "由桑索維諾設計、維多利亞（Alessandro Vittoria）完成灰泥與 24K 金箔拱頂，用以向登階的外國使節展示共和國財力。"
           }
@@ -2009,9 +2407,9 @@
         it: "Sala delle Quattro Porte & Sala dell'Anticollegio（3 樓議事區第一段）",
         floor: "3 樓（黃金階梯頂端即達）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg/960px-Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Bacchus,_Venus_and_Ariadne_-_WGA22618.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Jacopo_Tintoretto_-_Bacchus%2C_Venus_and_Ariadne_-_WGA22618.jpg/960px-Jacopo_Tintoretto_-_Bacchus%2C_Venus_and_Ariadne_-_WGA22618.jpg"
         ],
         photoCaption: "四門廳為 3 樓交通樞紐，帕拉迪奧設計的四座大理石門框通往不同決策機構，續行進入候見廳觀賞名畫。",
         glancePoints: [
@@ -2031,9 +2429,9 @@
             id: "art-rape-of-europa",
             name: "委羅內塞《歐羅巴的劫掠》",
             itName: "Il ratto d'Europa（約 1576–1580 年・候見廳正面牆）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_-_The_Rape_of_Europa_(detail)_-_WGA24933.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Paolo_Veronese_-_The_Rape_of_Europa_%28detail%29_-_WGA24933.jpg/960px-Paolo_Veronese_-_The_Rape_of_Europa_%28detail%29_-_WGA24933.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Veronese_-_Rape_of_Europa_-_Google_Art_Project.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Veronese_-_Rape_of_Europa_-_Google_Art_Project.jpg/960px-Veronese_-_Rape_of_Europa_-_Google_Art_Project.jpg"
             ],
             tip: "採連續敘事構圖，同一畫面從前景跨上化為白牛的宙斯，到中景步入海面、遠景渡海而去，色彩明亮、服飾描繪具 16 世紀威尼斯貴族風格。"
           },
@@ -2041,9 +2439,9 @@
             id: "art-bacchus-ariadne",
             name: "丁托列托《巴克斯、維納斯與阿里阿德涅》",
             itName: "Bacco, Venere e Arianna（1576–1577 年・候見廳）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Jacopo_Tintoretto_-_Bacchus,_Venus_and_Ariadne_-_WGA22618.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Jacopo_Tintoretto_-_Bacchus%2C_Venus_and_Ariadne_-_WGA22618.jpg/960px-Jacopo_Tintoretto_-_Bacchus%2C_Venus_and_Ariadne_-_WGA22618.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg/960px-Venezia_Palazzo_Ducale_Innen_Sala_delle_Quattro_Porte_Gem%C3%A4lde.jpg"
             ],
             tip: "候見廳四幅神話寓言組畫之一，以酒神贈戒給阿里阿德涅象徵威尼斯「與大海結婚」的統治正當性，人物呈旋風式對角線構圖。"
           }
@@ -2057,9 +2455,9 @@
         it: "Sala del Collegio & Sala del Senato（3 樓外交與政策中樞）",
         floor: "3 樓（緊接候見廳）",
         routes: ["classic", "full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_del_Collegio_di_Palazzo_Ducale_(6055642507).jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sala_del_Collegio_di_Palazzo_Ducale_%286055642507%29.jpg/960px-Sala_del_Collegio_di_Palazzo_Ducale_%286055642507%29.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg/960px-Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg"
         ],
         photoCaption: "議事廳（Collegio）內側設有總督與顧問高台，天花板保留 11 幅委羅內塞木框油畫；相鄰為元老院廳。",
         glancePoints: [
@@ -2079,9 +2477,9 @@
             id: "art-collegio-ceiling",
             name: "議事廳天花板與高台壁畫",
             itName: "Sala del Collegio（1575–1578 年・委羅內塞繪）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_del_Collegio_di_Palazzo_Ducale_(6055642507).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sala_del_Collegio_di_Palazzo_Ducale_%286055642507%29.jpg/960px-Sala_del_Collegio_di_Palazzo_Ducale_%286055642507%29.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Veronese_-_Palazzo_Ducale_(Sala_del_Collegio)_-_The_Blinding_of_Seleucus,_1575-1582.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Veronese_-_Palazzo_Ducale_%28Sala_del_Collegio%29_-_The_Blinding_of_Seleucus%2C_1575-1582.jpg/960px-Veronese_-_Palazzo_Ducale_%28Sala_del_Collegio%29_-_The_Blinding_of_Seleucus%2C_1575-1582.jpg"
             ],
             tip: "木造鍍金天花共 11 幅委羅內塞畫作；高台後方描繪總督塞巴斯蒂亞諾・維尼爾感謝基督賜予勒班陀海戰勝利。"
           },
@@ -2089,9 +2487,9 @@
             id: "art-senato-hall",
             name: "元老院廳與天文鐘",
             itName: "Sala del Senato（兩排胡桃木長椅與大型雙面鐘）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg/960px-Venezia_Palazzo_Ducale_Innen_Sala_del_Senato_4.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_del_Collegio_di_Palazzo_Ducale_(6055642507).jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sala_del_Collegio_di_Palazzo_Ducale_%286055642507%29.jpg/960px-Sala_del_Collegio_di_Palazzo_Ducale_%286055642507%29.jpg"
             ],
             tip: "約 200～300 名元老在此議政，兩側保留雙排胡桃木長椅，正中天花為丁托列托《海洋女神向威尼斯進貢》。"
           }
@@ -2105,9 +2503,9 @@
         it: "Sala del Consiglio dei Dieci & Sala della Bussola（3 樓情報與密審核心）",
         floor: "3 樓（安全與司法審理區）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg/960px-Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/%28Venice%29_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg/960px-%28Venice%29_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg"
         ],
         photoCaption: "十人議會廳內採半圓木座配置，出口相連指南針廳，外牆即為著名的檢舉箱「獅子口」。",
         glancePoints: [
@@ -2128,9 +2526,9 @@
             id: "art-council-of-ten",
             name: "十人議會廳天花板畫",
             itName: "Sala del Consiglio dei Dieci（1553–1554 年）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg/960px-Venezia_Palazzo_Ducale_Innen_Sala_del_Consiglio_dei_Dieci_Decke_1.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg/960px-Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg"
             ],
             tip: "中央原為委羅內塞《朱庇特懲戒罪惡》（拿破崙時期被掠至羅浮宮，現為複製品），周邊仍保留委羅內塞與龐基諾真跡。"
           },
@@ -2139,9 +2537,9 @@
             republicCore: true,
             name: "【威尼斯權力核心】獅子口",
             itName: "Bocca di Leone（指南針廳外牆・秘密舉報箱）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/%28Venice%29_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg/960px-%28Venice%29_Bocca_di_Leone_in_the_Doge%27s_Palace.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venedig_BW_1.JPG?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Venedig_BW_1.JPG/960px-Venedig_BW_1.JPG"
             ],
             tip: "上方刻有「秘密檢舉（DENONTIE SECRETE）」字樣，專收逃稅、貪瀆與叛國線報。"
           }
@@ -2156,10 +2554,10 @@
         floor: "3 樓～4 樓閣樓（需預約官方特別導覽團）",
         routes: ["full"],
         skipLabel: "需特別票（精華版略過）",
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/I_Piombi_(6055658247).jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/I_Piombi_%286055658247%29.jpg/960px-I_Piombi_%286055658247%29.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Casanova_being_placed_under_arrest..jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Casanova_being_placed_under_arrest..jpg/500px-Casanova_being_placed_under_arrest..jpg",
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png/960px-Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png"
         ],
         photoCaption: "位在總督宮屋頂閣樓的「鉛屋監獄（I Piombi）」，以厚重木板隔間與小鐵窗構成，僅能透過秘密行程導覽進入。",
         glancePoints: [
@@ -2182,9 +2580,9 @@
             republicCore: true,
             name: "【威尼斯權力核心】鉛屋監獄與卡薩諾瓦牢房",
             itName: "I Piombi（4 樓屋頂閣樓・秘密行程專屬）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/I_Piombi_(6055658247).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/I_Piombi_%286055658247%29.jpg/960px-I_Piombi_%286055658247%29.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Casanova_being_placed_under_arrest..jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Casanova_being_placed_under_arrest..jpg/500px-Casanova_being_placed_under_arrest..jpg"
             ],
             tip: "低矮木板隔間與小鐵窗，與一般票參觀的新監獄石造牢房不同；卡薩諾瓦在此寫下越獄回憶錄，成為唯一成功逃出鉛屋的著名囚犯。"
           }
@@ -2198,9 +2596,9 @@
         it: "Sale d'Armi / Armeria（2 樓四間兵器展室）",
         floor: "2 樓（由 3 樓下樓銜接）",
         routes: ["classic", "full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Armeria_di_Palazzo_Ducale.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Armeria_di_Palazzo_Ducale.jpg/960px-Armeria_di_Palazzo_Ducale.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%28Venice%29_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg/960px-%28Venice%29_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg"
         ],
         photoCaption: "兵器庫共 4 間展室，陳列超過 2,000 件 15 至 17 世紀盔甲、火器與勒班陀海戰戰利品。",
         glancePoints: [
@@ -2219,9 +2617,9 @@
             id: "art-armory-collection",
             name: "兵器庫盔甲與戰利品收藏",
             itName: "Armeria di Palazzo Ducale（15–17 世紀・共四室）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Armeria_di_Palazzo_Ducale.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Armeria_di_Palazzo_Ducale.jpg/960px-Armeria_di_Palazzo_Ducale.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%28Venice%29_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg/960px-%28Venice%29_Hall_of_arms_in_the_Palazzo_Ducale_with_the_bust_of_Francesco_Morosini_by_Alessandro_Piazza_-_Museo_Correr.jpg"
             ],
             tip: "展櫃內包含勒班陀海戰戰利品、多管火銃、十字弓與會觸發藏在其中的四把手槍的魔鬼箱。"
           }
@@ -2235,9 +2633,9 @@
         it: "Sala del Maggior Consiglio（2 樓全館核心大廳）",
         floor: "2 樓南側主體（全館最大空間）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale,_Venezia.JPG?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale%2C_Venezia.JPG/960px-Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale%2C_Venezia.JPG",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg/960px-%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg"
         ],
         photoCaption: "長 53 公尺的大議會廳，盡頭整面牆為丁托列托《天堂》，天花板中央為委羅內塞《威尼斯的勝利》，上緣環繞歷代總督肖像帶。",
         glancePoints: [
@@ -2257,9 +2655,9 @@
             id: "art-council-of-ten2",
             name: "《天堂》（Il Paradiso）",
             itName: "丁托列托（Tintoretto）的史詩鉅作",
-            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg/960px-%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg?utm_source=zh.wikipedia.org&utm_campaign=parser&utm_content=thumbnail?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg/960px-%28Venice%29_Jacopo_Tintoretto_-_Gloria_del_Paradiso_-_Sala_del_Maggior_Consiglio.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg/960px-Giovanni_Battista_Ponchino_-_Mercurio_e_Minerva_-_Sala_del_Consiglio_dei_Dieci_-_Palazzo_Ducale.jpg"
             ],
             tip: "這是世界上最大的油畫之一，由丁托列托繪製，他是一位威尼斯染匠的兒子。 這幅畫描繪了天堂的場景，其中有各種宗教人物。中軸線以耶穌、聖母與光束串聯，寓意總督受神明啟示統治。"
           },
@@ -2267,9 +2665,9 @@
             id: "art-triumph-venice",
             name: "委羅內塞《威尼斯的勝利》",
             itName: "Il Trionfo di Venezia（約 1585 年・天花板橢圓畫框）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24943.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24943.jpg/500px-Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24943.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24942.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24942.jpg/500px-Paolo_Veronese_-_Apotheosis_of_Venice_-_WGA24942.jpg"
             ],
             tip: "位於天花板橢圓畫框內，分三層構圖：頂端勝利女神為威尼斯加冕、中層為和平與正義等美德、底層為歡呼的威尼斯市民與士兵。"
           },
@@ -2278,9 +2676,9 @@
             republicCore: true,
             name: "【威尼斯權力核心】總督肖像帶與「黑布覆蓋的馬里諾・法利耶羅」",
             itName: "Marino Faliero（牆面上緣・靠近《天堂》右側角落）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia-PalazzoDucale-SalaDelMaggiorConsiglio.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Venezia-PalazzoDucale-SalaDelMaggiorConsiglio.jpg/960px-Venezia-PalazzoDucale-SalaDelMaggiorConsiglio.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale,_Venezia.JPG?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale%2C_Venezia.JPG/960px-Interno_della_Sala_del_Maggior_Consiglio_-_Palazzo_Ducale%2C_Venezia.JPG"
             ],
             tip: "拉丁文題字「HIC EST LOCUS MARINI FALETRI DECAPITATI PRO CRIMINIBUS」（此處為因叛國罪斬首之馬里諾・法利耶羅之位），用以警示繼任者不得企圖獨裁。"
           }
@@ -2294,10 +2692,10 @@
         it: "Sala dello Scrutinio, Ponte dei Sospiri & Prigioni Nuove（2F ➔ 過橋 ➔ 監獄）",
         floor: "2 樓西側 ➔ 跨河密閉橋 ➔ 新監獄",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_dei_Sospiri.JPG?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ponte_dei_Sospiri.JPG/960px-Ponte_dei_Sospiri.JPG",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Prigioni_nuove.JPG?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg/960px-Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg",
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Prigioni_nuove.JPG/960px-Prigioni_nuove.JPG"
         ],
         photoCaption: "連接總督宮審訊法庭與對岸新監獄的巴洛克式石造「嘆息橋」，內部由石牆隔成兩條獨立走道。",
         glancePoints: [
@@ -2320,9 +2718,9 @@
             id: "art-scrutinio",
             name: "投票廳與莫羅西尼凱旋門",
             itName: "Sala dello Scrutinio（含後 39 位總督肖像帶）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/(Venice)_La_Sala_dello_Scrutinio_in_Palazzo_Ducale_con_l%27Arco_Morosini_-_Museo_Correr.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/%28Venice%29_La_Sala_dello_Scrutinio_in_Palazzo_Ducale_con_l%27Arco_Morosini_-_Museo_Correr.jpg/960px-%28Venice%29_La_Sala_dello_Scrutinio_in_Palazzo_Ducale_con_l%27Arco_Morosini_-_Museo_Correr.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venice,_Palazzo_Ducale,_Sala_dello_Scrutinio,_painting,_Museo_Correr.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Venice%2C_Palazzo_Ducale%2C_Sala_dello_Scrutinio%2C_painting%2C_Museo_Correr.jpg/960px-Venice%2C_Palazzo_Ducale%2C_Sala_dello_Scrutinio%2C_painting%2C_Museo_Correr.jpg"
             ],
             tip: "入口對面牆為小帕爾馬《最後的審判》，另一端為紀念總督莫羅西尼戰功的凱旋門；總督選舉須歷經 9 輪抽籤與投票以杜絕賄選。"
           },
@@ -2331,9 +2729,9 @@
             republicCore: true,
             name: "【威尼斯權力核心】嘆息橋內部視角與石格窗",
             itName: "Ponte dei Sospiri（1600 年・跨運河押解通道）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg/960px-Venezia_Palazzo_Ducale_Innen_Blick_von_der_Ponte_dei_Sospiri_auf_San_Giorgio_Maggiore.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Ponte_dei_Sospiri.JPG?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ponte_dei_Sospiri.JPG/960px-Ponte_dei_Sospiri.JPG"
             ],
             tip: "19 世紀詩人拜倫命名「嘆息橋」，指判刑囚犯經此押赴監獄時透過石格窗最後一眼望見自由世界而嘆息。"
           },
@@ -2341,9 +2739,9 @@
             id: "art-new-prisons",
             name: "新監獄石造牢房",
             itName: "Prigioni Nuove（16 世紀末–17 世紀初）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Prigioni_nuove.JPG?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Prigioni_nuove.JPG/960px-Prigioni_nuove.JPG",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png/960px-Spaccato_prospettico_delle_Prigioni_del_Palazzo_Ducale_di_Venezia.png"
             ],
             tip: "由建築師安東尼奧・達・龐特設計，為歐洲最早專門興建的獨立監獄建築之一，走廊與囚室留有歷史刻痕。"
           }
@@ -2357,9 +2755,9 @@
         it: "Appartamento del Doge & Porta della Carta（1F 離場動線）",
         floor: "西側文件門離場",
         routes: ["classic", "full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_(Venice)_-_Porta_della_carta.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Palazzo_Ducale_%28Venice%29_-_Porta_della_carta.jpg/960px-Palazzo_Ducale_%28Venice%29_-_Porta_della_carta.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg/960px-Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg"
         ],
         photoCaption: "位在總督宮與聖馬可教堂之間的「文件門（Porta della Carta）」，為參觀結束後的出口位置。",
         glancePoints: [
@@ -2380,9 +2778,9 @@
             id: "art-porta-della-carta",
             name: "文件門",
             itName: "Porta della Carta（1438–1442 年・中庭西側出口）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Ducale_(Venice)_-_Porta_della_carta.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Palazzo_Ducale_%28Venice%29_-_Porta_della_carta.jpg/960px-Palazzo_Ducale_%28Venice%29_-_Porta_della_carta.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg/960px-Porta_della_Carta_Palazzo_Ducale_Piazzetta_San_Marco.jpg"
             ],
             tip: "原為總督宮正門，因古代於門廊張貼公文法令或鄰近檔案室而得名，頂端立有正義女神像，下方為總督向聖馬可飛獅宣誓之雕像。"
           },
@@ -2390,9 +2788,9 @@
             id: "art-ducale-facade9",
             name: "聖馬可獅子",
             itName: "上方雕塑",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_3495f73df942429f9a11e7b218882f9b~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_3495f73df942429f9a11e7b218882f9b~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_3495f73df942429f9a11e7b218882f9b~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_3495f73df942429f9a11e7b218882f9b~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "中央立著總督屈服跪於福音使徒聖馬可獅子前，兩側雕像展現身為政府領導應具備「強韌、審慎、慈悲和希望」的四個美德。"
           },
@@ -2400,9 +2798,9 @@
             id: "art-ducale-facade10",
             name: "正義女神像下方的窗戶設計",
             itName: "上方雕塑",
-            photoUrl: "https://static.wixstatic.com/media/1e8542_8a40ab2936ea4da2975c75fe422fd8c1~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_8a40ab2936ea4da2975c75fe422fd8c1~mv2.jpg?width=700",
+            photoUrl: "https://static.wixstatic.com/media/1e8542_8a40ab2936ea4da2975c75fe422fd8c1~mv2.jpg/v1/fill/w_740,h_555,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1e8542_8a40ab2936ea4da2975c75fe422fd8c1~mv2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg/960px-Venezia_-_the_facade_of_the_Palazzo_Ducale_-_panoramio.jpg"
             ],
             tip: "受總督宮原四葉窗飾啟發，葉中又插入三葉。"
           }
@@ -3167,7 +3565,7 @@
                   </div>
                 </div>
                 <div class="visual-stage ${useSvg ? "use-svg" : ""}" id="vstage-${stop.id}" onclick="openLightbox(${stop.id})">
-                  <img src="${stop.photoUrl}" data-fallbacks='${escapeAttrJson(stop.photoFallbacks)}' alt="${stop.title}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'stop', ${stop.id})" />
+                  <img src="${stop.photoUrl}" data-fallbacks='${escapeAttrJson(stop.photoFallbacks)}' alt="${stop.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'stop', ${stop.id})" />
                   <div class="visual-svg-fallback">${getOfflineSceneSvg(stop.id)}</div>
                 </div>
                 <div class="visual-caption">
@@ -3206,7 +3604,7 @@
                         ${stop.artworks.map(art => `
                           <div class="art-strip-thumb" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)" title="${art.name}">
                             <div class="art-strip-img-box">
-                              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
                               <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
                             </div>
                             <div class="art-strip-label">${art.name.replace(/【[^】]*】/g, "").replace(/（[^）]*）/g, "").replace(/[《》]/g, "")}</div>
@@ -3223,7 +3621,7 @@
                         <div class="art-item ${isChecked ? "checked" : ""}" data-speech-block="art-${art.id}">
                           <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" aria-label="標記已看 ${art.name}" />
                           <div class="art-thumb-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)">
-                            <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                            <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
                             <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
                             <span class="art-zoom-badge">🔍 放大</span>
                           </div>
@@ -3334,7 +3732,7 @@
         stripEl.classList.remove("hidden-strip");
         stripEl.innerHTML = slides.map((s, idx) => `
           <button class="film-thumb ${idx === lightboxState.index ? "active" : ""}" onclick="jumpLightboxSlide(${idx})">
-            <img src="${s.url}" alt="${s.title}" loading="eager" referrerpolicy="no-referrer" />
+            <img src="${s.url}" alt="${s.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </button>
         `).join("");
       } else {
@@ -3538,7 +3936,7 @@
         return `
           <article class="gallery-card ${isChecked ? "checked" : ""}" data-speech-block="${key}">
             <div class="gallery-img-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', true)">
-              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
               <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
               <span class="gallery-stop-pill">第 ${stop.num} 站</span>
               <span class="art-zoom-badge">🔍 放大</span>
@@ -3652,11 +4050,13 @@
     }
 
     async function imageElementToDataUrl(imgEl) {
-      if (!imgEl || !imgEl.currentSrc || imgEl.currentSrc.startsWith("data:")) {
-        return imgEl && imgEl.currentSrc ? imgEl.currentSrc : "";
+      // Lazy-loaded photos in folded cards have no currentSrc yet: fall back to src.
+      const srcUrl = imgEl ? (imgEl.currentSrc || imgEl.getAttribute("src") || "") : "";
+      if (!srcUrl || srcUrl.startsWith("data:")) {
+        return srcUrl;
       }
       try {
-        const res = await fetch(imgEl.currentSrc, { mode: "cors" });
+        const res = await fetch(srcUrl, { mode: "cors" });
         if (res.ok) {
           const blob = await res.blob();
           if (blob && blob.type.startsWith("image/")) {
@@ -3770,5 +4170,191 @@
       switchTab(state.activeTab || "guide");
     };
   </script>
+<!-- gx:enhance:start (generated from assets/guide-enhance.js by tools/build-inline.cjs) -->
+  <script id="gx-enhance">
+/* ==========================================================================
+   Shared mobile UX helpers for the guide pages. Source of truth:
+   assets/guide-enhance.js (tools/build-inline.cjs copies it inline).
+   - "回導覽目錄" link in the hero
+   - collapsible route map on phones (the safety tips stay visible)
+   - floating station list (bottom sheet) + back-to-top button
+   It only reads the page's own STOPS_DATA / state and calls its selectStop().
+   Safe to run again inside the page's offline single-file export.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__gxEnhanced) return;
+  window.__gxEnhanced = true;
+  // In the offline export, nodes this script once added sit after this <script>:
+  // wait for the whole document so they can be found and replaced.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+
+  function init() {
+
+  // Nodes this script added end up in the offline export's HTML; drop them first.
+  document.querySelectorAll("[data-gx]").forEach(n => n.remove());
+  document.body.classList.remove("gx-sheet-open");
+  const oldMap = document.querySelector(".map-card");
+  if (oldMap) oldMap.classList.remove("gx-map-collapsed");
+
+  const phone = window.matchMedia("(max-width: 640px)");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const pageKey = "gx:" + (location.pathname.split("/").pop() || "index");
+
+  function el(tag, attrs, html) {
+    const n = document.createElement(tag);
+    n.setAttribute("data-gx", "");
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  const getStops = () => { try { return STOPS_DATA; } catch (e) { return []; } };   // eslint-disable-line no-undef
+  const getState = () => { try { return state; } catch (e) { return null; } };      // eslint-disable-line no-undef
+
+  /* ---------- 1. Back to the index (not inside a downloaded offline file) ---------- */
+  const heroInner = document.querySelector(".hero-inner") || document.querySelector(".hero");
+  if (heroInner && /^https?:$/.test(location.protocol)) {
+    heroInner.insertBefore(el("a", { class: "gx-home", href: "./index.html" }, "‹ 導覽目錄"), heroInner.firstChild);
+  }
+
+  /* ---------- 2. Collapsible map on phones ---------- */
+  const mapCard = document.querySelector(".map-card");
+  const mapHead = mapCard && mapCard.querySelector(".map-head");
+  if (mapCard && mapHead) {
+    const btn = el("button", { type: "button", class: "gx-map-toggle", "aria-expanded": "false" });
+    mapHead.appendChild(btn);
+    const saved = store.get(pageKey + ":map");
+    const apply = open => {
+      mapCard.classList.toggle("gx-map-collapsed", !open);
+      btn.textContent = open ? "收起動線圖 ▴" : "展開動線圖 ▾";
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    apply(saved ? saved === "open" : !phone.matches);
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = mapCard.classList.contains("gx-map-collapsed");
+      apply(open);
+      store.set(pageKey + ":map", open ? "open" : "closed");
+    });
+  }
+
+  /* ---------- 3. Floating station list + back to top ---------- */
+  if (!getStops().length || typeof window.selectStop !== "function") return;
+
+  const fab = el("div", { class: "gx-fab" });
+  const topBtn = el("button", { type: "button", class: "gx-fab-top", "aria-label": "回到頁首" }, "↑");
+  const stopsBtn = el("button", { type: "button", class: "gx-fab-stops", "aria-haspopup": "dialog" });
+  fab.append(topBtn, stopsBtn);
+
+  const backdrop = el("div", { class: "gx-sheet-backdrop" });
+  const sheet = el("div", { class: "gx-sheet", role: "dialog", "aria-modal": "true", "aria-label": "站點列表" },
+    `<div class="gx-sheet-head">
+       <div><strong>站點列表</strong> <span class="gx-sheet-sub"></span></div>
+       <button type="button" class="gx-sheet-close" aria-label="關閉">✕</button>
+     </div>
+     <ul class="gx-sheet-list"></ul>`);
+  document.body.append(fab, backdrop, sheet);
+
+  const list = sheet.querySelector(".gx-sheet-list");
+  const sub = sheet.querySelector(".gx-sheet-sub");
+
+  function stopInfo(stop) {
+    const st = getState() || {};
+    const visited = !!(st.visitedStops && st.visitedStops[stop.id]);
+    const inRoute = !stop.routes || !st.route || stop.routes.includes(st.route);
+    const active = st.activeStop === stop.id;
+    return { visited, inRoute, active };
+  }
+
+  function updateFabLabel() {
+    const stops = getStops();
+    const st = getState() || {};
+    const cur = stops.find(s => s.id === st.activeStop);
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    stopsBtn.innerHTML = `☰ 站點 <small>${done}/${stops.length}</small>`;
+  }
+
+  function renderList() {
+    const stops = getStops();
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    sub.textContent = `已走完 ${done} / ${stops.length}`;
+    list.innerHTML = "";
+    stops.forEach(stop => {
+      const info = stopInfo(stop);
+      const tag = info.active ? "目前" : info.visited ? "已走過" : !info.inRoute ? "路線略過" : "";
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gx-sheet-item" + (info.active ? " is-active" : "") + (info.visited ? " is-visited" : "") + (!info.inRoute ? " is-skipped" : "");
+      b.innerHTML = `<span class="gx-sheet-num">${info.visited ? "✓" : stop.num}</span>
+        <span class="gx-sheet-title"></span>${tag ? `<span class="gx-sheet-tag">${tag}</span>` : ""}`;
+      b.querySelector(".gx-sheet-title").textContent = stop.title;
+      b.addEventListener("click", () => {
+        closeSheet();
+        // Let the sheet start closing before the page re-renders and scrolls.
+        setTimeout(() => { window.selectStop(stop.id); updateFabLabel(); }, 60);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  let lastFocus = null;
+  function openSheet() {
+    renderList();
+    lastFocus = document.activeElement;
+    document.body.classList.add("gx-sheet-open");
+    const active = list.querySelector(".is-active");
+    if (active) active.scrollIntoView({ block: "center" });
+    sheet.querySelector(".gx-sheet-close").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    document.body.classList.remove("gx-sheet-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  stopsBtn.addEventListener("click", openSheet);
+  backdrop.addEventListener("click", closeSheet);
+  sheet.querySelector(".gx-sheet-close").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("gx-sheet-open")) closeSheet();
+  });
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      topBtn.classList.toggle("show", window.scrollY > 900);
+      stopsBtn.classList.toggle("show", window.scrollY > 420);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Keep the FAB label in step with the page (visited marks, active stop).
+  const guide = document.getElementById("panel-guide");
+  if (guide && "MutationObserver" in window) {
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; updateFabLabel(); });
+    }).observe(guide, { childList: true });
+  }
+  updateFabLabel();
+  stopsBtn.classList.toggle("show", window.scrollY > 420);
+  }
+})();
+  </script>
+  <!-- gx:enhance:end -->
 </body>
 </html>

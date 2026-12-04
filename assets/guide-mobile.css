@@ -1,0 +1,393 @@
+/* ==========================================================================
+   Shared mobile UI/UX layer for the guide pages (Roma / PalazzoDucale /
+   VaticanMuseums). Source of truth: assets/guide-mobile.css.
+   tools/build-inline.cjs copies it inline into each page so every page
+   (and its "download offline single file" export) stays self-contained.
+   Only layout/size rules: no guide text lives here.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ---------- "Back to index" link in the hero (all widths) ---------- */
+.gx-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.14);
+  border: 1px solid rgba(246, 217, 146, 0.45);
+  color: #ffefd0;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.gx-home:active { background: rgba(255, 250, 240, 0.26); }
+
+/* ---------- Map collapse toggle (only shown when the map is not a sidebar) ---------- */
+.gx-map-toggle { display: none; }
+
+@media (max-width: 960px) {
+  .gx-map-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft, #faf4ea);
+    color: var(--crimson);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .map-card.gx-map-collapsed .svg-map-wrap,
+  .map-card.gx-map-collapsed .map-legend,
+  .map-card.gx-map-collapsed .map-head > span { display: none !important; }
+}
+
+/* ---------- Floating buttons: station list + back to top ---------- */
+.gx-fab {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 940;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: bottom 0.25s ease;
+}
+.gx-fab button {
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #4e1510 0%, var(--crimson) 100%);
+  color: #fffaf0;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(24, 10, 12, 0.35);
+  cursor: pointer;
+}
+.gx-fab-stops {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gx-fab-stops small { font-size: 12px; font-weight: 800; color: #f8d88a; }
+.gx-fab-stops,
+.gx-fab-top {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.gx-fab-stops.show,
+.gx-fab-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.gx-fab-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+}
+/* Lift above the audio player while it is open */
+body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 960px) {
+  .gx-fab { display: flex; }
+}
+
+/* ---------- Station list bottom sheet ---------- */
+.gx-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  background: rgba(24, 12, 10, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.gx-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  max-height: min(78vh, 640px);
+  margin: 0 auto;
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 34px rgba(24, 10, 12, 0.3);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0.25s ease;
+}
+.gx-sheet-open .gx-sheet { transform: none; visibility: visible; }
+.gx-sheet-open .gx-sheet-backdrop { opacity: 1; visibility: visible; }
+.gx-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.gx-sheet-head strong { font-size: 17px; color: var(--crimson); }
+.gx-sheet-head span { font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+.gx-sheet-close {
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft, #faf4ea);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gx-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.gx-sheet-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 8px 10px;
+  margin: 0 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gx-sheet-item.is-active { border-color: var(--crimson); background: var(--gold-light); }
+.gx-sheet-item.is-skipped { opacity: 0.62; border-style: dashed; }
+.gx-sheet-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--crimson);
+  color: #fffaf0;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gx-sheet-item.is-visited .gx-sheet-num { background: var(--forest); }
+.gx-sheet-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.gx-sheet-tag {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe7da;
+  color: #6b5a45;
+}
+.gx-sheet-item.is-visited .gx-sheet-tag { background: var(--forest-light, #e5f3ec); color: var(--forest); }
+.gx-sheet-item.is-active .gx-sheet-tag { background: var(--crimson); color: #fffaf0; }
+
+/* ==========================================================================
+   Phone layout (≤ 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  /* Hero: two stat tiles side by side, buttons in a tidy grid */
+  .hero { padding: 12px 14px 14px; }
+  .hero h1 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .hero-actions > * { width: 100%; }
+  .hero-stat {
+    text-align: center;
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  .btn-hero,
+  .btn-hero-ghost {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+  #btn-bundle-offline { grid-column: 1 / -1; }
+
+  /* Reading toolbar: label + equal-width segmented buttons */
+  .container { padding: 12px 12px; }
+  .reading-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding: 11px 12px;
+  }
+  .toolbar-group { flex-wrap: nowrap; gap: 6px; }
+  .toolbar-group > span:first-child:not(.tool-chip) {
+    flex: 0 0 auto;
+    min-width: 4.6em;
+    font-size: 13.5px;
+  }
+  .toolbar-group > .tool-chip:only-child { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; }
+  .toolbar-group .tool-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Route cards: comfortable tap size, readable text */
+  .route-selector { gap: 8px; }
+  .route-btn { padding: 11px 13px; }
+  .route-title { font-size: 15.5px; flex-wrap: wrap; }
+  .route-time { font-size: 12.5px; }
+  .route-desc { font-size: 13.5px; line-height: 1.5; }
+
+  /* Map card */
+  .map-card { padding: 12px; }
+  .map-head h2 { font-size: 16px; }
+  .quick-jump { min-height: 44px; font-size: 15px; }
+
+  /* Tabs: one row, stays on screen while scrolling the stops */
+  .view-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -12px 12px;
+    padding: 8px 12px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 12px -10px rgba(45, 30, 18, 0.45);
+  }
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .stop-card { scroll-margin-top: 72px; }
+
+  /* Stop header: title gets the full width, controls drop below it */
+  .stop-head {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px 52px 12px 13px;
+  }
+  .stop-head-left { flex: 1 1 100%; align-items: flex-start; }
+  .stop-num { width: 38px; height: 38px; font-size: 15px; }
+  .stop-title { font-size: calc(17px * var(--text-scale)); }
+  .stop-it-sub { font-size: calc(13px * var(--text-scale)); }
+  .floor-badge,
+  .route-skip-tag { font-size: 12px; padding: 2px 7px; }
+  .head-right-controls { margin-left: 48px; }
+  /* Vatican page keeps the speak button under the number: move it under the title */
+  .stop-head-left:has(.stop-num-col) {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  .stop-num-col { display: contents; }
+  .stop-num-col .stop-num { grid-column: 1; grid-row: 1; }
+  .stop-head-left:has(.stop-num-col) .stop-title-block { grid-column: 2; grid-row: 1; }
+  .stop-num-col .btn-speak { grid-column: 2; grid-row: 2; justify-self: start; }
+  .btn-speak { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+  .toggle-chevron {
+    position: absolute;
+    top: 12px;
+    right: 11px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    border-radius: 10px;
+  }
+  .stop-body { padding: 12px; }
+
+  /* Small speak buttons inside a stop: real tap targets */
+  .btn-art-speak { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+  .btn-expand-text { min-height: 40px; font-size: 14px; }
+  .btn-next-stop { min-height: 46px; font-size: 15px; width: 100%; justify-content: center; }
+
+  /* Must-see items: checkbox sits on the photo, text gets the room */
+  .art-item { position: relative; gap: 11px; padding: 10px; }
+  .art-item .art-checkbox {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .art-thumb-wrap { width: 104px; height: 104px; }
+  .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
+  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; }
+  .art-meta { font-size: calc(12.5px * var(--text-scale)); }
+  .art-tip { font-size: calc(14px * var(--text-scale)); }
+
+  /* Signs */
+  .sign-chip { max-width: 100%; }
+
+  /* Audio player: full-width controls, clear of the home indicator */
+  .audio-bar {
+    width: calc(100vw - 16px);
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 10px 12px;
+  }
+  .audio-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .a-btn { min-height: 40px; font-size: 13.5px; padding: 6px 4px; white-space: nowrap; }
+
+  /* Lightbox close button easy to hit */
+  .lightbox-close { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  .lightbox-nav { width: 44px; height: 44px; }
+
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 32px); }
+}
+
+@media (max-width: 640px) {
+  /* Header whose controls hold only the (absolutely placed) chevron: no empty row */
+  .head-right-controls:not(:has(.btn-speak)) { margin: -8px 0 0; }
+}

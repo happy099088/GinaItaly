@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>梵諦岡博物館2026</title>
   <style>
     /* ============================================================
@@ -1923,6 +1923,404 @@
       .panel-hidden { display: block !important; margin-top: 18px; }
     }
   </style>
+<!-- gx:mobile:start (generated from assets/guide-mobile.css by tools/build-inline.cjs) -->
+  <meta name="theme-color" content="#5c1a14" />
+  <style id="gx-mobile">
+/* ==========================================================================
+   Shared mobile UI/UX layer for the guide pages (Roma / PalazzoDucale /
+   VaticanMuseums). Source of truth: assets/guide-mobile.css.
+   tools/build-inline.cjs copies it inline into each page so every page
+   (and its "download offline single file" export) stays self-contained.
+   Only layout/size rules: no guide text lives here.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ---------- "Back to index" link in the hero (all widths) ---------- */
+.gx-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.14);
+  border: 1px solid rgba(246, 217, 146, 0.45);
+  color: #ffefd0;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.gx-home:active { background: rgba(255, 250, 240, 0.26); }
+
+/* ---------- Map collapse toggle (only shown when the map is not a sidebar) ---------- */
+.gx-map-toggle { display: none; }
+
+@media (max-width: 960px) {
+  .gx-map-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft, #faf4ea);
+    color: var(--crimson);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .map-card.gx-map-collapsed .svg-map-wrap,
+  .map-card.gx-map-collapsed .map-legend,
+  .map-card.gx-map-collapsed .map-head > span { display: none !important; }
+}
+
+/* ---------- Floating buttons: station list + back to top ---------- */
+.gx-fab {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 940;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: bottom 0.25s ease;
+}
+.gx-fab button {
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #4e1510 0%, var(--crimson) 100%);
+  color: #fffaf0;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(24, 10, 12, 0.35);
+  cursor: pointer;
+}
+.gx-fab-stops {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gx-fab-stops small { font-size: 12px; font-weight: 800; color: #f8d88a; }
+.gx-fab-stops,
+.gx-fab-top {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.gx-fab-stops.show,
+.gx-fab-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.gx-fab-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+}
+/* Lift above the audio player while it is open */
+body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 960px) {
+  .gx-fab { display: flex; }
+}
+
+/* ---------- Station list bottom sheet ---------- */
+.gx-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  background: rgba(24, 12, 10, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.gx-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  max-height: min(78vh, 640px);
+  margin: 0 auto;
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 34px rgba(24, 10, 12, 0.3);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0.25s ease;
+}
+.gx-sheet-open .gx-sheet { transform: none; visibility: visible; }
+.gx-sheet-open .gx-sheet-backdrop { opacity: 1; visibility: visible; }
+.gx-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.gx-sheet-head strong { font-size: 17px; color: var(--crimson); }
+.gx-sheet-head span { font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+.gx-sheet-close {
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft, #faf4ea);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gx-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.gx-sheet-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 8px 10px;
+  margin: 0 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gx-sheet-item.is-active { border-color: var(--crimson); background: var(--gold-light); }
+.gx-sheet-item.is-skipped { opacity: 0.62; border-style: dashed; }
+.gx-sheet-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--crimson);
+  color: #fffaf0;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gx-sheet-item.is-visited .gx-sheet-num { background: var(--forest); }
+.gx-sheet-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.gx-sheet-tag {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe7da;
+  color: #6b5a45;
+}
+.gx-sheet-item.is-visited .gx-sheet-tag { background: var(--forest-light, #e5f3ec); color: var(--forest); }
+.gx-sheet-item.is-active .gx-sheet-tag { background: var(--crimson); color: #fffaf0; }
+
+/* ==========================================================================
+   Phone layout (≤ 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  /* Hero: two stat tiles side by side, buttons in a tidy grid */
+  .hero { padding: 12px 14px 14px; }
+  .hero h1 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .hero-actions > * { width: 100%; }
+  .hero-stat {
+    text-align: center;
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  .btn-hero,
+  .btn-hero-ghost {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+  #btn-bundle-offline { grid-column: 1 / -1; }
+
+  /* Reading toolbar: label + equal-width segmented buttons */
+  .container { padding: 12px 12px; }
+  .reading-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding: 11px 12px;
+  }
+  .toolbar-group { flex-wrap: nowrap; gap: 6px; }
+  .toolbar-group > span:first-child:not(.tool-chip) {
+    flex: 0 0 auto;
+    min-width: 4.6em;
+    font-size: 13.5px;
+  }
+  .toolbar-group > .tool-chip:only-child { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; }
+  .toolbar-group .tool-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Route cards: comfortable tap size, readable text */
+  .route-selector { gap: 8px; }
+  .route-btn { padding: 11px 13px; }
+  .route-title { font-size: 15.5px; flex-wrap: wrap; }
+  .route-time { font-size: 12.5px; }
+  .route-desc { font-size: 13.5px; line-height: 1.5; }
+
+  /* Map card */
+  .map-card { padding: 12px; }
+  .map-head h2 { font-size: 16px; }
+  .quick-jump { min-height: 44px; font-size: 15px; }
+
+  /* Tabs: one row, stays on screen while scrolling the stops */
+  .view-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -12px 12px;
+    padding: 8px 12px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 12px -10px rgba(45, 30, 18, 0.45);
+  }
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .stop-card { scroll-margin-top: 72px; }
+
+  /* Stop header: title gets the full width, controls drop below it */
+  .stop-head {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px 52px 12px 13px;
+  }
+  .stop-head-left { flex: 1 1 100%; align-items: flex-start; }
+  .stop-num { width: 38px; height: 38px; font-size: 15px; }
+  .stop-title { font-size: calc(17px * var(--text-scale)); }
+  .stop-it-sub { font-size: calc(13px * var(--text-scale)); }
+  .floor-badge,
+  .route-skip-tag { font-size: 12px; padding: 2px 7px; }
+  .head-right-controls { margin-left: 48px; }
+  /* Vatican page keeps the speak button under the number: move it under the title */
+  .stop-head-left:has(.stop-num-col) {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  .stop-num-col { display: contents; }
+  .stop-num-col .stop-num { grid-column: 1; grid-row: 1; }
+  .stop-head-left:has(.stop-num-col) .stop-title-block { grid-column: 2; grid-row: 1; }
+  .stop-num-col .btn-speak { grid-column: 2; grid-row: 2; justify-self: start; }
+  .btn-speak { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+  .toggle-chevron {
+    position: absolute;
+    top: 12px;
+    right: 11px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    border-radius: 10px;
+  }
+  .stop-body { padding: 12px; }
+
+  /* Small speak buttons inside a stop: real tap targets */
+  .btn-art-speak { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+  .btn-expand-text { min-height: 40px; font-size: 14px; }
+  .btn-next-stop { min-height: 46px; font-size: 15px; width: 100%; justify-content: center; }
+
+  /* Must-see items: checkbox sits on the photo, text gets the room */
+  .art-item { position: relative; gap: 11px; padding: 10px; }
+  .art-item .art-checkbox {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .art-thumb-wrap { width: 104px; height: 104px; }
+  .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
+  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; }
+  .art-meta { font-size: calc(12.5px * var(--text-scale)); }
+  .art-tip { font-size: calc(14px * var(--text-scale)); }
+
+  /* Signs */
+  .sign-chip { max-width: 100%; }
+
+  /* Audio player: full-width controls, clear of the home indicator */
+  .audio-bar {
+    width: calc(100vw - 16px);
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 10px 12px;
+  }
+  .audio-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .a-btn { min-height: 40px; font-size: 13.5px; padding: 6px 4px; white-space: nowrap; }
+
+  /* Lightbox close button easy to hit */
+  .lightbox-close { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  .lightbox-nav { width: 44px; height: 44px; }
+
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 32px); }
+}
+
+@media (max-width: 640px) {
+  /* Header whose controls hold only the (absolutely placed) chevron: no empty row */
+  .head-right-controls:not(:has(.btn-speak)) { margin: -8px 0 0; }
+}
+  </style>
+  <!-- gx:mobile:end -->
 </head>
 <body>
   <!-- ============================================================
@@ -2295,7 +2693,7 @@
         it: "Ingresso Musei Vaticani（梵諦岡博物館入口）",
         floor: "1 樓（Piano Terra）",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Vatican_Museums_entrance.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vatican_Museums_entrance.jpg/960px-Vatican_Museums_entrance.jpg",
         photoCaption: "實景對照：北側城牆入口外觀（認明門楣米開朗基羅與拉斐爾雕像；別誤走右手邊出口大拱門）",
         checkLandmark: "看到這畫面就對了：城牆磚壁＋現代大門＋雙雕塑門楣",
         scene: "沿北側城牆走，最先看到的古典大拱門其實是「出口（Uscita）」別排錯！真正的入口在左手邊幾十公尺處，門楣有米開朗基羅與拉斐爾雕像。過安檢搭扶梯上去即為玻璃圓頂大廳。",
@@ -2319,7 +2717,7 @@
         it: "Pinacoteca Vaticana（梵諦岡繪畫館）",
         floor: "1 樓獨立建築（先逛完再折返主館）",
         routes: ["full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Pinacoteca_vaticana_vista_dai_giardini_01.JPG?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Pinacoteca_vaticana_vista_dai_giardini_01.JPG/960px-Pinacoteca_vaticana_vista_dai_giardini_01.JPG",
         photoCaption: "實景對照：穿過小花園見到的米黃色獨立繪畫館建築（內含 18 間挑高冷氣展廳）",
         checkLandmark: "看到這畫面就對了：綠意中庭後方的米黃色對稱宮殿建築",
         scene: "過閘門往右穿過小花園，眼前這棟米黃色建築就是繪畫館。這裡人少冷氣涼，按年代分為第 1 室（Sala I）到第 18 室（Sala XVIII）。",
@@ -2337,21 +2735,21 @@
             id: "art-transfiguration",
             name: "拉斐爾《耶穌顯聖容》",
             itName: "La Trasfigurazione（第 8 展室 Sala VIII）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Transfiguration_Raphael.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Transfiguration_Raphael.jpg/960px-Transfiguration_Raphael.jpg",
             tip: "拉斐爾 37 歲臨終絕筆，葬禮時就擺在棺木旁。上半部耶穌聖潔發光，下半部眾人慌亂驅魔，構圖張力極強。"
           },
           {
             id: "art-jerome",
             name: "達文西《荒野中的聖傑羅姆》",
             itName: "San Girolamo（第 9 展室）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Leonardo,_san_girolamo_2.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Leonardo%2C_san_girolamo_2.jpg/960px-Leonardo%2C_san_girolamo_2.jpg",
             tip: "全館唯一達文西真跡！雖未上色，但聖傑羅姆瘦削的頸部筋絡與溫馴獅子刻畫得極為傳神，曾被切成兩半流落街頭後奇蹟拼回。"
           },
           {
             id: "art-entombment",
             name: "卡拉瓦喬《基督下葬》",
             itName: "Deposizione（第 12 展室 Sala XII）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Caravaggio_-_Entombment_of_Christ.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Caravaggio_-_Entombment_of_Christ.jpg/960px-Caravaggio_-_Entombment_of_Christ.jpg",
             tip: "巴洛克強烈明暗對比代表作！前景突出的石板彷彿衝出畫框，帶來站在墓穴下方仰望抬棺的震撼臨場感。"
           }
         ],
@@ -2364,7 +2762,7 @@
         it: "Cortile della Pigna（松果中庭）",
         floor: "1 樓戶外廣場",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Cortile_della_Pigna,_Vatican_Museums.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cortile_della_Pigna%2C_Vatican_Museums.jpg/960px-Cortile_della_Pigna%2C_Vatican_Museums.jpg",
         photoCaption: "實景對照：松果中庭草坪、中央裂開的金色巨球《球中之球》與遠端大壁龕青銅松果",
         checkLandmark: "看到這畫面就對了：草坪中央金色裂開大球＋遠方半圓拱頂大松果",
         scene: "踏進陽光長方形大庭院，草坪中央立著一顆裂開露出齒輪的金色巨球；最北端半圓壁龕高台上放著近 4 公尺高的古羅馬青銅大松果與兩隻青銅孔雀。",
@@ -2380,14 +2778,14 @@
             id: "art-sphere",
             name: "波莫多羅《球中之球》",
             itName: "Sfera con Sfera（中庭草坪正中央）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/11713_-_Vatican_-_Cortile_della_Pigna_(3482438956).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/11713_-_Vatican_-_Cortile_della_Pigna_%283482438956%29.jpg/500px-11713_-_Vatican_-_Cortile_della_Pigna_%283482438956%29.jpg",
             tip: "雙層青銅裂開球體，露出機械齒輪結構，象徵現代世界外在圓融、內在複雜，風吹時會微微轉動。"
           },
           {
             id: "art-pigna",
             name: "古羅馬巨型青銅大松果",
             itName: "Fontana della Pigna（北端半圓壁龕高台）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Fontana_della_Pigna,_Vatican_Museums_(48759138977).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Fontana_della_Pigna%2C_Vatican_Museums_%2848759138977%29.jpg/960px-Fontana_della_Pigna%2C_Vatican_Museums_%2848759138977%29.jpg",
             tip: "近兩千年歷史的古羅馬噴泉遺物，兩旁站著複製自聖天使堡（哈德良陵墓）的青銅孔雀。"
           }
         ],
@@ -2400,7 +2798,7 @@
         it: "Museo Chiaramonti（奇亞拉蒙蒂博物館）",
         floor: "1 樓（Piano Terra）",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg/960px-Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg",
         photoCaption: "實景對照：挑高白色拱頂與左右兩側密密麻麻排滿上千尊古羅馬大理石人像的筆直長廊",
         checkLandmark: "看到這畫面就對了：純白長廊＋左右牆壁層層疊疊的古羅馬人頭與雕像",
         scene: "筆直潔白的拱頂長廊，兩側牆面從地面到高處整齊排滿超過一千尊古羅馬半身胸像、浮雕與雕像，宛如兩千年前的羅馬肖像檔案室。",
@@ -2424,21 +2822,21 @@
             id: "art-hercules-telephus",
             name: "《海力克斯與其嬰兒》（大力神與幼子忒勒福斯）",
             itName: "Eracle e Telefo（奇亞拉蒙蒂長廊 Museo Chiaramonti）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_(Vatican).JPG?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_%28Vatican%29.JPG/960px-0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_%28Vatican%29.JPG",
             tip: "反差萌名作！披著獅皮的大力神海力克斯左手溫柔抱著幼子忒勒福斯，父子四目相交充滿慈愛，身上也貼著經典無花果葉。"
           },
           {
             id: "art-augustus",
             name: "《第一門的奧古斯都》雕像（新翼展廳）",
             itName: "Augusto di Prima Porta（Braccio Nuovo 新翼展廳）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Statue-Augustus.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Statue-Augustus.jpg/960px-Statue-Augustus.jpg",
             tip: "羅馬開國皇帝奧古斯都經典像！身披精美胸甲演講，腳邊騎海豚的小愛神邱比特象徵他擁有維納斯血統。"
           },
           {
             id: "art-nile",
             name: "《尼羅河河神》雕像（16 個小嬰兒爬滿全身）",
             itName: "Statua del Nilo（Braccio Nuovo 新翼展廳）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/VaticanMuseums_Statue_of_River_Nile.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/VaticanMuseums_Statue_of_River_Nile.jpg/960px-VaticanMuseums_Statue_of_River_Nile.jpg",
             tip: "慈祥的尼羅河河神斜躺著，全身爬滿 16 個小嬰兒，代表河水氾濫上升 16 腕尺、象徵埃及大豐收！"
           }
         ],
@@ -2451,7 +2849,7 @@
         it: "Museo Pio-Clementino（皮歐克禮門提諾博物館・四大精華廳）",
         floor: "1 樓核心展區 ➔ 希臘十字廳後走白色階梯上 2 樓",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Laocoon_Vatican.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Laocoon_Vatican.jpg/500px-Laocoon_Vatican.jpg",
         photoCaption: "實景對照：露天八角庭院鎮館藏品《拉奧孔與兒子們》（本區依序串聯八角庭院 ➔ 繆斯廳 ➔ 圓形大廳 ➔ 希臘十字廳）",
         checkLandmark: "看到這畫面就對了：露天八角庭院五神作 ➔ 繆斯彩繪穹頂 ➔ 圓形大廳紫紅巨盆 ➔ 希臘十字廳皇室石棺",
         scene: "全館藏品最密集的核心區！依序走過四大展廳：① 露天「八角庭院」雲集《拉奧孔》與《阿波羅》等五大名作；② 頭頂華麗天頂畫的「繆斯廳」；③ 建於 1779 年仿萬神殿的「圓形大廳」，中央擺著暴君尼祿紫紅巨盆、四周環繞眾神巨像；④ 壓軸「希臘十字廳」展示皇室紫紅石棺與地板雅典娜馬賽克。",
@@ -2482,10 +2880,10 @@
             id: "art-laocoon",
             name: "《拉奧孔與兒子們（勞孔群像）》",
             itName: "Laocoön / Gruppo del Laocoonte（八角庭院 Cortile Ottagono）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Laocoon_Vatican.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Laocoon_Vatican.jpg/500px-Laocoon_Vatican.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Cortile_Ottagono_-_Museo_Pio-Clementino_-_Vatican_(1).JPG?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/0_Cortile_Ottagono_-_Museo_Pio-Clementino_-_Vatican_%281%29.JPG/960px-0_Cortile_Ottagono_-_Museo_Pio-Clementino_-_Vatican_%281%29.JPG",
                 shortLabel: "八角庭院全景",
                 caption: "八角庭院（Cortile Ottagono）露天實景全景：陽光灑落的古典迴廊四周壁龕，就是拉奧孔、阿波羅、赫密士、河神與柏修斯的家！"
               }
@@ -2496,57 +2894,57 @@
             id: "art-apollo",
             name: "《美景宮的阿波羅（The Belvedere Apollo）》",
             itName: "Apollo del Belvedere（八角庭院 Cortile Ottagono）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Apollo_Belvedere-Vatican_Museums.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Apollo_Belvedere-Vatican_Museums.jpg/960px-Apollo_Belvedere-Vatican_Museums.jpg",
             tip: "古典男性完美比例典範！太陽神剛射出箭矢，姿態從容輕盈，與一旁痛苦的拉奧孔形成強烈對比。"
           },
           {
             id: "art-rivergod",
             name: "《海神／河神雕像（River God）》",
             itName: "Divinità fluviale - Arno / Tigri（八角庭院 Cortile Ottagono）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/River_god_(Arno).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/River_god_%28Arno%29.jpg/960px-River_god_%28Arno%29.jpg",
             tip: "古羅馬哈德良時期河神臥像，文藝復興時期修復加上老虎頭與豐裕角，原為噴泉裝飾。"
           },
           {
             id: "art-hermes",
             name: "《美景宮的赫密士（The Belvedere Hermes）》",
             itName: "Hermes del Belvedere（八角庭院 Cortile Ottagono）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hermes_Belvedere.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Hermes_Belvedere.jpg/500px-Hermes_Belvedere.jpg",
             tip: "仿古希臘風格傑作，信使神赫密士身姿微傾、神情憂鬱靜謐，曾是文藝復興畫家研究人體比例的範本。"
           },
           {
             id: "art-perseus",
             name: "卡諾瓦《凱旋的柏修斯（Perseus Triumphant）》",
             itName: "Perseo trionfante - Antonio Canova（八角庭院 Cortile Ottagono）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Perseus_Canova_Pio-Clementino_Inv969.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Perseus_Canova_Pio-Clementino_Inv969.jpg/960px-Perseus_Canova_Pio-Clementino_Inv969.jpg",
             tip: "1800 年代新古典主義神作！當年拿破崙搶走阿波羅後，教宗買下卡諾瓦這尊手提梅杜莎頭顱的柏修斯填補空位。"
           },
           {
             id: "art-torso",
             name: "《貝爾維德雷的軀幹像》",
             itName: "Torso del Belvedere（繆斯廳 Sala delle Muse 中央）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Belvedere_Torso-Vatican_Museums.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Belvedere_Torso-Vatican_Museums.jpg/960px-Belvedere_Torso-Vatican_Museums.jpg",
             tip: "雖無頭與四肢，米開朗基羅卻讚嘆「它已太完美不敢動一刀」，他在西斯汀畫的強壯背肌全靠研究這尊殘軀。"
           },
           {
             id: "art-muses-ceiling",
             name: "《繆斯廳的穹頂壁畫：阿波羅與九位繆斯》",
             itName: "Volta della Sala delle Muse - Tommaso Conca（繆斯廳天花板）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca,_Tommaso.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca%2C_Tommaso.jpg/960px-Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca%2C_Tommaso.jpg",
             tip: "抬頭必看！畫家康卡於 1782 年繪製，描繪太陽神阿波羅在帕納索斯山上指揮九位繆斯與古希臘詩人。"
           },
           {
             id: "art-basin",
             name: "圓形大廳（1779 仿萬神殿圓頂）＆尼祿紫紅斑岩巨盆",
             itName: "Sala Rotonda & Tazza di Porfido di Nerone（圓形大廳正中央）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Round_Hall_(Sala_Rotonda).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_Round_Hall_%28Sala_Rotonda%29.jpg/960px-The_Round_Hall_%28Sala_Rotonda%29.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sala_rotonda_dome.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Sala_rotonda_dome.jpg/960px-Sala_rotonda_dome.jpg",
                 shortLabel: "1779 仿萬神殿穹頂",
                 caption: "圓形大廳上方仿萬神殿的大圓頂（建於 1779 年）：建築師西蒙內蒂仿照羅馬萬神殿打造的白色藻井穹頂與中央圓形採光天窗！"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Sala_Rotonda_-_Mus%C3%A9e_Pio-Clemenino_(Vatican).JPG?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/0_Sala_Rotonda_-_Mus%C3%A9e_Pio-Clemenino_%28Vatican%29.JPG/960px-0_Sala_Rotonda_-_Mus%C3%A9e_Pio-Clemenino_%28Vatican%29.JPG",
                 shortLabel: "圓形大廳全景",
                 caption: "圓形大廳廣角全景：正中央直徑 4.7 公尺的暴君尼祿紫紅斑岩巨盆、腳下古羅馬奧特里科利彩色馬賽克地板，與四周一圈希臘羅馬眾神雕像壁龕！"
               }
@@ -2557,69 +2955,69 @@
             id: "art-rotonda-hercules",
             name: "圓形大廳眾神①：鍍金青銅《海力克斯（赫拉克勒斯）》",
             itName: "Ercole Mastai Righetti（圓形大廳壁龕・全廳唯一金色巨像）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Heracles_Herakles_Hercules.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Heracles_Herakles_Hercules.jpg/960px-Heracles_Herakles_Hercules.jpg",
             tip: "3.83 公尺鍍金青銅巨像！古羅馬時期曾被閃電劈中並依習俗舉行「雷擊葬禮」封存地下，意外保存得金光如新。"
           },
           {
             id: "art-rotonda-hera",
             name: "圓形大廳眾神②：《巴貝里尼的赫拉／朱諾女神》",
             itName: "Hera Barberini / Giunone Barberini（圓形大廳壁龕）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Hera_Barberini_Pio-Clementino_Inv254.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Hera_Barberini_Pio-Clementino_Inv254.jpg/960px-Hera_Barberini_Pio-Clementino_Inv254.jpg",
             tip: "希臘眾神之母赫拉（朱諾），臨摹古希臘菲迪亞斯學派傑作，薄紗衣褶緊貼身形，高貴端莊。"
           },
           {
             id: "art-rotonda-junosospita",
             name: "圓形大廳眾神③：《羊皮戰士天后：朱諾・索斯皮塔》",
             itName: "Juno Sospita / Giunone Lanuvina（圓形大廳壁龕）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Juno_Sospita_(Vaticano).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Juno_Sospita_%28Vaticano%29.jpg/960px-Juno_Sospita_%28Vaticano%29.jpg",
             tip: "最特別的天后造型！頭披帶羊角的山羊皮、手持長矛盾牌，是守護城邦的英勇女戰神化身。"
           },
           {
             id: "art-rotonda-antinous",
             name: "圓形大廳眾神④：《安提諾烏斯化身酒神戴奧尼索斯》",
             itName: "Antinoo Braschi（圓形大廳壁龕・3.3 公尺巨像）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/The_Braschi_Antinous.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Braschi_Antinous.jpg/960px-The_Braschi_Antinous.jpg",
             tip: "哈德良皇帝最愛的美少年伴侶溺斃尼羅河後被皇帝封神，融合希臘酒神戴奧尼索斯與埃及冥神造型。"
           },
           {
             id: "art-rotonda-demeter",
             name: "圓形大廳眾神⑤：《豐收女神得墨忒耳／刻瑞斯》",
             itName: "Demetra / Cerere（圓形大廳壁龕）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Pio-Clementino_Ceres_Demeter.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Museo_Pio-Clementino_Ceres_Demeter.jpg/960px-Museo_Pio-Clementino_Ceres_Demeter.jpg",
             tip: "奧林帕斯十二主神之一、掌管農業豐收的慈母女神得墨忒耳，衣裙垂墜感極為柔美。"
           },
           {
             id: "art-rotonda-claudius",
             name: "圓形大廳眾神⑥：《克勞狄烏斯皇帝化身神王宙斯》",
             itName: "Claudio come Giove（圓形大廳壁龕）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Statua_di_claudio_da_lanuvio,_37-54_dc..JPG?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Statua_di_claudio_da_lanuvio%2C_37-54_dc..JPG/960px-Statua_di_claudio_da_lanuvio%2C_37-54_dc..JPG",
             tip: "羅馬皇帝神化成宙斯！上半身全裸展現神威、右腳邊站著宙斯神鳥老鷹，頭部原本其實是暴君卡利古拉改刻而成。"
           },
           {
             id: "art-rotonda-zeus",
             name: "圓形大廳眾神⑦：《奧特里科利的宙斯》巨型半身像",
             itName: "Zeus di Otricoli（圓形大廳必看半身像）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter,_Vatican_Museums.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Jupiter%2C_Vatican_Museums.jpg/960px-Jupiter%2C_Vatican_Museums.jpg",
             tip: "最經典的宙斯長相範本！獅鬃般翻湧的長髮絡腮鬍與深邃眉宇，展現震撼天地的至高神威。"
           },
           {
             id: "art-rotonda-emperors",
             name: "圓形大廳眾神⑧：《神化皇帝坐像（加爾巴）＆哈德良／皇后巨型半身像》",
             itName: "Galba seduto, Busto di Adriano, Faustina & Plotina（圓形大廳壁龕與圓柱）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/6792_-_Galba_(Museo_Pio-Clementino)_-_Foto_Giovanni_Dall%27Orto,_10_june_2011.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/6792_-_Galba_%28Museo_Pio-Clementino%29_-_Foto_Giovanni_Dall%27Orto%2C_10_june_2011.jpg/960px-6792_-_Galba_%28Museo_Pio-Clementino%29_-_Foto_Giovanni_Dall%27Orto%2C_10_june_2011.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Hadrianus_Pio-Clementino_Inv253_n1.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Hadrianus_Pio-Clementino_Inv253_n1.jpg/960px-Hadrianus_Pio-Clementino_Inv253_n1.jpg",
                 shortLabel: "哈德良皇帝半身像",
                 caption: "《哈德良皇帝巨型半身像（Hadrian）》：圓形大廳牆邊圓柱上的羅馬五賢帝肖像，捲曲絡腮鬍開啟了羅馬皇帝蓄鬍風潮！"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/6721_-_Busto_di_Faustina_Maggiore_(Vaticano)_-_Foto_Giovanni_Dall%27Orto,_10_June_2011.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/6721_-_Busto_di_Faustina_Maggiore_%28Vaticano%29_-_Foto_Giovanni_Dall%27Orto%2C_10_June_2011.jpg/960px-6721_-_Busto_di_Faustina_Maggiore_%28Vaticano%29_-_Foto_Giovanni_Dall%27Orto%2C_10_June_2011.jpg",
                 shortLabel: "大福斯蒂娜皇后",
                 caption: "《大福斯蒂娜皇后巨型半身像（Faustina Major）》：羅馬五賢帝安敦寧・畢尤的摯愛皇后，頭頂精巧盤髮高貴溫婉，出土自哈德良別墅。"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/6846_-_Plotina_(Museo_Pio-Clementino)_-_Foto_Giovanni_Dall%27Orto,_10_june_2011.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/6846_-_Plotina_%28Museo_Pio-Clementino%29_-_Foto_Giovanni_Dall%27Orto%2C_10_june_2011.jpg/500px-6846_-_Plotina_%28Museo_Pio-Clementino%29_-_Foto_Giovanni_Dall%27Orto%2C_10_june_2011.jpg",
                 shortLabel: "普羅提娜皇后",
                 caption: "《普羅提娜皇后巨型半身像（Plotina）》：圖拉真皇帝的賢德皇后，頭戴高聳的羅馬帝國時期扇形頭冠髮髻，氣質端莊威嚴。"
               }
@@ -2630,10 +3028,10 @@
             id: "art-croce-helena",
             name: "希臘十字廳①：《聖海倫娜紫紅斑岩石棺》＆希臘十字廳全景",
             itName: "Sarcofago di Sant'Elena（希臘十字廳 Sala a Croce Greca・右側）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sarcophagus_of_Helena_in_Vatikan.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Sarcophagus_of_Helena_in_Vatikan.jpg/960px-Sarcophagus_of_Helena_in_Vatikan.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Vatikanische_Museen_Sala_A_Croce_Greca.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Vatikanische_Museen_Sala_A_Croce_Greca.jpg/960px-Vatikanische_Museen_Sala_A_Croce_Greca.jpg",
                 shortLabel: "希臘十字廳全景",
                 caption: "皮歐克禮門提諾博物館最後壓軸大廳《希臘十字廳（Sala a Croce Greca）》空間全景：四邊等長的十字形廳堂、紫紅皇室石棺與地板雅典娜馬賽克！"
               }
@@ -2644,17 +3042,17 @@
             id: "art-croce-constantina",
             name: "希臘十字廳②：《君士坦丁娜紫紅斑岩石棺》",
             itName: "Sarcofago di Costantina（希臘十字廳 Sala a Croce Greca・左側）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Sarcophagus_of_Constantina.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sarcophagus_of_Constantina.jpg/960px-Sarcophagus_of_Constantina.jpg",
             tip: "君士坦丁大帝女兒的紫紅斑岩石棺，與母親戰場風相反，刻著小天使採葡萄釀酒與永生孔雀，充滿早期基督教美感。"
           },
           {
             id: "art-croce-mosaic",
             name: "希臘十字廳③：《雅典娜女神盾牌馬賽克＆埃及花崗岩門衛巨人》",
             itName: "Mosaico di Atena & Telamoni Egizi（希臘十字廳中央地板與入口門柱）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Ath%C3%A9na_%C3%A0_l%27%C3%A9gide_-_Mosa%C3%AFque_-_Pio_Clementino_(Vatican).JPG?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/0_Ath%C3%A9na_%C3%A0_l%27%C3%A9gide_-_Mosa%C3%AFque_-_Pio_Clementino_%28Vatican%29.JPG/960px-0_Ath%C3%A9na_%C3%A0_l%27%C3%A9gide_-_Mosa%C3%AFque_-_Pio_Clementino_%28Vatican%29.JPG",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_(Vatican).JPG?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_%28Vatican%29.JPG/960px-0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_%28Vatican%29.JPG",
                 shortLabel: "埃及紅花崗岩門衛",
                 caption: "希臘十字廳入口兩側：來自哈德良別墅的兩尊古埃及風格粉紅花崗岩巨人門柱（Telamones），造型仿安提諾烏斯化身法老，氣勢非凡！"
               }
@@ -2671,7 +3069,7 @@
         it: "Galleria dei Candelabri / degli Arazzi / delle Carte Geografiche（二樓三連長廊）",
         floor: "2 樓（Piano Superiore・全程直線）",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Galleria_delle_carte_geografiche_(1).JPG?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0_Galleria_delle_carte_geografiche_%281%29.JPG/960px-0_Galleria_delle_carte_geografiche_%281%29.JPG",
         photoCaption: "實景對照：全長 120 公尺的《地圖長廊》，頭頂滿是金碧輝煌的拱頂壁畫與 40 幅古義大利地圖",
         checkLandmark: "看到這畫面就對了：金光閃閃拱形天花板＋兩側深藍色海洋古地圖",
         scene: "上 2 樓後筆直連走三段長廊：先是明亮的「燭台廊」，再進入燈光調暗的「掛毯廊」，最後是金碧輝煌長達 120 公尺的「地圖長廊」，滿眼金色拱頂非常震撼！",
@@ -2688,17 +3086,17 @@
             id: "art-tapestry",
             name: "掛毯廊《耶穌復活》3D 視覺追蹤掛毯",
             itName: "Resurrezione di Cristo（掛毯長廊左側牆面）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/La_Resurrezione,_workshop_of_Pieter_van_Aelst,_1525_-_1531.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/La_Resurrezione%2C_workshop_of_Pieter_van_Aelst%2C_1525_-_1531.jpg/960px-La_Resurrezione%2C_workshop_of_Pieter_van_Aelst%2C_1525_-_1531.jpg",
             tip: "邊往前走邊盯著耶穌眼睛和石棺看，他的眼神與透視角度會像活過來一樣跟著你移動！"
           },
           {
             id: "art-maps",
             name: "《地圖長廊》40 幅 16 世紀古義大利地圖與黃金天頂",
             itName: "Galleria delle Carte Geografiche（2 樓黃金長廊）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Galleria_delle_carte_geografiche_(1).JPG?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0_Galleria_delle_carte_geografiche_%281%29.JPG/960px-0_Galleria_delle_carte_geografiche_%281%29.JPG",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_(ph_Luca_Giarelli).jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg/960px-Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg",
                 shortLabel: "威尼斯古地圖特寫",
                 caption: "地圖長廊牆面實拍特寫《16 世紀威尼斯水都古地圖》：連大運河彎道、聖馬可廣場與潟湖海面小帆船都細膩描繪！"
               }
@@ -2715,7 +3113,7 @@
         it: "Sala Sobieski（索比斯基廳・全館最重要分岔點）",
         floor: "2 樓轉折點",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/La_Sala_Sobieski_dei_Musei_Vaticani_-FG1.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/La_Sala_Sobieski_dei_Musei_Vaticani_-FG1.jpg/960px-La_Sala_Sobieski_dei_Musei_Vaticani_-FG1.jpg",
         photoCaption: "實景對照：走出地圖長廊看到整面超巨大騎兵戰爭油畫《維也納之戰》時，請立刻停下來看指標！",
         checkLandmark: "看到這畫面就對了：整面牆巨大的波蘭國王騎馬戰爭油畫",
         scene: "走出閃亮地圖長廊，看到整面牆超巨大的波蘭國王騎兵戰爭油畫《維也納之戰》時，後方就是全館最關鍵的「雙向分岔指標」！",
@@ -2737,7 +3135,7 @@
         it: "Stanze di Raffaello（拉斐爾畫室・四連教宗居室）",
         floor: "2 樓教宗原居室（共 4 間相通）",
         routes: ["full", "classic"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg/960px-The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg",
         photoCaption: "實景對照：第 3 間簽字廳（Stanza della Segnatura）正牆上的不朽神作《雅典學院》（本區共含 4 大展室與 7 幅重點壁畫）",
         checkLandmark: "看到這畫面就對了：依序走過康斯坦丁大廳 ➔ 伊利奧多羅廳 ➔ 簽字廳《雅典學院》 ➔ 博爾戈火災廳",
         scene: "四間相通的教宗私人居室，牆壁天花板鋪滿文藝復興濕壁畫！依序走過：① 面積最大的「康斯坦丁大廳」➔ ② 彰顯神蹟的「伊利奧多羅廳」➔ ③ 藏有《雅典學院》的「簽字廳」➔ ④ 原教廷最高法院「博爾戈火災廳」。",
@@ -2762,10 +3160,10 @@
             id: "art-constantine-cross",
             name: "第1室〈康斯坦丁對馬克斯提烏斯的戰役／十字架顯聖〉",
             itName: "Battle of Constantine against Maxentius / Vision of the Cross（康斯坦丁大廳）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/School_of_Raphael_-_Vision_of_the_Cross.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/School_of_Raphael_-_Vision_of_the_Cross.jpg/960px-School_of_Raphael_-_Vision_of_the_Cross.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg/960px-Giulio_Romano_-_The_Battle_of_the_Milvian_Bridge.jpg",
                 shortLabel: "米爾維安大橋之戰",
                 caption: "同廳對照巨作〈康斯坦丁對馬克斯提烏斯的戰役（米爾維安大橋之戰）〉：描繪天際十字架顯聖後，康斯坦丁大帝率軍擊潰馬克斯提烏斯的史詩戰場！"
               }
@@ -2776,22 +3174,22 @@
             id: "art-constantine-baptism",
             name: "第1室〈康斯坦丁的洗禮〉",
             itName: "Baptism of Constantine（康斯坦丁大廳 Sala di Costantino）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_Baptism_Constantine.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Raphael_Baptism_Constantine.jpg/960px-Raphael_Baptism_Constantine.jpg",
             tip: "描繪羅馬首位基督教皇帝康斯坦丁大帝跪在洗禮池前接受教宗施洗的莊嚴時刻。"
           },
           {
             id: "art-leo-attila",
             name: "第2室〈良一世與阿提拉的對峙〉（附同廳另兩幅神蹟壁畫）",
             itName: "Encounter of Leo the Great with Attila（伊利奧多羅廳 Stanza di Eliodoro）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_The_Meeting_of_Leo_the_Great_and_Attila.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Raphael_-_The_Meeting_of_Leo_the_Great_and_Attila.jpg/960px-Raphael_-_The_Meeting_of_Leo_the_Great_and_Attila.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Expulsion_of_Heliodorus.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Expulsion_of_Heliodorus.jpg/960px-Expulsion_of_Heliodorus.jpg",
                 shortLabel: "逐出伊利奧多羅",
                 caption: "第 2 室同廳壁畫〈逐出伊利奧多羅（Expulsion of Heliodorus）〉：描繪試圖搶奪耶路撒冷聖殿寶庫的伊利奧多羅，遭天降騎士與兩位天使聯手擊退！"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_The_Mass_at_Bolsena.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Raphael_-_The_Mass_at_Bolsena.jpg/960px-Raphael_-_The_Mass_at_Bolsena.jpg",
                 shortLabel: "波爾塞納的彌撒",
                 caption: "第 2 室同廳壁畫〈波爾塞納的彌撒（The Mass at Bolsena）〉：描繪懷疑聖體真偽的神父主持彌撒時，聖餅奇蹟流出鮮血的神蹟故事。"
               }
@@ -2802,17 +3200,17 @@
             id: "art-stpeter",
             name: "第2室〈解救聖伯多祿〉",
             itName: "Liberation of St Peter（伊利奧多羅廳 Stanza di Eliodoro・窗門正上方）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_Deliverance_of_Saint_Peter.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Raphael_-_Deliverance_of_Saint_Peter.jpg/960px-Raphael_-_Deliverance_of_Saint_Peter.jpg",
             tip: "全廳最精彩！利用下方真實門洞兩側畫階梯，右邊天使使士兵睡著救人、左邊士兵挨罵，光影透視堪比電影。"
           },
           {
             id: "art-disputa",
             name: "第3室〈聖禮的爭辯〉（附同廳〈帕納索斯山〉）",
             itName: "Disputation over the Most Holy Sacrament（簽字廳・《雅典學院》正對面）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Disputa_del_Sacramento_(Rafael).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Disputa_del_Sacramento_%28Rafael%29.jpg/960px-Disputa_del_Sacramento_%28Rafael%29.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_The_Parnassus.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Raphael_-_The_Parnassus.jpg/960px-Raphael_-_The_Parnassus.jpg",
                 shortLabel: "同廳〈帕納索斯山〉",
                 caption: "第 3 室簽字廳另一面代表「美（藝術與詩歌）」的壁畫〈帕納索斯山（The Parnassus）〉：太陽神阿波羅在山頂拉琴，荷馬、但丁與九位繆斯女神環繞四周！"
               }
@@ -2823,25 +3221,25 @@
             id: "art-athens",
             name: "第3室〈雅典學院〉（全人物放大截圖＋穿大靴子的米開朗基羅）",
             itName: "School of Athens（簽字廳 Stanza della Segnatura）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg/960px-The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Plato_Aristotle.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sanzio_01_Plato_Aristotle.jpg/500px-Sanzio_01_Plato_Aristotle.jpg",
                 shortLabel: "柏拉圖＆亞里斯多德",
                 caption: "《雅典學院》正中央放大截圖：穿紅袍指天的是柏拉圖（容貌畫成達文西），穿藍袍掌心向下的是他的學生亞里斯多德！"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Heraclitus.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Sanzio_01_Heraclitus.jpg/500px-Sanzio_01_Heraclitus.jpg",
                 shortLabel: "穿大靴子米開朗基羅",
                 caption: "《雅典學院》前排階梯放大截圖：左手撐頭、右手拿筆，倚著石塊沉思的人，則是以米開朗基羅肖像呈現的赫拉克利特。"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Pythagoras.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Sanzio_01_Pythagoras.jpg/500px-Sanzio_01_Pythagoras.jpg",
                 shortLabel: "畢達哥拉斯寫書",
                 caption: "《雅典學院》左下方放大截圖：專注拿著大書本振筆疾書的就是發明畢氏定理的數學家「畢達哥拉斯」！"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Sanzio_01_Euclid.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sanzio_01_Euclid.jpg/500px-Sanzio_01_Euclid.jpg",
                 shortLabel: "歐幾里得拿圓規",
                 caption: "《雅典學院》右下方放大截圖：歐幾里得正用圓規教授幾何。"
               }
@@ -2852,7 +3250,7 @@
             id: "art-borgo-fire",
             name: "第4室〈博爾戈火災〉",
             itName: "Fire in the Borgo（博爾戈火災廳 Stanza dell'Incendio del Borgo）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Raphael_-_Fire_in_the_Borgo.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Raphael_-_Fire_in_the_Borgo.jpg/960px-Raphael_-_Fire_in_the_Borgo.jpg",
             tip: "九世紀聖伯多祿教堂旁大火，災民攀牆背父逃生，遠方教宗利奧四世舉手祈禱後大火奇蹟熄滅。"
           }
         ],
@@ -2865,7 +3263,7 @@
         it: "Appartamento Borgia & Collezione d'Arte Contemporanea（波吉亞公寓與現代館）",
         floor: "1 樓過渡展區（下樓往西斯汀必經）",
         routes: ["full", "classic"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Appartamento_borgia,_05.JPG?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Appartamento_borgia%2C_05.JPG/960px-Appartamento_borgia%2C_05.JPG",
         photoCaption: "實景對照：金藍配色、繁複華麗的波吉亞公寓彩繪拱頂（走出去會突然變成現代美術館）",
         checkLandmark: "看到這畫面就對了：濃烈金藍色拱頂房間 ➔ 接著瞬間變身純白現代畫廊",
         scene: "離開第 4 間拉斐爾畫室下樓，先經過金藍配色的華麗「波吉亞公寓」，接著畫風突然 180 度轉變，進入純白極簡的「現代宗教藝術館」。",
@@ -2882,7 +3280,7 @@
             id: "art-vangogh",
             name: "梵谷《聖母憐子圖》（隱藏彩蛋）",
             itName: "Pietà - Vincent van Gogh（現代宗教藝術館內）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_van_gogh,_piet%C3%A0_(da_delacroix),_1889_circa_(musei_vaticani)_02.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Vincent_van_gogh%2C_piet%C3%A0_%28da_delacroix%29%2C_1889_circa_%28musei_vaticani%29_02.jpg/960px-Vincent_van_gogh%2C_piet%C3%A0_%28da_delacroix%29%2C_1889_circa_%28musei_vaticani%29_02.jpg",
             tip: "梵諦岡真的藏有梵谷真跡！這是他在精神療養院時期用招牌漩渦筆觸畫的《聖母憐子圖》。"
           }
         ],
@@ -2895,7 +3293,7 @@
         it: "Cappella Sistina（西斯汀禮拜堂・現場嚴禁拍照與交談）",
         floor: "1 樓核心聖殿",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/CAPPELLA_SISTINA_Ceiling.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/CAPPELLA_SISTINA_Ceiling.jpg/960px-CAPPELLA_SISTINA_Ceiling.jpg",
         photoCaption: "官方檔案對照：米開朗基羅耗時四年繪製的天頂《創世紀》（現場嚴禁舉起手機或相機拍照！）",
         checkLandmark: "進門前先看圖背重點：頭頂 9 幅《創世紀》＋祭壇巨牆《最後的審判》",
         scene: "穿過小木門踏進挑高 20 公尺的神聖殿堂「西斯汀禮拜堂」，這裡也是秘密選舉新教宗的場地。現場嚴禁拍照與說話，建議找兩側長石凳坐下慢慢仰望。",
@@ -2913,22 +3311,22 @@
             id: "art-adam",
             name: "米開朗基羅《創造亞當》（天頂中軸）",
             itName: "La Creazione di Adamo（天花板中段）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Creation_of_Adam_Michelangelo.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Creation_of_Adam_Michelangelo.jpg/960px-Creation_of_Adam_Michelangelo.jpg",
             tip: "指尖即將相觸的經典瞬間！上帝背後暗紅披風形狀呼應人類大腦橫切面，左手臂下攬著尚未被創造的夏娃。"
           },
           {
             id: "art-judgment",
             name: "米開朗基羅《最後的審判》（祭壇整面巨牆・附兩大彩蛋特寫）",
             itName: "Il Giudizio Universale（盡頭祭壇大牆）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Last_Judgement_(Michelangelo).jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_%28Michelangelo%29.jpg/960px-Last_Judgement_%28Michelangelo%29.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Michelangelo,_Giudizio_Universale_31.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Michelangelo%2C_Giudizio_Universale_31.jpg/500px-Michelangelo%2C_Giudizio_Universale_31.jpg",
                 shortLabel: "米開朗基羅自畫像人皮",
                 caption: "《最後的審判》彩蛋特寫①：聖巴托羅繆左手垂掛著一張痛苦扭曲的人皮——這張臉被認為是 60 歲米開朗基羅本人的自畫像！"
               },
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Michelangelo,_giudizio_universale,_dettagli_50.jpg?width=700",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Michelangelo%2C_giudizio_universale%2C_dettagli_50.jpg/500px-Michelangelo%2C_giudizio_universale%2C_dettagli_50.jpg",
                 shortLabel: "驢耳朵地獄判官米諾斯",
                 caption: "《最後的審判》彩蛋特寫②：最右下角長著驢耳朵、被巨蛇纏繞下體的地獄判官米諾斯——被解讀為影射曾批評這幅作品的教廷禮儀官。"
               }
@@ -2939,7 +3337,7 @@
             id: "art-botticelli",
             name: "波提切利等大師的兩側牆壁壁畫",
             itName: "Storie di Mosè e di Cristo（左右側牆中層）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg/960px-Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg",
             tip: "兩側牆壁有波提切利等佛羅倫斯大師繪製的摩西與耶穌生平壁畫，同樣是國寶級水準。"
           }
         ],
@@ -2952,7 +3350,7 @@
         it: "Salone Sistino & Poste Vaticane（圖書館長廊與梵諦岡郵局）",
         floor: "1 樓折返動線（步行約 10～15 分鐘）",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_(1).JPG?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_%281%29.JPG/960px-0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_%281%29.JPG",
         photoCaption: "實景對照：離開西斯汀禮拜堂後典雅明亮的梵諦岡圖書館折返長廊",
         checkLandmark: "看到這畫面就對了：整排壁畫天花板與典雅展示櫃的折返長廊",
         scene: "從西斯汀左後方出來，走上一條彩繪天花板綿延的典雅折返長廊（原梵諦岡圖書館展廊），沿途會經過洗手間與官方書店。",
@@ -2975,7 +3373,7 @@
         it: "Scala Elicoidale / Scala del Momo（雙螺旋樓梯出口）",
         floor: "終點盤旋下樓 ➔ 回到北側城牆大門",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Spiral_staircase_in_the_Vatican_Museums.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spiral_staircase_in_the_Vatican_Museums.jpg/960px-Spiral_staircase_in_the_Vatican_Museums.jpg",
         photoCaption: "實景對照：建築大師朱塞佩・莫莫設計的《雙螺旋樓梯》，頂端向下俯拍就是經典黃金漩渦機位！",
         checkLandmark: "看到這畫面就對了：像蝸牛殼與 DNA 雙螺旋交纏的金色雕花青銅階梯",
         scene: "跟著「Uscita（出口）」走到終點，眼前出現 1932 年建築師莫莫設計的「雙螺旋樓梯」，陽光從玻璃穹頂灑落，兩條青銅雕花坡道如蝸牛殼般華麗盤旋向下。",
@@ -2992,10 +3390,10 @@
             id: "art-spiral",
             name: "莫莫《雙螺旋樓梯》（附底層仰拍玻璃圓頂）",
             itName: "Scala Elicoidale（1932 年・出口終點）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Spiral_staircase_in_the_Vatican_Museums.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spiral_staircase_in_the_Vatican_Museums.jpg/960px-Spiral_staircase_in_the_Vatican_Museums.jpg",
             extraPhotos: [
               {
-                url: "https://commons.wikimedia.org/wiki/Special:FilePath/Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg?width=900",
+                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg/960px-Vatican_Museums_Spiral_Staircase_Looking_Up_2012.jpg",
                 shortLabel: "底層仰拍玻璃圓頂",
                 caption: "《雙螺旋樓梯》第 2 個經典打卡機位：走到最底層中央往正上方仰拍，金銅螺旋與圓形玻璃穹頂美得像萬花筒！"
               }
@@ -4576,5 +4974,191 @@
       switchTab(state.activeTab || "guide");
     };
   </script>
+<!-- gx:enhance:start (generated from assets/guide-enhance.js by tools/build-inline.cjs) -->
+  <script id="gx-enhance">
+/* ==========================================================================
+   Shared mobile UX helpers for the guide pages. Source of truth:
+   assets/guide-enhance.js (tools/build-inline.cjs copies it inline).
+   - "回導覽目錄" link in the hero
+   - collapsible route map on phones (the safety tips stay visible)
+   - floating station list (bottom sheet) + back-to-top button
+   It only reads the page's own STOPS_DATA / state and calls its selectStop().
+   Safe to run again inside the page's offline single-file export.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__gxEnhanced) return;
+  window.__gxEnhanced = true;
+  // In the offline export, nodes this script once added sit after this <script>:
+  // wait for the whole document so they can be found and replaced.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+
+  function init() {
+
+  // Nodes this script added end up in the offline export's HTML; drop them first.
+  document.querySelectorAll("[data-gx]").forEach(n => n.remove());
+  document.body.classList.remove("gx-sheet-open");
+  const oldMap = document.querySelector(".map-card");
+  if (oldMap) oldMap.classList.remove("gx-map-collapsed");
+
+  const phone = window.matchMedia("(max-width: 640px)");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const pageKey = "gx:" + (location.pathname.split("/").pop() || "index");
+
+  function el(tag, attrs, html) {
+    const n = document.createElement(tag);
+    n.setAttribute("data-gx", "");
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  const getStops = () => { try { return STOPS_DATA; } catch (e) { return []; } };   // eslint-disable-line no-undef
+  const getState = () => { try { return state; } catch (e) { return null; } };      // eslint-disable-line no-undef
+
+  /* ---------- 1. Back to the index (not inside a downloaded offline file) ---------- */
+  const heroInner = document.querySelector(".hero-inner") || document.querySelector(".hero");
+  if (heroInner && /^https?:$/.test(location.protocol)) {
+    heroInner.insertBefore(el("a", { class: "gx-home", href: "./index.html" }, "‹ 導覽目錄"), heroInner.firstChild);
+  }
+
+  /* ---------- 2. Collapsible map on phones ---------- */
+  const mapCard = document.querySelector(".map-card");
+  const mapHead = mapCard && mapCard.querySelector(".map-head");
+  if (mapCard && mapHead) {
+    const btn = el("button", { type: "button", class: "gx-map-toggle", "aria-expanded": "false" });
+    mapHead.appendChild(btn);
+    const saved = store.get(pageKey + ":map");
+    const apply = open => {
+      mapCard.classList.toggle("gx-map-collapsed", !open);
+      btn.textContent = open ? "收起動線圖 ▴" : "展開動線圖 ▾";
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    apply(saved ? saved === "open" : !phone.matches);
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = mapCard.classList.contains("gx-map-collapsed");
+      apply(open);
+      store.set(pageKey + ":map", open ? "open" : "closed");
+    });
+  }
+
+  /* ---------- 3. Floating station list + back to top ---------- */
+  if (!getStops().length || typeof window.selectStop !== "function") return;
+
+  const fab = el("div", { class: "gx-fab" });
+  const topBtn = el("button", { type: "button", class: "gx-fab-top", "aria-label": "回到頁首" }, "↑");
+  const stopsBtn = el("button", { type: "button", class: "gx-fab-stops", "aria-haspopup": "dialog" });
+  fab.append(topBtn, stopsBtn);
+
+  const backdrop = el("div", { class: "gx-sheet-backdrop" });
+  const sheet = el("div", { class: "gx-sheet", role: "dialog", "aria-modal": "true", "aria-label": "站點列表" },
+    `<div class="gx-sheet-head">
+       <div><strong>站點列表</strong> <span class="gx-sheet-sub"></span></div>
+       <button type="button" class="gx-sheet-close" aria-label="關閉">✕</button>
+     </div>
+     <ul class="gx-sheet-list"></ul>`);
+  document.body.append(fab, backdrop, sheet);
+
+  const list = sheet.querySelector(".gx-sheet-list");
+  const sub = sheet.querySelector(".gx-sheet-sub");
+
+  function stopInfo(stop) {
+    const st = getState() || {};
+    const visited = !!(st.visitedStops && st.visitedStops[stop.id]);
+    const inRoute = !stop.routes || !st.route || stop.routes.includes(st.route);
+    const active = st.activeStop === stop.id;
+    return { visited, inRoute, active };
+  }
+
+  function updateFabLabel() {
+    const stops = getStops();
+    const st = getState() || {};
+    const cur = stops.find(s => s.id === st.activeStop);
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    stopsBtn.innerHTML = `☰ 站點 <small>${done}/${stops.length}</small>`;
+  }
+
+  function renderList() {
+    const stops = getStops();
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    sub.textContent = `已走完 ${done} / ${stops.length}`;
+    list.innerHTML = "";
+    stops.forEach(stop => {
+      const info = stopInfo(stop);
+      const tag = info.active ? "目前" : info.visited ? "已走過" : !info.inRoute ? "路線略過" : "";
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gx-sheet-item" + (info.active ? " is-active" : "") + (info.visited ? " is-visited" : "") + (!info.inRoute ? " is-skipped" : "");
+      b.innerHTML = `<span class="gx-sheet-num">${info.visited ? "✓" : stop.num}</span>
+        <span class="gx-sheet-title"></span>${tag ? `<span class="gx-sheet-tag">${tag}</span>` : ""}`;
+      b.querySelector(".gx-sheet-title").textContent = stop.title;
+      b.addEventListener("click", () => {
+        closeSheet();
+        // Let the sheet start closing before the page re-renders and scrolls.
+        setTimeout(() => { window.selectStop(stop.id); updateFabLabel(); }, 60);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  let lastFocus = null;
+  function openSheet() {
+    renderList();
+    lastFocus = document.activeElement;
+    document.body.classList.add("gx-sheet-open");
+    const active = list.querySelector(".is-active");
+    if (active) active.scrollIntoView({ block: "center" });
+    sheet.querySelector(".gx-sheet-close").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    document.body.classList.remove("gx-sheet-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  stopsBtn.addEventListener("click", openSheet);
+  backdrop.addEventListener("click", closeSheet);
+  sheet.querySelector(".gx-sheet-close").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("gx-sheet-open")) closeSheet();
+  });
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      topBtn.classList.toggle("show", window.scrollY > 900);
+      stopsBtn.classList.toggle("show", window.scrollY > 420);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Keep the FAB label in step with the page (visited marks, active stop).
+  const guide = document.getElementById("panel-guide");
+  if (guide && "MutationObserver" in window) {
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; updateFabLabel(); });
+    }).observe(guide, { childList: true });
+  }
+  updateFabLabel();
+  stopsBtn.classList.toggle("show", window.scrollY > 420);
+  }
+})();
+  </script>
+  <!-- gx:enhance:end -->
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>羅馬競技場・古羅馬廣場・帕拉提諾山</title>
   <style>
     /* ============================================================
@@ -1634,6 +1634,404 @@
       .panel-hidden { display: block !important; margin-top: 14px; }
     }
   </style>
+<!-- gx:mobile:start (generated from assets/guide-mobile.css by tools/build-inline.cjs) -->
+  <meta name="theme-color" content="#5c1a14" />
+  <style id="gx-mobile">
+/* ==========================================================================
+   Shared mobile UI/UX layer for the guide pages (Roma / PalazzoDucale /
+   VaticanMuseums). Source of truth: assets/guide-mobile.css.
+   tools/build-inline.cjs copies it inline into each page so every page
+   (and its "download offline single file" export) stays self-contained.
+   Only layout/size rules: no guide text lives here.
+   ========================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* ---------- "Back to index" link in the hero (all widths) ---------- */
+.gx-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 8px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.14);
+  border: 1px solid rgba(246, 217, 146, 0.45);
+  color: #ffefd0;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.gx-home:active { background: rgba(255, 250, 240, 0.26); }
+
+/* ---------- Map collapse toggle (only shown when the map is not a sidebar) ---------- */
+.gx-map-toggle { display: none; }
+
+@media (max-width: 960px) {
+  .gx-map-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    min-height: 34px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft, #faf4ea);
+    color: var(--crimson);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .map-card.gx-map-collapsed .svg-map-wrap,
+  .map-card.gx-map-collapsed .map-legend,
+  .map-card.gx-map-collapsed .map-head > span { display: none !important; }
+}
+
+/* ---------- Floating buttons: station list + back to top ---------- */
+.gx-fab {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  z-index: 940;
+  display: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  transition: bottom 0.25s ease;
+}
+.gx-fab button {
+  border: 2px solid var(--gold);
+  background: linear-gradient(135deg, #4e1510 0%, var(--crimson) 100%);
+  color: #fffaf0;
+  font-weight: 900;
+  box-shadow: 0 8px 22px rgba(24, 10, 12, 0.35);
+  cursor: pointer;
+}
+.gx-fab-stops {
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gx-fab-stops small { font-size: 12px; font-weight: 800; color: #f8d88a; }
+.gx-fab-stops,
+.gx-fab-top {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.gx-fab-stops.show,
+.gx-fab-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.gx-fab-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 19px;
+  line-height: 1;
+}
+/* Lift above the audio player while it is open */
+body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 960px) {
+  .gx-fab { display: flex; }
+}
+
+/* ---------- Station list bottom sheet ---------- */
+.gx-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  background: rgba(24, 12, 10, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.gx-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2000;
+  max-height: min(78vh, 640px);
+  margin: 0 auto;
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 34px rgba(24, 10, 12, 0.3);
+  padding-bottom: env(safe-area-inset-bottom);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.25s ease, visibility 0.25s ease;
+}
+.gx-sheet-open .gx-sheet { transform: none; visibility: visible; }
+.gx-sheet-open .gx-sheet-backdrop { opacity: 1; visibility: visible; }
+.gx-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.gx-sheet-head strong { font-size: 17px; color: var(--crimson); }
+.gx-sheet-head span { font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+.gx-sheet-close {
+  min-width: 44px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft, #faf4ea);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gx-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 14px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.gx-sheet-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 54px;
+  padding: 8px 10px;
+  margin: 0 0 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gx-sheet-item.is-active { border-color: var(--crimson); background: var(--gold-light); }
+.gx-sheet-item.is-skipped { opacity: 0.62; border-style: dashed; }
+.gx-sheet-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--crimson);
+  color: #fffaf0;
+  font-weight: 900;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gx-sheet-item.is-visited .gx-sheet-num { background: var(--forest); }
+.gx-sheet-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.gx-sheet-tag {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #efe7da;
+  color: #6b5a45;
+}
+.gx-sheet-item.is-visited .gx-sheet-tag { background: var(--forest-light, #e5f3ec); color: var(--forest); }
+.gx-sheet-item.is-active .gx-sheet-tag { background: var(--crimson); color: #fffaf0; }
+
+/* ==========================================================================
+   Phone layout (≤ 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+  /* Hero: two stat tiles side by side, buttons in a tidy grid */
+  .hero { padding: 12px 14px 14px; }
+  .hero h1 {
+    font-size: 21px;
+    line-height: 1.3;
+  }
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .hero-actions > * { width: 100%; }
+  .hero-stat {
+    text-align: center;
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  .btn-hero,
+  .btn-hero-ghost {
+    min-height: 42px;
+    font-size: 14px;
+    padding: 8px 10px;
+    border-radius: 11px;
+  }
+  #btn-bundle-offline { grid-column: 1 / -1; }
+
+  /* Reading toolbar: label + equal-width segmented buttons */
+  .container { padding: 12px 12px; }
+  .reading-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    padding: 11px 12px;
+  }
+  .toolbar-group { flex-wrap: nowrap; gap: 6px; }
+  .toolbar-group > span:first-child:not(.tool-chip) {
+    flex: 0 0 auto;
+    min-width: 4.6em;
+    font-size: 13.5px;
+  }
+  .toolbar-group > .tool-chip:only-child { flex: 0 0 auto; min-height: 34px; padding: 5px 12px; }
+  .toolbar-group .tool-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 6px 4px;
+    font-size: 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Route cards: comfortable tap size, readable text */
+  .route-selector { gap: 8px; }
+  .route-btn { padding: 11px 13px; }
+  .route-title { font-size: 15.5px; flex-wrap: wrap; }
+  .route-time { font-size: 12.5px; }
+  .route-desc { font-size: 13.5px; line-height: 1.5; }
+
+  /* Map card */
+  .map-card { padding: 12px; }
+  .map-head h2 { font-size: 16px; }
+  .quick-jump { min-height: 44px; font-size: 15px; }
+
+  /* Tabs: one row, stays on screen while scrolling the stops */
+  .view-tabs {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin: 0 -12px 12px;
+    padding: 8px 12px;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 12px -10px rgba(45, 30, 18, 0.45);
+  }
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 6px 4px;
+    font-size: 13.5px;
+    line-height: 1.25;
+  }
+  .stop-card { scroll-margin-top: 72px; }
+
+  /* Stop header: title gets the full width, controls drop below it */
+  .stop-head {
+    position: relative;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 13px 52px 12px 13px;
+  }
+  .stop-head-left { flex: 1 1 100%; align-items: flex-start; }
+  .stop-num { width: 38px; height: 38px; font-size: 15px; }
+  .stop-title { font-size: calc(17px * var(--text-scale)); }
+  .stop-it-sub { font-size: calc(13px * var(--text-scale)); }
+  .floor-badge,
+  .route-skip-tag { font-size: 12px; padding: 2px 7px; }
+  .head-right-controls { margin-left: 48px; }
+  /* Vatican page keeps the speak button under the number: move it under the title */
+  .stop-head-left:has(.stop-num-col) {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  .stop-num-col { display: contents; }
+  .stop-num-col .stop-num { grid-column: 1; grid-row: 1; }
+  .stop-head-left:has(.stop-num-col) .stop-title-block { grid-column: 2; grid-row: 1; }
+  .stop-num-col .btn-speak { grid-column: 2; grid-row: 2; justify-self: start; }
+  .btn-speak { min-height: 38px; padding: 6px 14px; font-size: 14px; }
+  .toggle-chevron {
+    position: absolute;
+    top: 12px;
+    right: 11px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    border-radius: 10px;
+  }
+  .stop-body { padding: 12px; }
+
+  /* Small speak buttons inside a stop: real tap targets */
+  .btn-art-speak { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+  .btn-expand-text { min-height: 40px; font-size: 14px; }
+  .btn-next-stop { min-height: 46px; font-size: 15px; width: 100%; justify-content: center; }
+
+  /* Must-see items: checkbox sits on the photo, text gets the room */
+  .art-item { position: relative; gap: 11px; padding: 10px; }
+  .art-item .art-checkbox {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    background: #fff;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .art-thumb-wrap { width: 104px; height: 104px; }
+  .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
+  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; }
+  .art-meta { font-size: calc(12.5px * var(--text-scale)); }
+  .art-tip { font-size: calc(14px * var(--text-scale)); }
+
+  /* Signs */
+  .sign-chip { max-width: 100%; }
+
+  /* Audio player: full-width controls, clear of the home indicator */
+  .audio-bar {
+    width: calc(100vw - 16px);
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    padding: 10px 12px;
+  }
+  .audio-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .a-btn { min-height: 40px; font-size: 13.5px; padding: 6px 4px; white-space: nowrap; }
+
+  /* Lightbox close button easy to hit */
+  .lightbox-close { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+  .lightbox-nav { width: 44px; height: 44px; }
+
+  .toast { bottom: calc(84px + env(safe-area-inset-bottom)) !important; max-width: calc(100vw - 32px); }
+}
+
+@media (max-width: 640px) {
+  /* Header whose controls hold only the (absolutely placed) chevron: no empty row */
+  .head-right-controls:not(:has(.btn-speak)) { margin: -8px 0 0; }
+}
+  </style>
+  <!-- gx:mobile:end -->
 </head>
 <body>
   <!-- ============================================================
@@ -1903,10 +2301,10 @@
         it: "Ingresso Colosseo / Primo Ordine（羅馬競技場 1 樓）",
         floor: "競技場 1 樓（按預約時段進場）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome,_Italy_-_April_2007.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/960px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg",
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Colosseum.jpg/500px-Colosseum.jpg"
         ],
         photoCaption: "地鐵 Colosseo 站一出來就看見的巨型圓形石牆，預約通道在西側（靠近凱旋門方向）",
         glancePoints: [
@@ -1928,9 +2326,9 @@
             id: "art-col-arches",
             name: "編號拱門（I～LXXX）與三層古典柱式外牆",
             itName: "Arcate Numerate（1 樓環形外廊）",
-            photoUrl: "https://pimg.1px.tw/xintravel/1380360671-3130306741.jpg?width=700",
+            photoUrl: "https://pimg.1px.tw/xintravel/1380360671-3130306741.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg"
             ],
             tip: "現代體育場「按區域與座位號進場」的鼻祖！當時平民持免費領取的陶片入場券，對照門洞編號就能精準找到座位。"
           }
@@ -1944,9 +2342,9 @@
         it: "Secondo Ordine / Belvedere（競技場 2 樓環形看台）",
         floor: "競技場 2 樓（一般門票必上）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://www.bring-you.info/imgs/2023/02/Colosseum-second-Tier-7.jpg?width=900",
+        photoUrl: "https://www.bring-you.info/imgs/2023/02/Colosseum-second-Tier-7.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg"
         ],
         photoCaption: "從 2 樓看台俯瞰橢圓形競技舞台與外露的地下迷宮石牆，是全場最經典拍照角度",
         glancePoints: [
@@ -1967,10 +2365,9 @@
             id: "art-col-panoramic",
             name: "二樓環形參觀層",
             itName: "Secondo Ordine",
-            photoUrl: "https://www.bring-you.info/imgs/2023/02/Colosseum-second-Tier-7.jpg?width=700",
+            photoUrl: "https://www.bring-you.info/imgs/2023/02/Colosseum-second-Tier-7.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_Rome_Interior.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/960px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg"
             ],
             tip: "看台短軸兩端最靠近舞台的位置，就是當年皇帝專屬包廂與維斯塔貞女貴賓席，視野最好、距離血腥戰場也最安全。"
           },
@@ -1978,9 +2375,9 @@
             id: "art-col-arches2",
             name: "表演舞台五區",
             itName: "Arcate Numerate2",
-            photoUrl: "https://evalu.tw/wp-content/uploads/2025/11/batch_%E5%9C%B0%E5%9C%96-2.jpg?width=700",
+            photoUrl: "https://evalu.tw/wp-content/uploads/2025/11/batch_%E5%9C%B0%E5%9C%96-2.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg"
             ],
             tip: "表演舞台外圍著60排看台，分為五區，第一層是貴賓區（如元老、長官、祭司等），第二層是貴族區，第三區為平民席，分「富人」與「普通公民」兩層，最後一區則是給底層婦女和奴隸使用。"
           },
@@ -1988,10 +2385,10 @@
             id: "art-col-venus-roma",
             name: "拱門外眺：維納斯與羅馬神廟（雙後殿大遺跡）",
             itName: "Tempio di Venere e Roma（2 樓西側拱窗俯瞰）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Venus_and_Roma.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Temple_of_Venus_and_Roma.jpg/960px-Temple_of_Venus_and_Roma.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Venere_e_Roma.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome,_Italy_-_April_2007.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tempio_di_Venere_e_Roma.jpg/960px-Tempio_di_Venere_e_Roma.jpg",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/960px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg"
             ],
             tip: "從 2 樓西側拱門往古羅馬廣場方向看，正對面這座巨大磚石半圓穹頂遺跡就是哈德良皇帝設計的「維納斯與羅馬神廟」，曾是全羅馬最宏偉的神廟（君士坦丁凱旋門則留待第 04 站走出競技場後近距離完整拍攝，不再重複！）。"
           }
@@ -2006,11 +2403,9 @@
         floor: "特別票專屬區（一般票於第 02 站 2F 俯瞰即可）",
         routes: ["full"],
         skipLabel: "需特別票（精華版略過）",
-        photoUrl: "https://www.anthonyinmilan.com.tw/images/blog/colosseo-underground/colosseo-underground-passage.jpg?width=900",
+        photoUrl: "https://www.anthonyinmilan.com.tw/images/blog/colosseo-underground/colosseo-underground-passage.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Underground_of_the_Colosseum.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_arena_floor.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/960px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg"
         ],
         photoCaption: "地下空間佈滿了通道、房間和機關，是支撐競技場所有演出的「後台」。",
         glancePoints: [
@@ -2032,11 +2427,9 @@
             empireCore: true,
             name: "【帝國運作① 角鬥士機關】地下迷宮升降梯與獸籠遺跡",
             itName: "Ipogeo del Colosseo（80 多座人力絞盤升降機關）",
-            photoUrl: "https://yooujiii.com/img/rome-colosseum-007?w=960&format=webp&fit=contain?width=700",
+            photoUrl: "https://yooujiii.com/img/rome-colosseum-007?w=960&format=webp&fit=contain",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_underground.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_arena_floor.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg/960px-Colosseum_in_Rome-April_2007-1-_copie_2B.jpg"
             ],
             tip: "觀察平行磚牆間的垂直凹槽，那就是兩千年前木製升降梯的滑軌！當年把猛獸與角鬥士直接升上鋪滿黃沙的舞台，東側還有地下通道連往角鬥士訓練營，是帝國「麵包與馬戲」維穩機器的核心後台。"
           }
@@ -2050,12 +2443,11 @@
         it: "Arco di Costantino & Ingresso Foro Romano（凱旋門與廣場入口）",
         floor: "戶外廣場連接點（準備刷第二段聯票）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Arch_of_Constantine.jpg/960px-Arch_of_Constantine.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome,_Italy_-_April_2007.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Arco_di_Costantino.jpg/960px-Arco_di_Costantino.jpg",
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Arch_of_Constantine%2C_Rome.jpg/960px-Arch_of_Constantine%2C_Rome.jpg",
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/960px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg"
         ],
         photoCaption: "走出競技場正對面就是三拱門的《君士坦丁凱旋門》，往右前方斜坡走即達古羅馬廣場入口",
         glancePoints: [
@@ -2076,11 +2468,10 @@
             id: "art-constantine-arch",
             name: "《君士坦丁凱旋門》",
             itName: "Arco di Costantino（西元 315 年）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Arch_of_Constantine.jpg/960px-Arch_of_Constantine.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Arco_di_Costantino.jpg/960px-Arco_di_Costantino.jpg",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Arch_of_Constantine%2C_Rome.jpg/960px-Arch_of_Constantine%2C_Rome.jpg"
             ],
             tip: "巴黎凱旋門參考多座古代紀念拱門：其單拱形式與提圖斯凱旋門有關，部分裝飾設計也參考了君士坦丁凱旋門。頂端八尊被俘虜的達契亞戰士雕像氣勢十足。"
           },
@@ -2088,11 +2479,10 @@
             id: "art-constantine-arch2",
             name: "浮雕細節",
             itName: "",
-            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235456_0_293755-1536x1152.jpg?width=700",
+            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235456_0_293755-1536x1152.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Arco_di_Costantino.jpg/960px-Arco_di_Costantino.jpg",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Arch_of_Constantine%2C_Rome.jpg/960px-Arch_of_Constantine%2C_Rome.jpg"
             ],
             tip: "一尊尊雙手交疊、神情嚴肅的戰俘雕像，兩側的方形浮雕是描繪皇帝在發表演說、凱旋歸來的場面。"
           },
@@ -2100,11 +2490,10 @@
             id: "art-constantine-arch3",
             name: "浮雕細節",
             itName: "",
-            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235453_0_a3db77-1536x1152.jpg?width=700",
+            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235453_0_a3db77-1536x1152.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Arco_di_Costantino.jpg/960px-Arco_di_Costantino.jpg",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Arch_of_Constantine%2C_Rome.jpg/960px-Arch_of_Constantine%2C_Rome.jpg"
             ],
             tip: "在圓形浮雕下方的長條浮雕，則是君士坦丁時期的作品，記錄著軍隊圍城與向民眾發放救濟金的歷史畫面。"
           },
@@ -2112,11 +2501,10 @@
             id: "art-constantine-arch4",
             name: "浮雕細節",
             itName: "",
-            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235459_0_c6dc7e-1536x1152.jpgwidth=700",
+            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235459_0_c6dc7e-1536x1152.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Arco_di_Costantino.jpg/960px-Arco_di_Costantino.jpg",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Arch_of_Constantine%2C_Rome.jpg/960px-Arch_of_Constantine%2C_Rome.jpg"
             ],
             tip: "中央大拱門的內側，門壁上同樣嵌有戰爭浮雕。描繪羅馬騎兵衝鋒陷陣、擊潰敵軍的激戰畫面。"
           }
@@ -2131,11 +2519,9 @@
         it: "Arco di Tito & Via Sacra（提圖斯凱旋門與凱旋聖道）",
         floor: "古羅馬廣場東側高點（一進園區就看到）",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Arch_of_Titus.jpg/960px-Arch_of_Titus.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Tito.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus_in_Rome.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus,_Rome.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Arco_di_Tito.jpg/330px-Arco_di_Tito.jpg"
         ],
         photoCaption: "單拱門造型的《提圖斯凱旋門》，門洞內側藏著羅馬軍團搬運耶路撒冷七燭台的珍貴浮雕",
         glancePoints: [
@@ -2156,11 +2542,9 @@
             id: "art-titus-arch",
             name: "門洞內側《七燭台浮雕》",
             itName: "Arco di Tito（西元 81 年・現存最古老凱旋門）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus_Menorah.png?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Arch_of_Titus_Menorah.png/960px-Arch_of_Titus_Menorah.png",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Menorah_on_the_Arch_of_Titus.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus_in_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Arch_of_Titus.jpg/960px-Arch_of_Titus.jpg"
             ],
             tip: "走到門洞正下方抬頭看牆面！能清楚看到羅馬士兵抬著巨大的七分支金燭台遊行凱旋的立體浮雕。"
           }
@@ -2174,11 +2558,9 @@
         it: "Basilica di Massenzio（馬克森提烏斯和君士坦丁巴西利卡）",
         floor: "古羅馬廣場北側主道旁",
         routes: ["classic", "full"],
-        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Late_Afternoon_Light.jpg/1920px-Late_Afternoon_Light.jpg?utm_source=zh.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Late_Afternoon_Light.jpg/960px-Late_Afternoon_Light.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius_and_Constantine.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Maxentius_Basilica.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Basilica_of_Maxentius_and_Constantine.jpg/960px-Basilica_of_Maxentius_and_Constantine.jpg"
         ],
         photoCaption: "聖道右手邊三座巨大無比的磚石半圓拱頂遺跡。",
         glancePoints: [
@@ -2197,11 +2579,9 @@
             id: "art-maxentius",
             name: "三連巨型藻井拱頂",
             itName: "Basilica di Massenzio（西元 308–312 年）",
-            photoUrl: "https://images.adsttc.com/media/images/6a58/792a/e6cb/4501/8871/24f8/newsletter/moma-revisits-west-african-modernism-and-a-new-installation-activates-the-basilica-di-massenzio-this-weeks-review_7.jpg?1784183087?width=700",
+            photoUrl: "https://images.adsttc.com/media/images/6a58/792a/e6cb/4501/8871/24f8/newsletter/moma-revisits-west-african-modernism-and-a-new-installation-activates-the-basilica-di-massenzio-this-weeks-review_7.jpg?1784183087",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius_and_Constantine.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Maxentius_Basilica.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Basilica_of_Maxentius_and_Constantine.jpg/960px-Basilica_of_Maxentius_and_Constantine.jpg"
             ],
             tip: "拱頂上的八角形與菱形凹槽（藻井），是古羅馬工程師為了減輕混凝土巨頂重量發明的設計！"
           }
@@ -2215,10 +2595,8 @@
         it: "Foro Romano Centrale（看懂整個羅馬帝國的運作中樞）",
         floor: "古羅馬廣場中央平坦區",
         routes: ["classic", "full", "fast"],
-        photoUrl: "https://pureing.tw/wp-content/uploads/2023/11/20231109121201_25.jpg?width=900",
-        photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Forum,_Rome,_Italy_-_April_2007.jpg?width=900"
-        ],
+        photoUrl: "https://pureing.tw/wp-content/uploads/2023/11/20231109121201_25.jpg",
+        photoFallbacks: [],
         photoCaption: "古羅馬廣場核心區",
         glancePoints: [
           "【① 凱撒火葬處＆凱撒神廟】矮屋頂下永遠擺滿鮮花的半圓祭壇：西元前 44 年凱撒遇刺後在此公開火化，馬克・安東尼的悼詞點燃民憤，此後羅馬經歷多年內戰，屋大維逐步掌握權力。",
@@ -2242,12 +2620,8 @@
             empireCore: true,
             name: "【帝國運作② 凱撒火葬處】凱撒火葬祭壇＆凱撒神廟",
             itName: "Ara di Cesare / Tempio del Divo Giulio（古羅馬廣場中央）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Caesar.jpg?width=700",
-            photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Cesare.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Altar_of_Julius_Caesar_2012.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Divus_Julius.jpg?width=700"
-            ],
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Temple_of_Caesar.jpg/960px-Temple_of_Caesar.jpg",
+            photoFallbacks: [],
             tip: "低矮金屬遮雨棚下方有個半圓形石台，兩千多年來永遠擺滿鮮花！西元前 44 年凱撒遇刺後，遺體在廣場舉行葬禮與火葬。此後羅馬經歷多年內戰，屋大維逐步掌握權力；西元前 27 年通常被視為奧古斯都元首制的開始。"
           },
           {
@@ -2255,12 +2629,10 @@
             empireCore: true,
             name: "【帝國運作③ 元老院】",
             itName: "Curia Julia（廣場北側保存最完整的方正紅磚建築）",
-            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Curia_Iulia.JPG/250px-Curia_Iulia.JPG?utm_source=zh.wikipedia.org&utm_campaign=parser&utm_content=thumbnail?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Curia_Iulia.JPG/500px-Curia_Iulia.JPG",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Julia_-_Roman_Forum.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Julia.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Iulia.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Julia,_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Curia_Julia.jpg/960px-Curia_Julia.jpg",
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Curia_Iulia.jpg/500px-Curia_Iulia.jpg"
             ],
             tip: "凱撒下令興建的帝國最高政治議事廳！當年 300～600 位元老坐在兩側階梯席上辯論法律、批准軍團預算、接見外國使節並指派行省總督。"
           },
@@ -2269,11 +2641,9 @@
             empireCore: true,
             name: "【帝國運作④ 神殿＝國家金庫】農神廟 8 根花崗岩巨柱",
             itName: "Tempio di Saturno / Aerarium（古羅馬帝國中央金庫）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Saturn.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Temple_of_Saturn.jpg/960px-Temple_of_Saturn.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Saturn_Rome_2011.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno_e_Arco_di_Settimio_Severo.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tempio_di_Saturno.jpg/960px-Tempio_di_Saturno.jpg"
             ],
             tip: "古羅馬神殿不只是宗教場所，更是帝國行政中樞！農神廟地窖就是帝國中央金庫（Aerarium），存放行省稅收、戰爭戰利品與國家法典檔案，帝國軍餉與道路建設經費由此撥發。"
           },
@@ -2282,11 +2652,9 @@
             empireCore: true,
             name: "【帝國運作④ 神殿＝國運聖火】灶神廟（圓形聖火神廟）",
             itName: "Tempio di Vesta（守護國運聖火與皇帝遺囑）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Vesta.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Temple_of_Vesta.jpg/960px-Temple_of_Vesta.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Vesta.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Vesta_in_Rome.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Vesta,_Rome.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Tempio_di_Vesta.jpg/960px-Tempio_di_Vesta.jpg"
             ],
             tip: "一眼就能認出的圓形白色大理石柱廟！裡面日夜燃燒著象徵羅馬國運永存的「聖火」，圓頂正上方特意開孔讓煙霧散出；神廟內同時秘密保管皇帝遺囑與重要文件。"
           },
@@ -2294,12 +2662,8 @@
             id: "art-vestal-statue",
             name: "《維斯塔貞女之家＆沒有頭的貞女雕像》",
             itName: "Casa delle Vestali / Statue delle Vestali（灶神廟旁水池庭園）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/House_of_the_Vestals.jpg?width=700",
-            photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_delle_Vestali.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Atrium_Vestae.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Vestal_Virgins_House.jpg?width=700"
-            ],
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/House_of_the_Vestals.jpg/960px-House_of_the_Vestals.jpg",
+            photoFallbacks: [],
             tip: "沿著長方形水池排列著多尊守護聖火的女祭司雕像，其中好幾尊「沒有頭」！原因有二：一是古代雕像頭部多為分開榫接，千年地震倒塌時頸部最易斷裂；二是若有貞女違反 30 年守貞誓言，除了本人受活埋極刑，雕像頭像也會遭「除憶詛咒」削去！"
           }
         ],
@@ -2312,12 +2676,8 @@
         it: "Arco di Settimio Severo & Umbilicus Urbis（廣場西端地標）",
         floor: "古羅馬廣場西端（準備轉往帕拉提諾山上山）",
         routes: ["classic", "full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus.jpg?width=900",
-        photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Settimio_Severo.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus_in_Rome.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno_e_Arco_di_Settimio_Severo.jpg?width=900"
-        ],
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Arch_of_Septimius_Severus.jpg/960px-Arch_of_Septimius_Severus.jpg",
+        photoFallbacks: [],
         photoCaption: "三拱門白色大理石的《塞維魯凱旋門》，旁邊就是古羅馬帝國道路零公里起點遺跡",
         glancePoints: [
           "元老院旁這座白色大理石三拱門建於西元 203 年，紀念塞維魯皇帝遠征波斯（帕提亞）大勝。",
@@ -2337,11 +2697,8 @@
             id: "art-severus-arch",
             name: "《塞維魯凱旋門》＆ 除憶詛咒銘文",
             itName: "Arco di Settimio Severo（西元 203 年）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus.jpg?width=700",
-            photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Settimio_Severo.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus_in_Rome.jpg?width=700"
-            ],
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Arch_of_Septimius_Severus.jpg/960px-Arch_of_Septimius_Severus.jpg",
+            photoFallbacks: [],
             tip: "看拱門上排滿滿的敘事浮雕，就像連環漫畫一樣記錄了羅馬軍隊用攻城錘攻打美索不達米亞城池的戰況。"
           }
         ],
@@ -2355,12 +2712,9 @@
         floor: "山丘深度區（需多步行約 45 分鐘）",
         routes: ["full"],
         skipLabel: "深度步行區（精華版略過）",
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palatine_Hill.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Palatine_Hill.jpg/960px-Palatine_Hill.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Monte_Palatino.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Palatino.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Domus_Augustana.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Domus_Flavia.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Forum_Romanum_in_Rome%2C_taken_from_the_Palatine_hill.jpg/960px-Forum_Romanum_in_Rome%2C_taken_from_the_Palatine_hill.jpg"
         ],
         photoCaption: "帕拉提諾山上紅磚拱廊與下沉式庭園構成的羅馬皇宮遺址群",
         glancePoints: [
@@ -2382,12 +2736,8 @@
             id: "art-palatine-stadium",
             name: "《帕拉提諾皇家花園（Stadio Palatino）》",
             itName: "Stadio di Domiziano（帕拉提諾山東側）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Stadio_Palatino.jpg?width=700",
-            photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Stadium_of_Domitian.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Palatine_Hill.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Monte_Palatino.jpg?width=700"
-            ],
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Palatine_Hill.jpg/960px-Palatine_Hill.jpg",
+            photoFallbacks: [],
             tip: "長達 160 公尺的下沉式跑道花園！"
           }
         ],
@@ -2400,11 +2750,9 @@
         it: "Terrazza Belvedere del Palatino / Orti Farnesiani（觀景台與出口）",
         floor: "帕拉提諾山北側制高點 ➔ 下坡出園",
         routes: ["classic", "full"],
-        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Forum,_Rome,_Italy_-_April_2007.jpg?width=900",
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Forum_Romanum.jpg/960px-Forum_Romanum.jpg",
         photoFallbacks: [
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Forum_Romanum.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Foro_Romano.jpg?width=900",
-          "https://commons.wikimedia.org/wiki/Special:FilePath/Orti_Farnesiani.jpg?width=900"
+          "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Foro_Romano.jpg/960px-Foro_Romano.jpg"
         ],
         photoCaption: "整趟行程最值得拍照的無敵視野——古羅馬廣場、維納斯神廟與羅馬競技場一鏡全收！",
         glancePoints: [
@@ -2424,11 +2772,9 @@
             id: "art-belvedere-view",
             name: "《法爾內塞觀景台全覽視野》（競技場＋廣場同框）",
             itName: "Orti Farnesiani / Terrazza Belvedere（帕拉提諾山北緣）",
-            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Orti_Farnesiani.jpg?width=700",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Forum_Romanum.jpg/960px-Forum_Romanum.jpg",
             photoFallbacks: [
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Forum,_Rome,_Italy_-_April_2007.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Forum_Romanum.jpg?width=700",
-              "https://commons.wikimedia.org/wiki/Special:FilePath/Foro_Romano.jpg?width=700"
+              "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Foro_Romano.jpg/960px-Foro_Romano.jpg"
             ],
             tip: "從花園附近的觀景位置可俯瞰古羅馬廣場。"
           }
@@ -3163,7 +3509,7 @@
                   </div>
                 </div>
                 <div class="visual-stage ${useSvg ? "use-svg" : ""}" id="vstage-${stop.id}" onclick="openLightbox(${stop.id})">
-                  <img src="${stop.photoUrl}" data-fallbacks='${escapeAttrJson(stop.photoFallbacks)}' alt="${stop.title}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'stop', ${stop.id})" />
+                  <img src="${stop.photoUrl}" data-fallbacks='${escapeAttrJson(stop.photoFallbacks)}' alt="${stop.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'stop', ${stop.id})" />
                   <div class="visual-svg-fallback">${getOfflineSceneSvg(stop.id)}</div>
                 </div>
                 <div class="visual-caption">
@@ -3202,7 +3548,7 @@
                         ${stop.artworks.map(art => `
                           <div class="art-strip-thumb" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)" title="${art.name}">
                             <div class="art-strip-img-box">
-                              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
                               <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
                             </div>
                             <div class="art-strip-label">${art.name.replace(/（[^）]*）/g, "").replace(/[《》]/g, "")}</div>
@@ -3219,7 +3565,7 @@
                         <div class="art-item ${isChecked ? "checked" : ""}" data-speech-block="art-${art.id}">
                           <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" aria-label="標記已看 ${art.name}" />
                           <div class="art-thumb-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)">
-                            <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                            <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
                             <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
                             <span class="art-zoom-badge">🔍 放大</span>
                           </div>
@@ -3329,7 +3675,7 @@
         stripEl.classList.remove("hidden-strip");
         stripEl.innerHTML = slides.map((s, idx) => `
           <button class="film-thumb ${idx === lightboxState.index ? "active" : ""}" onclick="jumpLightboxSlide(${idx})">
-            <img src="${s.url}" alt="${s.title}" loading="eager" referrerpolicy="no-referrer" />
+            <img src="${s.url}" alt="${s.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
           </button>
         `).join("");
       } else {
@@ -3533,7 +3879,7 @@
         return `
           <article class="gallery-card ${isChecked ? "checked" : ""}" data-speech-block="${key}">
             <div class="gallery-img-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', true)">
-              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
               <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
               <span class="gallery-stop-pill">第 ${stop.num} 站</span>
               <span class="art-zoom-badge">🔍 放大</span>
@@ -3647,11 +3993,13 @@
     }
 
     async function imageElementToDataUrl(imgEl) {
-      if (!imgEl || !imgEl.currentSrc || imgEl.currentSrc.startsWith("data:")) {
-        return imgEl && imgEl.currentSrc ? imgEl.currentSrc : "";
+      // Lazy-loaded photos in folded cards have no currentSrc yet: fall back to src.
+      const srcUrl = imgEl ? (imgEl.currentSrc || imgEl.getAttribute("src") || "") : "";
+      if (!srcUrl || srcUrl.startsWith("data:")) {
+        return srcUrl;
       }
       try {
-        const res = await fetch(imgEl.currentSrc, { mode: "cors" });
+        const res = await fetch(srcUrl, { mode: "cors" });
         if (res.ok) {
           const blob = await res.blob();
           if (blob && blob.type.startsWith("image/")) {
@@ -3765,5 +4113,191 @@
       switchTab(state.activeTab || "guide");
     };
   </script>
+<!-- gx:enhance:start (generated from assets/guide-enhance.js by tools/build-inline.cjs) -->
+  <script id="gx-enhance">
+/* ==========================================================================
+   Shared mobile UX helpers for the guide pages. Source of truth:
+   assets/guide-enhance.js (tools/build-inline.cjs copies it inline).
+   - "回導覽目錄" link in the hero
+   - collapsible route map on phones (the safety tips stay visible)
+   - floating station list (bottom sheet) + back-to-top button
+   It only reads the page's own STOPS_DATA / state and calls its selectStop().
+   Safe to run again inside the page's offline single-file export.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__gxEnhanced) return;
+  window.__gxEnhanced = true;
+  // In the offline export, nodes this script once added sit after this <script>:
+  // wait for the whole document so they can be found and replaced.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+
+  function init() {
+
+  // Nodes this script added end up in the offline export's HTML; drop them first.
+  document.querySelectorAll("[data-gx]").forEach(n => n.remove());
+  document.body.classList.remove("gx-sheet-open");
+  const oldMap = document.querySelector(".map-card");
+  if (oldMap) oldMap.classList.remove("gx-map-collapsed");
+
+  const phone = window.matchMedia("(max-width: 640px)");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const pageKey = "gx:" + (location.pathname.split("/").pop() || "index");
+
+  function el(tag, attrs, html) {
+    const n = document.createElement(tag);
+    n.setAttribute("data-gx", "");
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  const getStops = () => { try { return STOPS_DATA; } catch (e) { return []; } };   // eslint-disable-line no-undef
+  const getState = () => { try { return state; } catch (e) { return null; } };      // eslint-disable-line no-undef
+
+  /* ---------- 1. Back to the index (not inside a downloaded offline file) ---------- */
+  const heroInner = document.querySelector(".hero-inner") || document.querySelector(".hero");
+  if (heroInner && /^https?:$/.test(location.protocol)) {
+    heroInner.insertBefore(el("a", { class: "gx-home", href: "./index.html" }, "‹ 導覽目錄"), heroInner.firstChild);
+  }
+
+  /* ---------- 2. Collapsible map on phones ---------- */
+  const mapCard = document.querySelector(".map-card");
+  const mapHead = mapCard && mapCard.querySelector(".map-head");
+  if (mapCard && mapHead) {
+    const btn = el("button", { type: "button", class: "gx-map-toggle", "aria-expanded": "false" });
+    mapHead.appendChild(btn);
+    const saved = store.get(pageKey + ":map");
+    const apply = open => {
+      mapCard.classList.toggle("gx-map-collapsed", !open);
+      btn.textContent = open ? "收起動線圖 ▴" : "展開動線圖 ▾";
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    apply(saved ? saved === "open" : !phone.matches);
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = mapCard.classList.contains("gx-map-collapsed");
+      apply(open);
+      store.set(pageKey + ":map", open ? "open" : "closed");
+    });
+  }
+
+  /* ---------- 3. Floating station list + back to top ---------- */
+  if (!getStops().length || typeof window.selectStop !== "function") return;
+
+  const fab = el("div", { class: "gx-fab" });
+  const topBtn = el("button", { type: "button", class: "gx-fab-top", "aria-label": "回到頁首" }, "↑");
+  const stopsBtn = el("button", { type: "button", class: "gx-fab-stops", "aria-haspopup": "dialog" });
+  fab.append(topBtn, stopsBtn);
+
+  const backdrop = el("div", { class: "gx-sheet-backdrop" });
+  const sheet = el("div", { class: "gx-sheet", role: "dialog", "aria-modal": "true", "aria-label": "站點列表" },
+    `<div class="gx-sheet-head">
+       <div><strong>站點列表</strong> <span class="gx-sheet-sub"></span></div>
+       <button type="button" class="gx-sheet-close" aria-label="關閉">✕</button>
+     </div>
+     <ul class="gx-sheet-list"></ul>`);
+  document.body.append(fab, backdrop, sheet);
+
+  const list = sheet.querySelector(".gx-sheet-list");
+  const sub = sheet.querySelector(".gx-sheet-sub");
+
+  function stopInfo(stop) {
+    const st = getState() || {};
+    const visited = !!(st.visitedStops && st.visitedStops[stop.id]);
+    const inRoute = !stop.routes || !st.route || stop.routes.includes(st.route);
+    const active = st.activeStop === stop.id;
+    return { visited, inRoute, active };
+  }
+
+  function updateFabLabel() {
+    const stops = getStops();
+    const st = getState() || {};
+    const cur = stops.find(s => s.id === st.activeStop);
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    stopsBtn.innerHTML = `☰ 站點 <small>${done}/${stops.length}</small>`;
+  }
+
+  function renderList() {
+    const stops = getStops();
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    sub.textContent = `已走完 ${done} / ${stops.length}`;
+    list.innerHTML = "";
+    stops.forEach(stop => {
+      const info = stopInfo(stop);
+      const tag = info.active ? "目前" : info.visited ? "已走過" : !info.inRoute ? "路線略過" : "";
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gx-sheet-item" + (info.active ? " is-active" : "") + (info.visited ? " is-visited" : "") + (!info.inRoute ? " is-skipped" : "");
+      b.innerHTML = `<span class="gx-sheet-num">${info.visited ? "✓" : stop.num}</span>
+        <span class="gx-sheet-title"></span>${tag ? `<span class="gx-sheet-tag">${tag}</span>` : ""}`;
+      b.querySelector(".gx-sheet-title").textContent = stop.title;
+      b.addEventListener("click", () => {
+        closeSheet();
+        // Let the sheet start closing before the page re-renders and scrolls.
+        setTimeout(() => { window.selectStop(stop.id); updateFabLabel(); }, 60);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  let lastFocus = null;
+  function openSheet() {
+    renderList();
+    lastFocus = document.activeElement;
+    document.body.classList.add("gx-sheet-open");
+    const active = list.querySelector(".is-active");
+    if (active) active.scrollIntoView({ block: "center" });
+    sheet.querySelector(".gx-sheet-close").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    document.body.classList.remove("gx-sheet-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  stopsBtn.addEventListener("click", openSheet);
+  backdrop.addEventListener("click", closeSheet);
+  sheet.querySelector(".gx-sheet-close").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("gx-sheet-open")) closeSheet();
+  });
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      topBtn.classList.toggle("show", window.scrollY > 900);
+      stopsBtn.classList.toggle("show", window.scrollY > 420);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Keep the FAB label in step with the page (visited marks, active stop).
+  const guide = document.getElementById("panel-guide");
+  if (guide && "MutationObserver" in window) {
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; updateFabLabel(); });
+    }).observe(guide, { childList: true });
+  }
+  updateFabLabel();
+  stopsBtn.classList.toggle("show", window.scrollY > 420);
+  }
+})();
+  </script>
+  <!-- gx:enhance:end -->
 </body>
 </html>
