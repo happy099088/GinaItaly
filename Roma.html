@@ -1,0 +1,3772 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>羅馬競技場・古羅馬廣場・帕拉提諾山</title>
+  <style>
+    /* ============================================================
+       Design Tokens & Roman Travertine / Imperial Terracotta Theme
+       ============================================================ */
+    :root {
+      --bg: #f5efe6;
+      --surface: #fffdf9;
+      --surface-soft: #faf4ea;
+      --ink: #231c17;
+      --ink-muted: #5c5046;
+      --crimson: #8b261d;
+      --crimson-dark: #611711;
+      --gold: #c48c2c;
+      --gold-light: #f8ebd0;
+      --forest: #245c43;
+      --forest-light: #e5f3ec;
+      --blue: #234c78;
+      --blue-light: #e7f0fa;
+      --warn-bg: #fff3df;
+      --warn-border: #d9822b;
+      --danger-bg: #fdecec;
+      --danger-border: #c53030;
+      --border: #e2d4be;
+      --shadow: 0 6px 20px rgba(45, 30, 18, 0.07);
+      --radius: 14px;
+      --text-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 116px 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       Header Hero (Compact & High-Contrast for Outdoor Walking)
+       ============================================================ */
+    .hero {
+      background: linear-gradient(135deg, #4e1510 0%, #8b261d 55%, #a63429 100%);
+      color: #fffaf0;
+      padding: 18px 16px 16px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 250, 240, 0.16);
+      border: 1px solid rgba(246, 217, 146, 0.45);
+      color: #ffefd0;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px 0;
+      font-size: clamp(20px, 4vw, 28px);
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: calc(13.8px * var(--text-scale));
+      color: #f7e9d4;
+      max-width: 820px;
+    }
+
+    .hero-actions {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-stat {
+      background: rgba(25, 10, 12, 0.32);
+      border: 1px solid rgba(246, 217, 146, 0.4);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fff5df;
+    }
+
+    .btn-hero {
+      background: var(--gold);
+      color: #241606;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffaf0;
+      border: 1px solid rgba(255, 240, 210, 0.45);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       Container & Toolbar
+       ============================================================ */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .reading-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .tool-chip {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-chip.active {
+      background: var(--crimson);
+      color: #fffaf0;
+      border-color: var(--crimson);
+    }
+
+    /* Route Selector */
+    .route-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .route-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .route-btn {
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(45, 30, 18, 0.04);
+    }
+
+    .route-btn.active {
+      background: linear-gradient(180deg, #fffcf5 0%, #f9edd3 100%);
+      border-color: var(--crimson);
+    }
+
+    .route-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--crimson);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .route-time {
+      font-size: 11px;
+      background: var(--gold-light);
+      color: #744d0e;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .route-desc {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Main 2-column Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .main-grid > * { min-width: 0; }
+
+    @media (max-width: 940px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ============================================================
+       Left Interactive SVG Map
+       ============================================================ */
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 10px;
+    }
+
+    @media (max-width: 940px) {
+      .map-card {
+        position: static;
+      }
+    }
+
+    .map-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .map-head h2 {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--crimson);
+    }
+
+    .quick-jump {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .svg-map-wrap {
+      background: #f8f2e6;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 5px;
+    }
+
+    .svg-map-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .map-node {
+      cursor: pointer;
+    }
+
+    .map-node.inactive-route {
+      opacity: 0.35;
+    }
+
+    .map-node.active-node circle.node-dot {
+      fill: #c48c2c !important;
+      stroke: #4e1510 !important;
+      stroke-width: 3.5 !important;
+    }
+
+    .map-node.visited-node circle.node-dot {
+      fill: #245c43;
+    }
+
+    .map-legend {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .map-mini-tip {
+      margin-top: 8px;
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #5b3406;
+    }
+
+    /* ============================================================
+       Right Panel Tabs & Cards
+       ============================================================ */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      flex: 1 1 120px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      color: #fffaf0;
+      border-color: var(--crimson);
+    }
+
+    .panel-hidden {
+      display: none !important;
+    }
+
+    /* ============================================================
+       Stop Cards (Glance-Friendly Concise Design)
+       ============================================================ */
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stop-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 14px;
+    }
+
+    .stop-card.active-card {
+      border-color: var(--crimson);
+    }
+
+    .stop-card.skipped-route {
+      opacity: 0.68;
+      border-style: dashed;
+    }
+
+    .stop-head {
+      padding: 12px 14px;
+      background: linear-gradient(90deg, #fffdf9 0%, #faf2e2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stop-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .stop-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #fffaf0;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stop-card.visited .stop-num {
+      background: var(--forest);
+    }
+
+    .stop-title-block {
+      min-width: 0;
+    }
+
+    .stop-title {
+      font-size: calc(16px * var(--text-scale));
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.28;
+    }
+
+    .stop-it-sub {
+      font-size: calc(12px * var(--text-scale));
+      color: var(--ink-muted);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .floor-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .route-skip-tag {
+      background: #efe7da;
+      color: #6b5a45;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .head-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-speak {
+      background: var(--gold-light);
+      color: #694104;
+      border: 1.5px solid #dfb668;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-speak.speaking,
+    .btn-art-speak.speaking {
+      background: var(--crimson) !important;
+      color: #fff !important;
+      border-color: var(--crimson) !important;
+      animation: pulseSpeak 1.4s infinite;
+    }
+
+    @keyframes pulseSpeak {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(139, 38, 29, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(139, 38, 29, 0); }
+    }
+
+    .toggle-chevron {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(139, 38, 29, 0.08);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform 0.2s;
+    }
+
+    .stop-card.collapsed .toggle-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .stop-card.collapsed .stop-body {
+      display: none;
+    }
+
+    .stop-body {
+      padding: 13px 14px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    /* ============================================================
+       3-Second Glance Bullet Box
+       ============================================================ */
+    .glance-box {
+      background: linear-gradient(180deg, #fffdf8 0%, #fcf4e3 100%);
+      border: 2px solid #dfba70;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .glance-list {
+      margin: 4px 0 0 0;
+      padding-left: 19px;
+      font-size: calc(14.5px * var(--text-scale));
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .glance-list li {
+      margin-bottom: 4px;
+    }
+
+    .glance-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Visual Verification Box */
+    .visual-box {
+      background: #efe6d6;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .visual-topbar {
+      padding: 7px 11px;
+      background: #2b211b;
+      color: #f8e9cb;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .visual-toggle-group {
+      display: flex;
+      gap: 5px;
+    }
+
+    .v-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff4dd;
+      border: 1px solid rgba(223, 198, 144, 0.4);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .v-chip.active {
+      background: var(--gold);
+      color: #241606;
+      border-color: var(--gold);
+    }
+
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #efe6d6;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .visual-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: absolute;
+      inset: 0;
+    }
+
+    .visual-svg-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #f5efe3;
+      padding: 6px;
+    }
+
+    .visual-stage.use-svg {
+      cursor: default;
+    }
+
+    .visual-stage.use-svg img {
+      display: none;
+    }
+
+    .visual-stage.use-svg .visual-svg-fallback {
+      display: flex;
+    }
+
+    .visual-caption {
+      padding: 8px 11px;
+      background: #241c17;
+      color: #eadbc2;
+      font-size: calc(12px * var(--text-scale));
+    }
+
+    /* Info Blocks */
+    .info-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: calc(13.5px * var(--text-scale));
+    }
+
+    .info-label {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .section-head-row .info-label {
+      margin-bottom: 0;
+    }
+
+    /* Active Reading Highlight */
+    [data-speech-block] {
+      position: relative;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      scroll-margin-top: 22px;
+    }
+
+    .speaking-active {
+      background: #fff7df !important;
+      border-color: var(--crimson) !important;
+      box-shadow: 0 0 0 3px rgba(196, 140, 44, 0.36), 0 6px 16px rgba(139, 38, 29, 0.14) !important;
+    }
+
+    .stop-card.speaking-active {
+      background: var(--surface) !important;
+    }
+
+    .now-reading-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--crimson);
+      color: #fffaf0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .now-reading-badge.paused {
+      background: #875c15;
+    }
+
+    .reading-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+
+    .reading-eq i {
+      display: block;
+      width: 2.5px;
+      height: 100%;
+      background: #ffe194;
+      border-radius: 2px;
+      animation: eqBounce 0.75s ease-in-out infinite;
+    }
+
+    .reading-eq i:nth-child(2) { animation-delay: 0.2s; }
+    .reading-eq i:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+
+    .sign-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .sign-chip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      background: #fff;
+      border: 1.5px solid #d5c1a0;
+      border-left: 4px solid var(--crimson);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: calc(12.5px * var(--text-scale));
+    }
+
+    .sign-it {
+      font-weight: 900;
+      color: var(--crimson-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sign-zh {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: calc(13px * var(--text-scale));
+      color: #5b3104;
+    }
+
+    .danger-box {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: calc(13px * var(--text-scale));
+      color: #721313;
+    }
+
+    /* Optional Expandable Background */
+    .deep-story-box {
+      background: #fdf9f0;
+      border: 1.5px solid #e4d2b2;
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+
+    .deep-story-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .story-para {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1.5px solid #eadcc4;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-top: 7px;
+      font-size: calc(13.5px * var(--text-scale));
+    }
+
+    .story-para-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .btn-expand-text {
+      margin-top: 7px;
+      background: transparent;
+      color: var(--crimson);
+      border: 1.5px solid var(--crimson);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Compact Horizontal Mini-Thumb Strip */
+    .art-strip-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      background: #f5ede0;
+      border: 1.5px solid #e1d0b5;
+      border-radius: 11px;
+      padding: 6px;
+    }
+
+    .art-strip-track {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .art-strip-thumb {
+      width: 90px;
+      flex-shrink: 0;
+      background: #fff;
+      border: 1.5px solid #d9c7aa;
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: zoom-in;
+      text-align: center;
+    }
+
+    .art-strip-img-box {
+      width: 100%;
+      height: 62px;
+      background: #efe6d6;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .art-strip-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-strip-img-box.use-svg img { display: none; }
+    .art-strip-img-box.use-svg .art-thumb-fallback { display: flex; }
+
+    .art-strip-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink);
+      padding: 3px 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Landmarks / Highlights List */
+    .art-section-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .art-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .art-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .art-item.checked {
+      background: var(--forest-light);
+      border-color: #93c8ae;
+    }
+
+    .art-thumb-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 9px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #efe6d6;
+      border: 1.5px solid #d9c7aa;
+      cursor: zoom-in;
+    }
+
+    .art-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .art-thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: #f5efe3;
+    }
+
+    .art-thumb-wrap.use-svg {
+      cursor: default;
+    }
+
+    .art-thumb-wrap.use-svg img,
+    .art-thumb-wrap.use-svg .art-zoom-badge {
+      display: none;
+    }
+
+    .art-thumb-wrap.use-svg .art-thumb-fallback {
+      display: flex;
+    }
+
+    .art-zoom-badge {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      background: rgba(24, 16, 14, 0.8);
+      color: #ffefd0;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .art-checkbox {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--forest);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .art-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .art-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+
+    .art-name {
+      font-size: calc(14px * var(--text-scale));
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .art-meta {
+      font-size: calc(11.5px * var(--text-scale));
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
+    .art-tip {
+      font-size: calc(13px * var(--text-scale));
+      color: var(--ink);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .btn-art-speak {
+      background: var(--gold-light);
+      color: #694104;
+      border: 1.5px solid #dfb668;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stop-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .btn-visited {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-visited.done {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .btn-next-stop {
+      background: var(--crimson);
+      color: #fffaf0;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       Gallery, Signs & Tips Panels
+       ============================================================ */
+    .card-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .gallery-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .art-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 12px;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-card.checked {
+      background: var(--forest-light);
+      border-color: #93c8ae;
+    }
+
+    .gallery-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efe6d6;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-img-wrap.use-svg {
+      cursor: default;
+    }
+
+    .gallery-img-wrap.use-svg img,
+    .gallery-img-wrap.use-svg .art-zoom-badge {
+      display: none;
+    }
+
+    .gallery-img-wrap.use-svg .art-thumb-fallback {
+      display: flex;
+    }
+
+    .gallery-stop-pill {
+      position: absolute;
+      left: 7px;
+      top: 7px;
+      background: rgba(139, 38, 29, 0.9);
+      color: #ffefd0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .gallery-card-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .gallery-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .gallery-card-footer {
+      margin-top: auto;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .btn-jump-stop {
+      background: var(--surface-soft);
+      color: var(--crimson);
+      border: 1.5px solid #d9c5a3;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 9px;
+    }
+
+    .sign-ref-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+
+    .sign-ref-card.cat-facility { border-left-color: var(--blue); }
+    .sign-ref-card.cat-art { border-left-color: var(--gold); }
+    .sign-ref-card.cat-warn { border-left-color: var(--danger-border); background: #fff7f7; }
+
+    .sign-ref-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .sign-ref-it {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--crimson-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .sign-ref-zh {
+      font-size: calc(13.5px * var(--text-scale));
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .sign-ref-note {
+      font-size: calc(12px * var(--text-scale));
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .tips-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tip-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tip-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tip-card-head h3 {
+      margin: 0;
+      font-size: calc(15.5px * var(--text-scale));
+      color: var(--crimson);
+    }
+
+    .tip-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tip-row {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 9px;
+      font-size: calc(13.5px * var(--text-scale));
+    }
+
+    .tip-row-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* ============================================================
+       Floating Audio Control Bar
+       ============================================================ */
+    .audio-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%) translateY(140%);
+      width: min(96vw, 840px);
+      background: linear-gradient(135deg, #2b1317 0%, #4e1510 100%);
+      color: #fffaf0;
+      border: 2px solid var(--gold);
+      border-radius: 15px;
+      padding: 9px 12px;
+      box-shadow: 0 12px 30px rgba(24, 10, 12, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 950;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .audio-bar.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .audio-meta {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .audio-status {
+      font-size: 11px;
+      font-weight: 800;
+      color: #f8d88a;
+    }
+
+    .audio-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-snippet {
+      font-size: 11.5px;
+      color: #f3e0c2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .audio-progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      margin-top: 5px;
+      overflow: hidden;
+    }
+
+    .audio-progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #e0a938, #ffe194);
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .a-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fffaf0;
+      border: 1px solid rgba(248, 216, 138, 0.45);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .a-locate {
+      background: var(--gold);
+      color: #241606;
+      border-color: var(--gold);
+    }
+
+    .a-stop {
+      background: #b92b2b;
+      border-color: #e26b6b;
+    }
+
+    /* ============================================================
+       Lightbox Modal
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 9, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      width: min(98vw, 940px);
+      max-height: 94vh;
+      background: #1c1512;
+      border: 1.5px solid var(--gold);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-head {
+      padding: 9px 12px;
+      background: #281e19;
+      color: #fff6e5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lightbox-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    .lightbox-counter {
+      background: var(--gold);
+      color: #241606;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close {
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      min-height: 220px;
+      max-height: 62vh;
+      background: #0d0a09;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 50px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(246, 213, 139, 0.65);
+      background: rgba(24, 15, 13, 0.72);
+      color: #fff6e0;
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .lightbox-nav.prev { left: 10px; }
+    .lightbox-nav.next { right: 10px; }
+    .lightbox-nav.hidden-nav { display: none; }
+
+    .lightbox-caption {
+      padding: 9px 12px;
+      background: #231a16;
+      color: #f1e3cc;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .lightbox-filmstrip {
+      display: flex;
+      gap: 6px;
+      padding: 7px 10px;
+      background: #15100e;
+      overflow-x: auto;
+    }
+
+    .lightbox-filmstrip.hidden-strip { display: none; }
+
+    .film-thumb {
+      width: 54px;
+      height: 40px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #221b18;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.58;
+    }
+
+    .film-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .film-thumb.active {
+      border-color: var(--gold);
+      opacity: 1;
+    }
+
+    .toast {
+      position: fixed;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #231618;
+      color: #fff5df;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 1200;
+      opacity: 0;
+      visibility: hidden;
+      transition: top 0.25s ease, opacity 0.25s ease, visibility 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      top: 14px;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .reading-toolbar, .route-selector, .view-tabs, .audio-bar, .lightbox,
+      .btn-hero, .btn-hero-ghost, .btn-speak, .btn-art-speak,
+      .btn-expand-text, .btn-next-stop, .visual-toggle-group { display: none !important; }
+      .main-grid { grid-template-columns: minmax(0, 1fr); }
+      .stop-card.collapsed .stop-body { display: flex !important; }
+      .panel-hidden { display: block !important; margin-top: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ============================================================
+       HERO HEADER
+       ============================================================ -->
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>🏛️ 羅馬競技場・古羅馬廣場・帕拉提諾山</h1>
+      <div class="hero-actions">
+        <span class="hero-stat" id="visited-badge">📍 已走完站點：0 / 10</span>
+        <span class="hero-stat" id="progress-badge">🏛️ 必看亮點打卡：0 / 15</span>
+        <button class="btn-hero" id="btn-bundle-offline" onclick="downloadEmbeddedOfflineHtml()">📥 下載完全離線單檔（含實景圖）</button>
+        <button class="btn-hero" onclick="window.print()">🖨️ 列印 / 存 PDF</button>
+        <button class="btn-hero-ghost" id="btn-reset" onclick="confirmResetProgress()">↺ 重設打勾</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main class="container">
+    <!-- Toolbar -->
+    <section class="reading-toolbar" aria-label="閱讀與語音設定">
+      <div class="toolbar-group">
+        <span>🔤 字體：</span>
+        <button class="tool-chip" data-scale="0.95" onclick="setTextScale(0.95)">A</button>
+        <button class="tool-chip active" data-scale="1.05" onclick="setTextScale(1.05)">A+ 清楚</button>
+        <button class="tool-chip" data-scale="1.2" onclick="setTextScale(1.2)">A++ 戶外大字</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span>📖 展開：</span>
+        <button class="tool-chip active" id="mode-compact" onclick="setReadingMode('compact')">逐站聚焦（省眼力）</button>
+        <button class="tool-chip" id="mode-full" onclick="setReadingMode('full')">全部攤開</button>
+      </div>
+
+      <div class="toolbar-group">
+        <span class="tool-chip active" style="cursor:default;">🎙️ 中文語音</span>
+      </div>
+    </section>
+
+    <!-- 3 Route Plans (Full -> Classic [Default] -> Fast) -->
+    <section class="route-selector" aria-label="參觀路線切換">
+      <button class="route-btn" data-route="full" onclick="setRoute('full')">
+        <div class="route-title"><span>👑 完整深度版（全 10 站）</span><span class="route-time">約 3.5～4 小時</span></div>
+        <div class="route-desc">含需加購特別票才進得去的「03 舞台平面＆地下迷宮」，以及深入「09 帕拉提諾山皇宮腹地」。</div>
+      </button>
+      <button class="route-btn active" data-route="classic" onclick="setRoute('classic')">
+        <div class="route-title"><span>⭐ 精華順路版（預設・8 站）</span><span class="route-time">約 2.5～3 小時</span></div>
+        <div class="route-desc">一般聯票即可走完！略過需特別票的 03 地下層與較繞遠的 09 皇宮區，從 2 樓俯瞰地下迷宮並直上觀景台。</div>
+      </button>
+      <button class="route-btn" data-route="fast" onclick="setRoute('fast')">
+        <div class="route-title"><span>⚡ 省腳力重點版（核心 5 站）</span><span class="route-time">約 1.5 小時</span></div>
+        <div class="route-desc">只走最核心 5 站：01 競技場 1F ➔ 02 競技場 2F ➔ 04 君士坦丁凱旋門 ➔ 05 提圖斯凱旋門 ➔ 07 廣場權力心臟。</div>
+      </button>
+    </section>
+
+    <!-- Main 2-Column Interactive Grid -->
+    <div class="main-grid">
+      <!-- LEFT: Interactive Offline SVG Map -->
+      <aside class="map-card">
+        <div class="map-head">
+          <h2>🗺️ 兩大園區動線圖</h2>
+          <span style="font-size:11.5px;color:var(--ink-muted);font-weight:700;">點圓圈直達站點</span>
+        </div>
+
+        <select id="quick-jump" class="quick-jump" onchange="selectStop(Number(this.value))" aria-label="快速跳轉站點">
+          <option value="1">01. 競技場入口、安檢與 1 樓環形拱廊</option>
+          <option value="2">02. 競技場 2 樓全景看台（最佳拍照層）</option>
+          <option value="3">03. 競技場舞台平面（Arena）＆ 地下迷宮</option>
+          <option value="4">04. 君士坦丁凱旋門 ＆ 往古羅馬廣場入口</option>
+          <option value="5">05. 提圖斯凱旋門 ＆ 聖道（Via Sacra）</option>
+          <option value="6">06. 馬克森提烏斯巴西利卡（巨型拱頂）</option>
+          <option value="7">07. 廣場核心：灶神廟／無頭貞女像／元老院／凱撒／農神廟</option>
+          <option value="8">08. 塞維魯凱旋門 ＆ 羅馬道路零公里起點</option>
+          <option value="9">09. 帕拉提諾山：羅馬發源地與皇宮遺址</option>
+          <option value="10">10. 法爾內塞花園觀景台（俯瞰全景）＆ 出口</option>
+        </select>
+
+        <div class="svg-map-wrap">
+          <svg viewBox="0 0 360 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="羅馬競技場與古羅馬廣場動線圖">
+            <!-- Zone 1: Colosseum -->
+            <rect x="8" y="8" width="344" height="150" rx="12" fill="#f7e8e3" stroke="#d8b5ab" stroke-width="1.5"/>
+            <text x="18" y="26" fill="#8b261d" font-size="11.5" font-weight="900">園區一：羅馬競技場（Colosseo・單次進出）</text>
+
+            <!-- Zone 2: Roman Forum -->
+            <rect x="8" y="168" width="344" height="196" rx="12" fill="#efe6d5" stroke="#d4c2a3" stroke-width="1.5"/>
+            <text x="18" y="186" fill="#6b440e" font-size="11.5" font-weight="900">園區二（平地）：古羅馬廣場（Foro Romano）</text>
+
+            <!-- Zone 3: Palatine Hill -->
+            <rect x="8" y="374" width="344" height="118" rx="12" fill="#e6f2eb" stroke="#b0d1be" stroke-width="1.5"/>
+            <text x="18" y="392" fill="#245c43" font-size="11.5" font-weight="900">園區二（山丘）：帕拉提諾山（Palatino・相通免重刷）</text>
+
+            <!-- Route Paths -->
+            <path d="M 75 68 L 180 68 L 285 68" stroke="#8b261d" stroke-width="3.5" fill="none"/>
+            <path d="M 285 68 L 285 132 L 75 132 L 75 224 L 180 224 L 285 224 L 285 304 L 180 304 L 85 304 L 85 436 L 255 436" stroke="#8b261d" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+            <path d="M 180 224 Q 135 320 255 436" stroke="#245c43" stroke-width="2.2" stroke-dasharray="4 4" fill="none"/>
+            <text x="165" y="352" fill="#245c43" font-size="9.5" font-weight="800">可隨時上山</text>
+
+            <!-- Nodes -->
+            <g class="map-node" data-stop="1" onclick="selectStop(1)">
+              <circle class="node-dot" cx="75" cy="68" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="75" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">01</text>
+              <text x="75" y="95" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">1F 入口拱廊</text>
+            </g>
+
+            <g class="map-node" data-stop="2" onclick="selectStop(2)">
+              <circle class="node-dot" cx="180" cy="68" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="180" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">02</text>
+              <text x="180" y="95" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">2F 全景看台</text>
+            </g>
+
+            <g class="map-node" data-stop="3" onclick="selectStop(3)">
+              <circle class="node-dot" cx="285" cy="68" r="15" fill="#c48c2c" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="285" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">03</text>
+              <text x="285" y="95" text-anchor="middle" fill="#6b440e" font-size="10.5" font-weight="800">舞台/地下層</text>
+            </g>
+
+            <g class="map-node" data-stop="4" onclick="selectStop(4)">
+              <circle class="node-dot" cx="75" cy="132" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="75" y="136" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">04</text>
+              <text x="168" y="136" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">君士坦丁凱旋門 ➔ 聯票入口</text>
+            </g>
+
+            <g class="map-node" data-stop="5" onclick="selectStop(5)">
+              <circle class="node-dot" cx="75" cy="224" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="75" y="228" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">05</text>
+              <text x="75" y="251" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">提圖斯凱旋門</text>
+            </g>
+
+            <g class="map-node" data-stop="6" onclick="selectStop(6)">
+              <circle class="node-dot" cx="180" cy="224" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="180" y="228" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">06</text>
+              <text x="180" y="251" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">巨型巴西利卡</text>
+            </g>
+
+            <g class="map-node" data-stop="7" onclick="selectStop(7)">
+              <circle class="node-dot" cx="285" cy="224" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="285" y="228" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">07</text>
+              <text x="285" y="251" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">灶神廟/元老院</text>
+            </g>
+
+            <g class="map-node" data-stop="8" onclick="selectStop(8)">
+              <circle class="node-dot" cx="285" cy="304" r="15" fill="#8b261d" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="285" y="308" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">08</text>
+              <text x="285" y="331" text-anchor="middle" fill="#231c17" font-size="10.5" font-weight="800">塞維魯凱旋門</text>
+            </g>
+
+            <g class="map-node" data-stop="9" onclick="selectStop(9)">
+              <circle class="node-dot" cx="85" cy="436" r="15" fill="#245c43" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="85" y="440" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">09</text>
+              <text x="85" y="463" text-anchor="middle" fill="#245c43" font-size="10.5" font-weight="800">帕拉提諾皇宮</text>
+            </g>
+
+            <g class="map-node" data-stop="10" onclick="selectStop(10)">
+              <circle class="node-dot" cx="255" cy="436" r="16" fill="#245c43" stroke="#f6d58b" stroke-width="3"/>
+              <text x="255" y="440" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">10</text>
+              <text x="255" y="463" text-anchor="middle" fill="#245c43" font-size="10.5" font-weight="900">觀景台＆出口</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot" style="background:#8b261d"></span>主線必走</span>
+          <span class="legend-item"><span class="dot" style="background:#c48c2c"></span>特別票區 / 當前站</span>
+          <span class="legend-item"><span class="dot" style="background:#245c43"></span>帕拉提諾山 / 已完成</span>
+        </div>
+
+        <div class="map-mini-tip">
+          <strong>⚠️ 兩大鐵律（一句話記住）：</strong><br>
+          ① <strong>羅馬競技場</strong>與<strong>古羅馬廣場／帕拉提諾山</strong>各自「刷票進場一次」，刷出閘門就無法回頭。<br>
+          ② 兩邊園區裡都有免費飲水機（<strong>Fontanella</strong>），帶空水瓶即可裝水！
+        </div>
+      </aside>
+
+      <!-- RIGHT: Tabs + Panels -->
+      <section>
+        <div class="view-tabs" role="tablist">
+          <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 10 站極簡實景與語音</button>
+          <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🏛️ 必看亮點圖鑑</button>
+          <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 義中指標速查</button>
+        </div>
+
+        <!-- Panel 1: 10-Stop Guide -->
+        <div id="panel-guide" class="stops-list"></div>
+
+        <!-- Panel 2: Landmarks Gallery -->
+        <div id="panel-artworks" class="card-panel panel-hidden">
+          <h2 style="margin:0 0 6px 0;font-size:16.5px;color:var(--crimson);">🏛️ 必看建築與遺跡實圖圖鑑</h2>
+          <p style="margin:0 0 10px 0;font-size:12.5px;color:var(--ink-muted);">點圖片全螢幕放大（可左右滑動切換），打勾紀錄看過的遺跡，或點 <strong>🔊 聽重點</strong>。</p>
+          <input type="text" id="art-search" class="search-input" placeholder="🔍 搜尋遺跡（例如：灶神廟、貞女、元老院、地下迷宮、凱旋門、凱撒）..." oninput="renderArtworkGallery()" />
+          <div class="gallery-filter-bar">
+            <button class="tool-chip active" id="art-filter-all" onclick="setArtFilter('all')">全部亮點</button>
+            <button class="tool-chip" id="art-filter-empire" onclick="setArtFilter('empire')">🏛️ 帝國運作四大核心</button>
+            <button class="tool-chip" id="art-filter-todo" onclick="setArtFilter('todo')">⬜ 還沒看過</button>
+            <button class="tool-chip" id="art-filter-done" onclick="setArtFilter('done')">✅ 已打卡看完</button>
+          </div>
+          <div id="art-gallery-grid" class="art-gallery-grid"></div>
+        </div>
+
+        <!-- Panel 3: Italian -> Chinese Signs -->
+        <div id="panel-signs" class="card-panel panel-hidden">
+          <h2 style="margin:0 0 6px 0;font-size:16.5px;color:var(--crimson);">🪧 現場抬頭指標・義大利文 ➔ 中文速查</h2>
+          <p style="margin:0 0 10px 0;font-size:12.5px;color:var(--ink-muted);">在遺址區看到義大利文牌子直接搜尋，不用猜方向。</p>
+          <input type="text" id="sign-search" class="search-input" placeholder="🔍 搜尋義大利文或中文（例如：Vesta、Curia、Uscita、Bagni、飲水）..." oninput="renderSigns()" />
+          <div id="sign-grid" class="sign-grid"></div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       FLOATING AUDIO CONTROL BAR
+       ============================================================ -->
+  <div class="audio-bar" id="audio-bar" role="region" aria-label="語音導覽控制器">
+    <div class="audio-meta">
+      <div class="audio-status" id="audio-status">🔊 純中文自然導覽播放中</div>
+      <div class="audio-title" id="audio-title">第 01 站</div>
+      <div class="audio-snippet" id="audio-snippet">準備朗讀中...</div>
+      <div class="audio-progress-track">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+    </div>
+    <div class="audio-controls">
+      <button class="a-btn a-locate" onclick="scrollToActiveSpeechBlock()">📍 跳到這段</button>
+      <button class="a-btn" id="btn-audio-speed" onclick="cycleSpeechRate()">1.0x</button>
+      <button class="a-btn" id="btn-audio-pause" onclick="togglePauseAudio()">⏸ 暫停</button>
+      <button class="a-btn a-stop" onclick="stopAudio()">⏹ 停止</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       IMAGE LIGHTBOX MODAL
+       ============================================================ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-head">
+        <div class="lightbox-head-left">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <span id="lightbox-title">實景放大檢視</span>
+        </div>
+        <button class="lightbox-close" onclick="closeLightbox()">✕ 關閉</button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button class="lightbox-nav prev" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="上一張">❮</button>
+        <img id="lightbox-img" class="lightbox-img" alt="放大實景圖" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'lightbox')" />
+        <button class="lightbox-nav next" id="lightbox-next" onclick="stepLightbox(1)" aria-label="下一張">❯</button>
+      </div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div class="lightbox-filmstrip" id="lightbox-filmstrip"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       1. Concise 10-Stop Data with Canonical Verified Wikimedia URLs
+       ============================================================ */
+    const STOPS_DATA = [
+      {
+        id: 1,
+        num: "01",
+        title: "羅馬競技場入口、安檢與 1 樓環形拱廊",
+        it: "Ingresso Colosseo / Primo Ordine（羅馬競技場 1 樓）",
+        floor: "競技場 1 樓（按預約時段進場）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome,_Italy_-_April_2007.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum.jpg?width=900"
+        ],
+        photoCaption: "實景對照：地鐵 Colosseo 站一出來就看見的巨型圓形石牆，預約通道在西側（靠近凱旋門方向）",
+        glancePoints: [
+          "提前 15 分鐘排預約安檢道，必帶護照／證件核對票面姓名。",
+          "抬頭看拱門上方羅馬數字（I～LXXX）：兩千年前 5 萬觀眾就靠門票號碼，15 分鐘內全部進散場！",
+          "順便在 1 樓入口內側上洗手間（Bagni）"
+        ],
+        deepStory: "羅馬競技場建於西元 72～80 年，由維斯帕先皇帝下令興建、提圖斯皇帝落成開幕，當時連辦了整整 100 天的血腥慶典。\n\n表演舞台原本鋪著木製地板，但早已風化，目前看到的半邊木地板是維修後所補上的，讓大家想像當年情景。東南西北四個方位各有一專用出口，設計給皇帝、角鬥士、猛獸、以及搬運屍體之用，動線規劃良好。\n\n外牆共分三層不同柱式（由下往上依序是樸實的多立克柱、優雅的愛奧尼亞柱、華麗的科林斯柱），頂層原本還插著 240 根木桅杆，用來拉開巨型帆布遮陽篷（Velarium），由羅馬帝國海軍專門負責操作替觀眾遮陽！\n\n競技場每層有80個拱門，原先每個拱門裡都有一座雕像。",
+        signs: [
+          { it: "Ingresso Individuali", zh: "散客預約入口（走這裡）" },
+          { it: "Gruppi", zh: "團體通道（別排錯）" },
+          { it: "Bagni / Toilette", zh: "洗手間（入口內側＆2樓）" },
+          { it: "Uscita", zh: "出口（走出即無法再進場）" }
+        ],
+        warningType: "warn",
+        warning: "⚠️ 現場無大型寄物處，大背包無法過安檢。",
+        artworks: [
+          {
+            id: "art-col-arches",
+            name: "編號拱門（I～LXXX）與三層古典柱式外牆",
+            itName: "Arcate Numerate（1 樓環形外廊）",
+            photoUrl: "https://pimg.1px.tw/xintravel/1380360671-3130306741.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=700"
+            ],
+            tip: "現代體育場「按區域與座位號進場」的鼻祖！當時平民持免費領取的陶片入場券，對照門洞編號就能精準找到座位。"
+          },
+		  {
+            id: "art-col-arches2",
+            name: "表演舞台五區",
+            itName: "Arcate Numerate2",
+            photoUrl: "https://evalu.tw/wp-content/uploads/2025/11/batch_%E5%9C%B0%E5%9C%96-2.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=700"
+            ],
+            tip: "表演舞台外圍著60排看台，分為五區，第一層是貴賓區（如元老、長官、祭司等），第二層是貴族區，第三區為平民席，分「富人」與「普通公民」兩層，最後一區則是給底層婦女和奴隸使用。"
+          }
+        ],
+        speechText: "歡迎來到羅馬競技場！進場前請先備好電子門票與護照核對姓名，提前十五分鐘排預約專用安檢道。走進一樓環形拱廊後，不妨抬頭看看拱門上刻的羅馬數字編號，兩千年前五萬名羅馬市民就是憑著門票上的門洞號碼，在十五分鐘內全部進散場，完全就是現代大型體育館的設計鼻祖！也提醒你，競技場採單次進出管制，走出出口閘門就不能再進來，建議先在一樓入口旁上個廁所，再順著人潮往上走到二樓看台。"
+      },
+      {
+        id: 2,
+        num: "02",
+        title: "羅馬競技場 2 樓全景看台（最佳拍照層）",
+        it: "Secondo Ordine / Belvedere（競技場 2 樓環形看台）",
+        floor: "競技場 2 樓（一般門票必上）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://www.bring-you.info/imgs/2023/02/Colosseum-second-Tier-7.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseo_2020.jpg?width=900"
+        ],
+        photoCaption: "實景對照：從 2 樓看台俯瞰橢圓形競技舞台與外露的地下迷宮石牆，是全場最經典拍照角度",
+        glancePoints: [
+          "沿著 2 樓環形走廊俯拍橢圓舞台與地下迷宮（最經典機位），看懂帝國「麵包與馬戲」如何用免費娛樂收買民心、穩固皇權。",
+          "座位嚴格按帝國階級分層：最下層大理石席坐皇帝與元老，越往上越平民，最頂層站席留給婦女與奴隸。",
+          "往西側拱門窗景外眺，可直接俯瞰古羅馬最大神廟「維納斯與羅馬神廟」的巨大半圓後殿（凱旋門留待第 04 站近拍）。",
+          "【歷史八卦：皇帝比大拇指真的代表生或死嗎？】其實這是電影誤會！主流考證認為：握拳藏起拇指（把劍收進劍鞘）才是「饒命」，伸出拇指比劃才是「處決」！"
+        ],
+        deepStory: "競技場並不是只看人獸搏鬥，一整天的節目其實排得像大型嘉年華：早上看珍奇猛獸表演與狩獵秀，中午是公開處決罪犯（所以貴族中午常離席吃午餐），下午壓軸才是萬眾沸騰的「角鬥士對決」。\n\n角鬥士身價極高、培養成本昂貴，其實大部分比賽並不會每場都殺死對方，往往分出勝負或受傷投降就會喊停，由皇帝或主辦者看觀眾反應決定生死。",
+        signs: [
+          { it: "Secondo Ordine", zh: "2 樓環形看台層" },
+          { it: "Mostra / Museo", zh: "2 樓小型常設展區（大理石浮雕與模型）" },
+          { it: "Ascensore", zh: "無障礙電梯（行動不便者可使用）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-col-panoramic",
+            name: "2 樓看台",
+            itName: "Pulvinar / Podio Imperiale（看台正中央軸線）",
+            photoUrl: "https://www.bring-you.info/imgs/2023/02/Colosseum-second-Tier-7.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_Rome_Interior.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg?width=700"
+            ],
+            tip: "看台短軸兩端最靠近舞台的位置，就是當年皇帝專屬包廂與維斯塔貞女貴賓席，視野最好、距離血腥戰場也最安全。"
+          },
+          {
+            id: "art-col-venus-roma",
+            name: "拱門外眺：維納斯與羅馬神廟（雙後殿大遺跡）",
+            itName: "Tempio di Venere e Roma（2 樓西側拱窗俯瞰）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Venus_and_Roma.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Venere_e_Roma.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome,_Italy_-_April_2007.jpg?width=700"
+            ],
+            tip: "從 2 樓西側拱門往古羅馬廣場方向看，正對面這座巨大磚石半圓穹頂遺跡就是哈德良皇帝設計的「維納斯與羅馬神廟」，曾是全羅馬最宏偉的神廟（君士坦丁凱旋門則留待第 04 站走出競技場後近距離完整拍攝，不再重複！）。"
+          }
+        ],
+        speechText: "走上二樓看台，眼前這片壯觀的橢圓形全景，就是羅馬競技場最經典的拍照角度！當年這座巨型劇場可容納五萬多人，座位高低嚴格反映社會階級：最靠近舞台的大理石座位專屬於皇帝、元老院議員與祭司，越往高處地位越低，最頂層幾乎沒有遮蔽的木造站席則是留給婦女和奴隸。這裡也分享一個超反轉的歷史冷知識：電影裡皇帝比大拇指決定角鬥士生死，其實在古羅馬正好相反！握拳把拇指收起來象徵把劍收進劍鞘，代表饒他一命；把拇指伸出來比劃，反而是要求處決的意思喔！拍完全景後，還可以從西側拱門往外眺望古羅馬最大的維納斯與羅馬神廟遺址。"
+      },
+      {
+        id: 3,
+        num: "03",
+        title: "角鬥士機關：舞台平面（Arena）＆ 地下迷宮（Ipogeo）",
+        it: "Piano dell'Arena e Ipogeo（需特別票才可踏入之舞台與地下層）",
+        floor: "特別票專屬區（一般票於第 02 站 2F 俯瞰即可）",
+        routes: ["full"],
+        skipLabel: "需特別票（精華版略過）",
+        photoUrl: "https://www.anthonyinmilan.com.tw/images/blog/colosseo-underground/colosseo-underground-passage.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Underground_of_the_Colosseum.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_arena_floor.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg?width=900"
+        ],
+        photoCaption: "實景對照：地下空間佈滿了通道、房間和機關，是支撐競技場所有演出的「後台」。",
+        glancePoints: [
+          "【角鬥士機關① 垂直升降梯】兩層地下迷宮藏有 80 多座人力絞盤與木製升降梯：上千名技師在地下同步轉動絞盤，讓猛獸（獅、虎、犀牛）與角鬥士從舞台活板門「瞬間升起」！",
+          "【角鬥士機關② 秘密地下通道】競技場東側地下連通一條秘密隧道，直達帝國最大的角鬥士訓練學校，選手直接從地底走進戰場。",
+          "舞台木板上鋪滿沙子，主要功能就是吸收搏鬥時灑落的鮮血，同時也能增加腳步摩擦力，避免角鬥士或猛獸在血跡與汗水上滑倒。"
+        ],
+        deepStory: "這座地下迷宮（Hypogeum）是古羅馬帝國工程實力的縮影！全盛時期有超過一千名奴隸與機械師在陰暗的地下層操作木製絞盤與滑輪組，精準計算秒數打開舞台活板門，製造猛獸憑空冒出的驚奇效果。\n\n更驚人的是，在地下層磚牆還沒加蓋之前，競技場剛落成時真的曾引進水道淹沒舞台，上演縮小版的「古羅馬海戰秀」呢！",
+        signs: [
+          { it: "Arena", zh: "競技場舞台平面（需含 Arena 票種）" },
+          { it: "Ipogeo / Sotterranei", zh: "地下迷宮與升降機關層（從 1F/2F 可俯瞰全貌）" },
+          { it: "Uscita Colosseo", zh: "競技場總出口（逛完往此離場）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-col-hypogeum",
+            empireCore: true,
+            name: "【帝國運作① 角鬥士機關】地下迷宮升降梯與獸籠遺跡",
+            itName: "Ipogeo del Colosseo（80 多座人力絞盤升降機關）",
+            photoUrl: "https://yooujiii.com/img/rome-colosseum-007?w=960&format=webp&fit=contain?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_underground.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_arena_floor.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome-April_2007-1-_copie_2B.jpg?width=700"
+            ],
+            tip: "觀察平行磚牆間的垂直凹槽，那就是兩千年前木製升降梯的滑軌！當年靠 80 多座人力絞盤把猛獸與角鬥士直接升上鋪滿黃沙的舞台，東側還有地下通道連往角鬥士訓練營，是帝國「麵包與馬戲」維穩機器的核心後台。"
+          }
+        ],
+        speechText: "低頭看看競技場正中央這片像迷宮一樣的磚石結構，這就是大名鼎鼎的角鬥士地下機關！兩千年前這些石牆上方全部蓋著厚木板，並且鋪滿用來吸水的黃沙，英文裡競技場這個單字，拉丁文原意其實就是沙子的意思。這座地下室簡直是古羅馬最高科技的舞台後台，裡面裝了八十多座人力絞盤、滑輪組和垂直升降梯！當年上千名技師在地下室同步轉動絞盤，就能讓關在獸籠裡的獅子、老虎或角鬥士，像變魔術一樣突然從舞台地板的活板門升上來，東側還有一條秘密地下隧道直接連通角鬥士訓練學校。皇帝就是透過免費又震撼的演出，牢牢抓住羅馬市民的心，維持整個龐大帝國的穩定。"
+      },
+      {
+        id: 4,
+        num: "04",
+        title: "君士坦丁凱旋門 ＆ 往古羅馬廣場聯票入口",
+        it: "Arco di Costantino & Ingresso Foro Romano（凱旋門與廣場入口）",
+        floor: "戶外廣場連接點（準備刷第二段聯票）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Colosseum_in_Rome,_Italy_-_April_2007.jpg?width=900"
+        ],
+        photoCaption: "實景對照：走出競技場正對面就是三拱門的《君士坦丁凱旋門》，往右前方斜坡走即達古羅馬廣場入口",
+        glancePoints: [
+          "走出競技場一抬頭就是羅馬最大、保存最完好的「君士坦丁凱旋門」（西元 315 年建），是為了紀念君士坦丁大帝統一羅馬帝國。",
+          "凱旋門很多浮雕其實是「拆舊補新」：直接從更早的圖拉真、哈德良皇帝紀念碑拆下來拼貼的！",
+          "現今羅馬城中僅存3座，君士坦丁凱旋門就是其中的一個。另外兩座位於古羅馬廣場，一座是塞維魯凱旋門（Arch of Septimius Severus），一座是提圖斯凱旋門（Acro di Tito）。"
+        ],
+        deepStory: "君士坦丁凱旋門是為了紀念君士坦丁大帝在西元 312 年米爾維安大橋之戰擊敗政敵馬克斯提烏斯、統一羅馬帝國而建（正是這場戰役前他看見天際十字架顯聖，隨後頒布《米蘭敕令》讓基督教合法化）。\n\n由於當時工期太趕，工匠直接從兩百年前五賢帝時期的建築拆下精美浮雕拼裝上去，也因此把不同時代的雕刻風格完美保存至今。",
+        signs: [
+          { it: "Arco di Costantino", zh: "君士坦丁凱旋門（免費戶外拍照點）" },
+          { it: "Ingresso Foro Romano - Palatino", zh: "古羅馬廣場／帕拉提諾山聯合入口" },
+          { it: "Fontanella", zh: "免費飲水機（凱旋門旁與廣場入口都有）" }
+        ],
+        warningType: "warn",
+        warning: "🎫 進場前確認：古羅馬廣場＋帕拉提諾山「刷一次票進場、兩區相通」，刷出出口後不能再回來！",
+        artworks: [
+          {
+            id: "art-constantine-arch",
+            name: "《君士坦丁凱旋門》",
+            itName: "Arco di Costantino（西元 315 年）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+            ],
+            tip: "法國巴黎凱旋門就是直接參考這座三拱門的比例設計的！頂端八尊被俘虜的達契亞戰士雕像氣勢十足。"
+          },
+		  {
+            id: "art-constantine-arch3",
+            name: "浮雕細節",
+            itName: "",
+            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235456_0_293755-1536x1152.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+            ],
+            tip: "一尊尊雙手交疊、神情嚴肅的戰俘雕像，兩側的方形浮雕是描繪皇帝在發表演說、凱旋歸來的場面。"
+          },
+		  {
+            id: "art-constantine-arch2",
+            name: "浮雕細節",
+            itName: "",
+            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235453_0_a3db77-1536x1152.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+            ],
+            tip: "在圓形浮雕下方的長條浮雕，則是君士坦丁時期的作品，記錄著軍隊圍城與向民眾發放救濟金的歷史畫面。"
+          },
+		  {
+            id: "art-constantine-arch2",
+            name: "浮雕細節",
+            itName: "",
+            photoUrl: "https://www.tylinnetravel.tw/wp-content/uploads/2026/11/20261122235459_0_c6dc7e-1536x1152.jpgwidth=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Costantino.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine_in_Rome.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Constantine,_Rome.jpg?width=700"
+            ],
+            tip: "中央大拱門的內側，門壁上同樣嵌有戰爭浮雕。描繪羅馬騎兵衝鋒陷陣、擊潰敵軍的激戰畫面。"
+          }
+        ],
+		
+        speechText: "走出羅馬競技場大門，正對面這座氣勢磅礴的三拱門建築，就是羅馬保存最完好的君士坦丁凱旋門，連法國巴黎凱旋門都是照著它的比例設計的！這座凱旋門建於西元三一五年，紀念首位信仰基督教的羅馬皇帝君士坦丁大帝統一帝國。有趣的是，因為當時趕著慶祝工期太緊，工匠直接從兩百年前其他皇帝的紀念碑拆下許多精美浮雕拼貼上去，意外讓不同時代的雕刻藝術齊聚一堂。在這裡拍完照、旁邊飲水機裝滿水之後，就往右前方走大約一百五十公尺，準備排隊安檢、刷聯票進入古羅馬廣場與帕拉提諾山囉！"
+      },
+      {
+        id: 5,
+        num: "05",
+        title: "提圖斯凱旋門 ＆ 聖道（Via Sacra）",
+        it: "Arco di Tito & Via Sacra（提圖斯凱旋門與凱旋聖道）",
+        floor: "古羅馬廣場東側高點（一進園區就看到）",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Tito.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus_in_Rome.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus,_Rome.jpg?width=900"
+        ],
+        photoCaption: "實景對照：單拱門造型的《提圖斯凱旋門》，門洞內側藏著羅馬軍團搬運耶路撒冷七燭台的珍貴浮雕",
+        glancePoints: [
+          "腳下踩的石板路就是古羅馬最神聖的「聖道（Via Sacra）」——凱旋將軍騎戰車遊行進城的必經大道。",
+          "抬頭看提圖斯凱旋門「門洞內側」浮雕：羅馬士兵正扛著耶路撒冷聖殿搶來的金質「七燭台」（現代以色列國徽原型！）。",
+          "站在這附近回頭拍，可以把提圖斯凱旋門＋遠方羅馬競技場一起拍進畫面。"
+        ],
+        deepStory: "提圖斯凱旋門建於西元 81 年，比君士坦丁凱旋門早了兩百多年，是羅馬現存最古老的凱旋門。它紀念提圖斯皇帝（也就是完成羅馬競技場開幕的那位皇帝）平定猶太起義、攻陷耶路撒冷的戰功。門洞內側那塊《搬運聖殿戰利品》浮雕，成了歷史學家考證古代耶路撒冷聖殿聖物真實樣貌的唯一一手圖像證據。",
+        signs: [
+          { it: "Arco di Tito", zh: "提圖斯凱旋門（單拱門）" },
+          { it: "Via Sacra", zh: "古羅馬聖道（主幹道石板路）" },
+          { it: "Palatino ⬆", zh: "往帕拉提諾山上坡岔路（建議先逛完下方廣場再上山）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-titus-arch",
+            name: "《提圖斯凱旋門》與門洞內側《七燭台浮雕》",
+            itName: "Arco di Tito（西元 81 年・現存最古老凱旋門）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus_Menorah.png?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Menorah_on_the_Arch_of_Titus.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Titus_in_Rome.jpg?width=700"
+            ],
+            tip: "走到門洞正下方抬頭看右側牆面！能清楚看到羅馬士兵抬著巨大的七分支金燭台遊行凱旋的立體浮雕。"
+          }
+        ],
+        speechText: "刷票走進古羅馬廣場後，你腳下踩著的這條古老大石板路，就是兩千年前凱旋將軍騎著戰車接受市民歡呼的聖道！眼前這座優雅的單拱門建築是提圖斯凱旋門，比剛剛那座還早了兩百多年，是羅馬現存最古老的凱旋門。走過門洞時別忘了停下來看一眼內側牆上的浮雕，上面生動刻著西元七十年羅馬軍團攻陷耶路撒冷後，扛著聖殿金質七燭台凱旋回羅馬的歷史畫面，那個七燭台後來也成了現代以色列國徽的原型喔！"
+      },
+      {
+        id: 6,
+        num: "06",
+        title: "馬克森提烏斯巴西利卡（巨型三連拱頂）",
+        it: "Basilica di Massenzio（馬克森提烏斯和君士坦丁巴西利卡）",
+        floor: "古羅馬廣場北側主道旁",
+        routes: ["classic", "full"],
+        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Late_Afternoon_Light.jpg/1920px-Late_Afternoon_Light.jpg?utm_source=zh.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius_and_Constantine.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Maxentius_Basilica.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius.jpg?width=900"
+        ],
+        photoCaption: "實景對照：聖道右手邊三座巨大無比的磚石半圓拱頂遺跡，高度超過 35 公尺",
+        glancePoints: [
+          "聖道右手邊最震撼的巨型廢墟！這不是教堂，古羅馬「巴西利卡」是當年的高等法院與商業交易大廳。",
+          "拱頂高度超過 35 公尺（約 12 層樓高），當年裡面曾放著一尊 12 公尺高的君士坦丁大帝巨像。",
+          "文藝復興大師布拉曼特與米開朗基羅設計「聖彼得大教堂」穹頂時，都曾特地跑來這裡研究拱頂力學！"
+        ],
+        deepStory: "這座巨無霸建築由皇帝馬克森提烏斯於西元 308 年動工，後來被擊敗他的君士坦丁大帝接手完成。現在看到的只是原本北側邊廊的三個拱頂，當年中央主廳還要更高更寬敞，整座建築鋪滿彩色大理石與鍍金青銅瓦片，氣派程度堪稱古羅馬帝國建築技術的巔峰。",
+        signs: [
+          { it: "Basilica di Massenzio", zh: "馬克森提烏斯巴西利卡（君士坦丁大會堂）" },
+          { it: "Tempio di Romolo", zh: "羅慕路斯神廟（旁邊保留原始青銅大門的圓頂小廟）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-maxentius",
+            name: "三連巨型藻井拱頂",
+            itName: "Basilica di Massenzio（西元 308–312 年）",
+            photoUrl: "https://images.adsttc.com/media/images/6a58/792a/e6cb/4501/8871/24f8/newsletter/moma-revisits-west-african-modernism-and-a-new-installation-activates-the-basilica-di-massenzio-this-weeks-review_7.jpg?1784183087?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius_and_Constantine.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Maxentius_Basilica.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Basilica_of_Maxentius.jpg?width=700"
+            ],
+            tip: "拱頂上的八角形與菱形凹槽（藻井），是古羅馬工程師為了減輕混凝土巨頂重量發明的設計！"
+          }
+        ],
+        speechText: "順著聖道往前走，右手邊出現這三座高得驚人的巨大磚石拱頂，就是整個古羅馬廣場體積最龐大的建築，馬克森提烏斯巴西利卡！先幫你解開一個常見誤會：在古羅馬時代，巴西利卡並不是教堂，而是集高等法院、市政廳與商業交易中心於一身的超級大廳。這座建築高度超過十二層樓，兩千年前裡面鋪滿彩色大理石，還坐著一尊十二公尺高的君士坦丁大帝巨像。一千多年後，文藝復興建築大師米開朗基羅在設計梵諦岡聖彼得大教堂的圓頂時，還特地跑來這裡測量研究它的拱頂結構力學呢！"
+      },
+      {
+        id: 7,
+        num: "07",
+        title: "帝國權力心臟：凱撒火葬處、元老院、神殿群 ＆ 無頭貞女像",
+        it: "Foro Romano Centrale（看懂整個羅馬帝國的運作中樞）",
+        floor: "古羅馬廣場中央平坦區",
+        routes: ["classic", "full", "fast"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno_e_Arco_di_Settimio_Severo.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Forum,_Rome,_Italy_-_April_2007.jpg?width=900"
+        ],
+        photoCaption: "實景對照：古羅馬廣場核心區（農神廟巨柱與廣場遺址群；下方各亮點卡可單獨點圖放大）",
+        glancePoints: [
+          "【① 凱撒火葬處＆凱撒神廟】矮屋頂下永遠擺滿鮮花的半圓祭壇：西元前 44 年凱撒遇刺後在此公開火化，馬克・安東尼的悼詞點燃民憤，燒掉了羅馬共和國、誕生了羅馬帝國！",
+          "【② 元老院（Curia Julia）】保存最完整的方正紅磚大廳：300～600 位元老坐在兩側階梯席辯論立法、批准軍費預算、接見外使並指派行省總督。",
+          "【③ 神殿群＝帝國國庫與國運中樞】古羅馬神殿不只是拜神——「農神廟（8根巨柱）」地窖就是掌管全帝國稅收與軍餉的國家金庫（Aerarium）；「灶神廟（圓形白柱廟）」則燃燒象徵帝國永存的聖火並保管皇帝遺囑！",
+          "【④ 沒有頭的貞女雕像（Casa delle Vestali）】灶神廟旁水池庭園站著守護聖火的女祭司雕像——因分件榫接千年斷裂，加上違誓者會遭「除憶詛咒」削去頭像，形成獨特的無頭雕像群。"
+        ],
+        deepStory: "站在古羅馬廣場中央，就能一眼看透龐大羅馬帝國如何靠「政治、財政、信仰」三套齒輪精準運轉：\n\n① 政治與皇權轉折：元老院原本是共和國最高權力機構；西元前 44 年凱撒遇刺後遺體被抬到廣場火化，憤怒群眾就地拆下木凳架起火堆，養子屋大維（奧古斯都）趁勢統一帝國，並在火葬原址蓋起《凱撒神廟》，開啟皇帝神格化的帝制時代。\n\n② 神殿的國家機能：羅馬人把最重要的國家資產都託付給神明守護——農神廟地下金庫存放全帝國金銀稅收；灶神廟由 6 位貴族出身的維斯塔貞女 24 小時守護聖火，並秘密保管皇帝遺囑與國際條約（若貞女違反 30 年守貞誓言會受活埋極刑、雕像頭像也會被削去）。至於元老院紅磚廳因西元 7 世紀改為教堂，連兩千年前的彩色幾何大理石地板都完整留存至今！",
+        signs: [
+          { it: "Tempio del Divo Giulio", zh: "凱撒火葬處＆凱撒神廟（矮屋頂下永遠有鮮花）" },
+          { it: "Curia Julia", zh: "元老院（帝國立法、軍費與行省決策紅磚大廳）" },
+          { it: "Tempio di Saturno", zh: "農神廟（8 根花崗岩巨柱・帝國國家金庫）" },
+          { it: "Tempio di Vesta", zh: "灶神廟（圓形聖火神廟・守護國運與皇帝遺囑）" },
+          { it: "Casa delle Vestali", zh: "維斯塔貞女之家（必看沒有頭的貞女雕像）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-caesar-temple",
+            empireCore: true,
+            name: "【帝國運作② 凱撒火葬處】凱撒火葬祭壇＆凱撒神廟",
+            itName: "Ara di Cesare / Tempio del Divo Giulio（古羅馬廣場中央）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Caesar.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Cesare.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Altar_of_Julius_Caesar_2012.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Divus_Julius.jpg?width=700"
+            ],
+            tip: "低矮金屬遮雨棚下方有個半圓形石台，兩千多年來永遠擺滿鮮花！西元前 44 年 3 月凱撒遇刺後在此公開火化，市民激動拆下木桌椅助燃，這把火直接終結了羅馬共和國，讓養子屋大維（奧古斯都）順勢建立羅馬帝國並在此建廟將凱撒封神。"
+          },
+          {
+            id: "art-curia-julia",
+            empireCore: true,
+            name: "【帝國運作③ 元老院】",
+            itName: "Curia Julia（廣場北側保存最完整的方正紅磚建築）",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Curia_Iulia.JPG/250px-Curia_Iulia.JPG?utm_source=zh.wikipedia.org&utm_campaign=parser&utm_content=thumbnail?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Julia_-_Roman_Forum.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Julia.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Iulia.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Curia_Julia,_Rome.jpg?width=700"
+            ],
+            tip: "凱撒下令興建的帝國最高政治議事廳！當年 300～600 位元老坐在兩側階梯席上辯論法律、批准軍團預算、接見外國使節並指派行省總督；因 7 世紀改為教堂而奇蹟完整保存，室內還留著兩千年前原裝的幾何大理石地板。"
+          },
+          {
+            id: "art-saturn-temple",
+            empireCore: true,
+            name: "【帝國運作④ 神殿＝國家金庫】農神廟 8 根花崗岩巨柱",
+            itName: "Tempio di Saturno / Aerarium（古羅馬帝國中央金庫）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Saturn.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Saturn_Rome_2011.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno_e_Arco_di_Settimio_Severo.jpg?width=700"
+            ],
+            tip: "古羅馬神殿不只是宗教場所，更是帝國行政中樞！農神廟地窖就是帝國中央金庫（Aerarium），存放行省稅收、戰爭戰利品與國家法典檔案，全帝國軍餉與道路建設經費皆由此撥發。"
+          },
+          {
+            id: "art-vesta-temple",
+            empireCore: true,
+            name: "【帝國運作④ 神殿＝國運聖火】灶神廟（圓形聖火神廟）",
+            itName: "Tempio di Vesta（守護國運聖火與皇帝遺囑）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Vesta.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Vesta.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Vesta_in_Rome.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_Vesta,_Rome.jpg?width=700"
+            ],
+            tip: "一眼就能認出的圓形白色大理石柱廟！裡面日夜燃燒著象徵羅馬國運永存的「聖火」，圓頂正上方特意開孔讓煙霧散出；神廟內同時秘密保管皇帝遺囑與國際條約，由神明為國家最高機密背書。"
+          },
+          {
+            id: "art-vestal-statue",
+            name: "《維斯塔貞女之家＆沒有頭的貞女雕像》",
+            itName: "Casa delle Vestali / Statue delle Vestali（灶神廟旁水池庭園）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/House_of_the_Vestals.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_delle_Vestali.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Atrium_Vestae.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Vestal_Virgins_House.jpg?width=700"
+            ],
+            tip: "沿著長方形水池排列著多尊守護聖火的女祭司雕像，其中好幾尊「沒有頭」！原因有二：一是古代雕像頭部多為分開榫接，千年地震倒塌時頸部最易斷裂；二是若有貞女違反 30 年守貞誓言，除了本人受活埋極刑，雕像頭像也會遭「除憶詛咒」削去！"
+          }
+        ],
+        speechText: "現在我們正站在古羅馬帝國的運作心臟，只要看懂眼前這幾座建築，就能明白整個帝國是怎麼運轉的！首先看廣場中央矮屋頂下永遠放著鮮花的小祭壇，這裡就是凱撒大帝遇刺後的火葬處！西元前四十四年凱撒的遺體在這裡公開火化，激動的市民拆下木桌椅助燃，這把火直接終結了羅馬共和國，讓養子屋大維建立羅馬帝國，並蓋起凱撒神廟將他正式封神。接著看北側保存最完整的方正紅磚建築，就是元老院，當年三百到六百位元老坐在兩側階梯席上辯論法律、批准軍費預算並指派各行省總督。再來看古羅馬的神殿，它們不只是拜神的地方，更是帝國的財政與機密中樞：西端八根巨柱的農神廟，地窖裡就藏著存放全帝國稅收與軍餉的國家金庫；南側圓形白色大理石柱的灶神廟，裡面日夜燃燒著象徵國運永存的聖火，還秘密保管著皇帝的遺囑！緊貼灶神廟的水池庭園就是維斯塔貞女之家，走過去你會發現好幾尊貞女雕像沒有頭，因為古代雕像頭部多為分開榫接容易在地震斷裂，同時若有貞女違反三十年守貞誓言，雕像頭像也會遭到除憶詛咒削去！"
+      },
+      {
+        id: 8,
+        num: "08",
+        title: "塞維魯凱旋門 ＆ 「條條大路通羅馬」零公里起點",
+        it: "Arco di Settimio Severo & Umbilicus Urbis（廣場西端地標）",
+        floor: "古羅馬廣場西端（準備轉往帕拉提諾山上山）",
+        routes: ["classic", "full"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Settimio_Severo.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus_in_Rome.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Tempio_di_Saturno_e_Arco_di_Settimio_Severo.jpg?width=900"
+        ],
+        photoCaption: "實景對照：三拱門白色大理石的《塞維魯凱旋門》，旁邊就是古羅馬帝國道路零公里起點遺跡",
+        glancePoints: [
+          "元老院旁這座白色大理石三拱門建於西元 203 年，紀念塞維魯皇帝遠征波斯（帕提亞）大勝。",
+          "凱旋門旁有「世界肚臍（Umbilicus Urbis）」與「金色里程碑」遺跡——古羅馬人認定這就是全帝國道路的零公里起點（「條條大路通羅馬」的真正源頭！）。",
+          "看完這裡，順指標折返往「Palatino（帕拉提諾山）」階梯緩步上山（不走回頭路，山丘風景超美！）。"
+        ],
+        deepStory: "塞維魯凱旋門頂端刻著長長的拉丁文銘文，原本是紀念塞維魯皇帝與他的兩個兒子卡拉卡拉、蓋塔；後來殘暴的哥哥卡拉卡拉殺了弟弟蓋塔，還下令把凱旋門上弟弟的名字全部鑿掉抹除（歷史上著名的「除憶詛咒」），仔細看第四行銘文凹陷重刻的痕跡至今清晰可見！",
+        signs: [
+          { it: "Arco di Settimio Severo", zh: "塞維魯凱旋門（廣場西端）" },
+          { it: "Palatino ⬆", zh: "往帕拉提諾山上山指標（重點推薦！）" },
+          { it: "Uscita Largo della Salara Vecchia", zh: "若趕時間不爬山，可從北側出口離場" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-severus-arch",
+            name: "《塞維魯凱旋門》＆ 除憶詛咒銘文",
+            itName: "Arco di Settimio Severo（西元 203 年）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arco_di_Settimio_Severo.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Arch_of_Septimius_Severus_in_Rome.jpg?width=700"
+            ],
+            tip: "看拱門上排滿滿的敘事浮雕，就像連環漫畫一樣記錄了羅馬軍隊用攻城錘攻打美索不達米亞城池的戰況。"
+          }
+        ],
+        speechText: "走到古羅馬廣場最西端，元老院旁邊這座白色大理石三拱門，是建於西元二零三年的塞維魯凱旋門。這座門藏著一段宮廷血淚史：上面原本刻著皇帝和兩個兒子的名字，後來哥哥卡拉卡拉殺害了親弟弟，還下令工匠把凱旋門上弟弟的名字全部鑿掉抹除，至今抬頭看第四行字跡還能看出凹下去重刻的痕跡！另外，凱旋門旁邊的小圓磚遺跡叫做世界肚臍，古羅馬人相信這裡就是全宇宙的中心與帝國道路零公里起點，俗話說條條大路通羅馬，指的就是通往這裡喔！看完這站，就跟著指標往帕拉提諾山緩步上山，去看看羅馬皇帝的山頂豪宅吧！"
+      },
+      {
+        id: 9,
+        num: "09",
+        title: "帕拉提諾山：羅馬建城發源地與皇宮遺址",
+        it: "Monte Palatino / Domus Augustana（帕拉提諾山皇宮腹地）",
+        floor: "山丘深度區（需多步行約 45 分鐘）",
+        routes: ["full"],
+        skipLabel: "深度步行區（精華版略過）",
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Palatine_Hill.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Monte_Palatino.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Palatino.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Domus_Augustana.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Domus_Flavia.jpg?width=900"
+        ],
+        photoCaption: "實景對照：帕拉提諾山上紅磚拱廊與下沉式庭園構成的羅馬皇宮遺址群",
+        glancePoints: [
+          "英文「Palace（宮殿）」一詞就是直接從這座山的名字「Palatine」演變來的！",
+          "傳說羅馬建城者「羅慕路斯」就是被母狼哺育長大後，於西元前 753 年在這座山丘建立羅馬城。",
+          "必看巨型下沉式「帕拉提諾體育場（Stadio Palatino）」——其實是圖密善皇帝私人的超大後花園！"
+        ],
+        deepStory: "因為俯瞰著熱鬧喧囂的古羅馬廣場又微風徐徐，從羅馬共和國時期開始，西塞羅、奧古斯都（屋大維）到後來的提庇留、圖密善皇帝，全都把奢華皇宮蓋在帕拉提諾山上，整座山丘幾乎就是一座連綿不斷的超級皇宮建築群。\n\n山上樹蔭多、遊客比山下少一半，走起來非常舒服；沿途也有免費洗手間與飲水機。",
+        signs: [
+          { it: "Monte Palatino", zh: "帕拉提諾山（皇宮遺址區）" },
+          { it: "Domus Augustana / Stadio", zh: "奧古斯都皇宮與下沉式皇家花園" },
+          { it: "Museo Palatino", zh: "帕拉提諾博物館（吹冷氣看雕塑＋旁有廁所）" },
+          { it: "Terrazza Belvedere", zh: "法爾內塞花園觀景台（必去最終拍照點！）" }
+        ],
+        warningType: "",
+        warning: "",
+        artworks: [
+          {
+            id: "art-palatine-stadium",
+            name: "《帕拉提諾皇家花園（Stadio Palatino）》",
+            itName: "Stadio di Domiziano（帕拉提諾山東側）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Stadio_Palatino.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Stadium_of_Domitian.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Palatine_Hill.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Monte_Palatino.jpg?width=700"
+            ],
+            tip: "長達 160 公尺的下沉式跑道花園！當年皇帝不必出門就能在自家後院舉辦私人賽馬、音樂會與雕塑展。"
+          }
+        ],
+        speechText: "歡迎登上綠意盎然的帕拉提諾山！你知道英文裡宮殿這個單字，其實就是直接從這座山的名字演變而來的嗎？兩千七百多年前，傳說被母狼養大的雙胞胎兄弟羅慕路斯，就是在這座山丘上建立了羅馬城；後來從開國皇帝奧古斯都開始，歷代羅馬皇帝全都把豪宅蓋在這裡，把整座山變成一座巨無霸皇宮群。這裡綠樹很多、遊客比山下少一半，走起來非常舒服，最推薦看看那座長達一百六十公尺的下沉式皇家花園，當年皇帝不出門就能在自家後院看私人賽馬和音樂表演喔！接著就往這趟旅程最美的觀景台前進吧！"
+      },
+      {
+        id: 10,
+        num: "10",
+        title: "法爾內塞花園觀景台（俯瞰全景神機位）＆ 出口",
+        it: "Terrazza Belvedere del Palatino / Orti Farnesiani（觀景台與出口）",
+        floor: "帕拉提諾山北側制高點 ➔ 下坡出園",
+        routes: ["classic", "full"],
+        photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Forum,_Rome,_Italy_-_April_2007.jpg?width=900",
+        photoFallbacks: [
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Forum_Romanum.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Foro_Romano.jpg?width=900",
+          "https://commons.wikimedia.org/wiki/Special:FilePath/Orti_Farnesiani.jpg?width=900"
+        ],
+        photoCaption: "實景對照：整趟行程最值得拍照的無敵視野——古羅馬廣場、維納斯神廟與羅馬競技場一鏡全收！",
+        glancePoints: [
+          "整趟行程最值得停下來拍照的制高點！站在平台欄杆前，剛剛走過的所有神廟、凱旋門與遠方的羅馬競技場一次全部入鏡。",
+          "這座文藝復興花園（Orti Farnesiani）是 16 世紀紅衣主教在皇宮廢墟上建的全球最早植物園之一。",
+          "拍完後順指標「Uscita（出口）」下山，可從提圖斯凱旋門旁或帝國廣場大道（Via dei Fori Imperiali）離場！"
+        ],
+        deepStory: "恭喜你順利走完羅馬最精華的千年歷史心臟地帶！從法爾內塞花園觀景台往下望，你剛剛用雙腳走過的每一條石板路與神廟遺址瞬間在眼前拼成完整的立體地圖。\n\n離場方向小提醒：如果接下來要去威尼斯廣場、萬神殿或特雷維許願池，建議走「Via dei Fori Imperiali（帝國廣場大道）」出口出去，一路往西北方向散步就能順路逛過去！",
+        signs: [
+          { it: "Terrazza Belvedere", zh: "全景觀景台（必拍同框大片）" },
+          { it: "Uscita Via dei Fori Imperiali", zh: "往帝國廣場大道出口（順路往威尼斯廣場／萬神殿）" },
+          { it: "Uscita Arco di Tito / Colosseo", zh: "往提圖斯凱旋門／競技場地鐵站出口" }
+        ],
+        warningType: "warn",
+        warning: "🚪 離場確認：刷出出口閘門後聯票即失效，確定所有照片都拍滿意再出園喔！",
+        artworks: [
+          {
+            id: "art-belvedere-view",
+            name: "《法爾內塞觀景台全覽視野》（競技場＋廣場同框）",
+            itName: "Orti Farnesiani / Terrazza Belvedere（帕拉提諾山北緣）",
+            photoUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Orti_Farnesiani.jpg?width=700",
+            photoFallbacks: [
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Forum,_Rome,_Italy_-_April_2007.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Forum_Romanum.jpg?width=700",
+              "https://commons.wikimedia.org/wiki/Special:FilePath/Foro_Romano.jpg?width=700"
+            ],
+            tip: "不用廣角鏡也能把羅馬競技場、提圖斯凱旋門、馬克森提烏斯巴西利卡與農神廟全部收進同一張照片！"
+          }
+        ],
+        speechText: "恭喜你來到整趟旅程視野最無敵的終點站，法爾內塞花園觀景台！站在欄杆前往下望，你剛剛親腳走過的農神廟、灶神廟、元老院與凱旋門，連同遠處壯觀的羅馬競技場，全部完美同框在眼前，把你走過的歷史拼成了一張立體全景圖！在這裡盡情拍完紀念照之後，就可以順著出口指標悠閒下山囉。如果你接下來要去威尼斯廣場、萬神殿或許願池，推薦從帝國廣場大道的出口出去，沿著筆直大道散步過去非常順路。祝福你有一趟輕鬆又精彩的羅馬之旅！"
+      }
+    ];
+
+    /* ============================================================
+       2. Italian -> Chinese Field Sign Dictionary
+       ============================================================ */
+    const SIGNS_DATA = [
+      { id: "sg-1", it: "Ingresso Individuali", zh: "散客預約入口", cat: "main", note: "羅馬競技場西側預約通道，需核對護照／證件與指定時段。" },
+      { id: "sg-2", it: "Uscita", zh: "出口（刷出即無法再進）", cat: "warn", note: "競技場與古羅馬廣場皆為單次進場，走出閘門就不能回頭。" },
+      { id: "sg-3", it: "Arena", zh: "競技場舞台平面", cat: "art", note: "角鬥士視角木板平台（需含 Arena 特別票才可踏上）。" },
+      { id: "sg-4", it: "Ipogeo / Sotterranei", zh: "地下迷宮層", cat: "art", note: "關猛獸與人力升降梯機關的地下層（從 1F/2F 也能俯瞰全貌）。" },
+      { id: "sg-5", it: "Secondo Ordine", zh: "2 樓環形看台層", cat: "main", note: "俯瞰競技場橢圓全景的最佳拍照樓層。" },
+      { id: "sg-6", it: "Tempio di Vesta", zh: "灶神廟（圓形聖火神廟）", cat: "art", note: "圓形白色大理石柱廟，古代由維斯塔貞女 24 小時守護羅馬聖火。" },
+      { id: "sg-7", it: "Casa delle Vestali", zh: "維斯塔貞女之家（無頭貞女像）", cat: "art", note: "灶神廟旁水池庭園，兩側站著多尊沒有頭的維斯塔貞女大理石雕像。" },
+      { id: "sg-8", it: "Curia Julia", zh: "元老院（紅磚議事廳）", cat: "art", note: "保存最完整的方正紅磚建築，古羅馬元老開會辯論的權力核心。" },
+      { id: "sg-9", it: "Via Sacra", zh: "古羅馬聖道", cat: "art", note: "貫穿古羅馬廣場的主幹道石板路，古代凱旋遊行路線。" },
+      { id: "sg-10", it: "Palatino / Monte Palatino", zh: "帕拉提諾山", cat: "main", note: "羅馬建城發源地與皇宮遺址山丘，山頂觀景台必去。" },
+      { id: "sg-11", it: "Terrazza Belvedere", zh: "全景觀景台", cat: "art", note: "帕拉提諾山北側制高點，可拍競技場＋古羅馬廣場同框大片。" },
+      { id: "sg-12", it: "Bagni / Toilette", zh: "洗手間／廁所", cat: "facility", note: "競技場 1F 與 2F、古羅馬廣場入口旁、帕拉提諾山博物館旁皆有免費廁所。" },
+      { id: "sg-13", it: "Fontanella", zh: "免費飲水機", cat: "facility", note: "園區內多處設有羅馬小水柱，水質冰涼甘甜，帶空水瓶即可裝水。" }
+    ];
+
+    /* ============================================================
+       3. Offline Handcrafted SVG Landmark Diagrams (10 Unique Scenes)
+       ============================================================ */
+    function getOfflineSceneSvg(stopId) {
+      const svgs = {
+        1: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="24" y="48" width="432" height="156" rx="12" fill="#e6cfa9" stroke="#8b261d" stroke-width="3"/>
+          <path d="M 65 204 L 65 125 A 35 35 0 0 1 135 125 L 135 204 Z" fill="#2b211b"/>
+          <path d="M 165 204 L 165 125 A 35 35 0 0 1 235 125 L 235 204 Z" fill="#2b211b"/>
+          <path d="M 265 204 L 265 125 A 35 35 0 0 1 335 125 L 335 204 Z" fill="#2b211b"/>
+          <text x="100" y="82" text-anchor="middle" fill="#8b261d" font-size="14" font-weight="900">拱門 I</text>
+          <text x="200" y="82" text-anchor="middle" fill="#8b261d" font-size="14" font-weight="900">拱門 II</text>
+          <text x="300" y="82" text-anchor="middle" fill="#8b261d" font-size="14" font-weight="900">拱門 III</text>
+          <text x="398" y="138" text-anchor="middle" fill="#245c43" font-size="13" font-weight="900">🚻 入口旁</text>
+          <text x="398" y="158" text-anchor="middle" fill="#245c43" font-size="12" font-weight="800">先上廁所</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">01 競技場 1 樓：看拱門羅馬數字編號（5 萬人 15 分鐘散場神設計）</text>
+        </svg>`,
+        2: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f5efe3"/>
+          <ellipse cx="240" cy="145" rx="185" ry="78" fill="#d9b98c" stroke="#8b261d" stroke-width="4"/>
+          <ellipse cx="240" cy="145" rx="115" ry="44" fill="#6e5443" stroke="#fff" stroke-width="2"/>
+          <text x="240" y="149" text-anchor="middle" fill="#ffefd0" font-size="13" font-weight="900">中央地下迷宮全景</text>
+          <text x="240" y="60" text-anchor="middle" fill="#8b261d" font-size="13" font-weight="900">⬆ 2 樓看台：最經典俯拍機位＋遠眺凱旋門</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">02 競技場 2 樓全景看台（座位越低貴族越大・大拇指反轉冷知識）</text>
+        </svg>`,
+        3: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="26" y="54" width="206" height="162" rx="10" fill="#5e4637" stroke="#c48c2c" stroke-width="3"/>
+          <text x="129" y="96" text-anchor="middle" fill="#ffe194" font-size="14" font-weight="900">地下迷宮 Ipogeo</text>
+          <text x="129" y="124" text-anchor="middle" fill="#fff" font-size="12">80 多座人力絞盤升降梯</text>
+          <text x="129" y="148" text-anchor="middle" fill="#f2dec0" font-size="11.5">猛獸與佈景從地板突然升起</text>
+          <rect x="248" y="54" width="206" height="162" rx="10" fill="#e5c697" stroke="#8b261d" stroke-width="3"/>
+          <text x="351" y="96" text-anchor="middle" fill="#8b261d" font-size="14" font-weight="900">木造舞台 Arena</text>
+          <text x="351" y="124" text-anchor="middle" fill="#231c17" font-size="12" font-weight="800">Arena 原意就是「沙子」</text>
+          <text x="351" y="148" text-anchor="middle" fill="#5c5046" font-size="11.5">鋪滿黃沙吸收鮮血</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">03 舞台平面與地下迷宮後台機關</text>
+        </svg>`,
+        4: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#eef4fa"/>
+          <rect x="36" y="64" width="220" height="148" rx="8" fill="#efe1c6" stroke="#8b261d" stroke-width="3"/>
+          <path d="M 60 212 L 60 148 A 20 20 0 0 1 100 148 L 100 212 Z" fill="#4f433b"/>
+          <path d="M 122 212 L 122 132 A 24 24 0 0 1 170 132 L 170 212 Z" fill="#4f433b"/>
+          <path d="M 192 212 L 192 148 A 20 20 0 0 1 232 148 L 232 212 Z" fill="#4f433b"/>
+          <text x="146" y="94" text-anchor="middle" fill="#8b261d" font-size="13" font-weight="900">君士坦丁凱旋門</text>
+          <rect x="278" y="64" width="170" height="148" rx="10" fill="#245c43"/>
+          <text x="363" y="112" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">➡ 往右前 150m</text>
+          <text x="363" y="138" text-anchor="middle" fill="#ffefd0" font-size="12.5" font-weight="800">刷聯票進古羅馬廣場</text>
+          <text x="363" y="164" text-anchor="middle" fill="#d3f3e2" font-size="11.5">💧 旁有免費飲水機</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">04 出競技場正對凱旋門 ➔ 轉往古羅馬廣場入口</text>
+        </svg>`,
+        5: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="145" y="54" width="190" height="145" rx="8" fill="#efe2ca" stroke="#8b261d" stroke-width="3"/>
+          <path d="M 198 199 L 198 118 A 42 42 0 0 1 282 118 L 282 199 Z" fill="#3a2f29"/>
+          <text x="240" y="82" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">提圖斯凱旋門（單拱門）</text>
+          <text x="240" y="148" text-anchor="middle" fill="#ffe194" font-size="11.5" font-weight="800">門洞內側看七燭台浮雕</text>
+          <text x="240" y="224" text-anchor="middle" fill="#231c17" font-size="13" font-weight="900">腳下大石板路＝凱旋遊行聖道（Via Sacra）</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">05 提圖斯凱旋門與凱旋聖道（現存最古老凱旋門）</text>
+        </svg>`,
+        6: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="40" y="58" width="400" height="142" rx="10" fill="#d9b28c" stroke="#8b261d" stroke-width="3"/>
+          <path d="M 65 200 L 65 110 A 48 48 0 0 1 161 110 L 161 200 Z" fill="#5e4434"/>
+          <path d="M 192 200 L 192 110 A 48 48 0 0 1 288 110 L 288 200 Z" fill="#5e4434"/>
+          <path d="M 319 200 L 319 110 A 48 48 0 0 1 415 110 L 415 200 Z" fill="#5e4434"/>
+          <text x="240" y="224" text-anchor="middle" fill="#231c17" font-size="13" font-weight="900">35 公尺高巨型三拱頂（古代高等法院＋聖彼得穹頂力學範本）</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">06 馬克森提烏斯巴西利卡（聖道右手邊最大巨型建築）</text>
+        </svg>`,
+        7: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f5efe3"/>
+          <rect x="14" y="52" width="144" height="84" rx="8" fill="#fff" stroke="#c48c2c" stroke-width="2.5"/>
+          <text x="86" y="78" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">① 灶神廟</text>
+          <text x="86" y="100" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">圓形白柱廟・守護聖火</text>
+          <rect x="168" y="52" width="144" height="84" rx="8" fill="#fff" stroke="#8b261d" stroke-width="2.5"/>
+          <text x="240" y="78" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">② 無頭貞女雕像</text>
+          <text x="240" y="100" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">水池庭園兩側斷頭像</text>
+          <rect x="322" y="52" width="144" height="84" rx="8" fill="#fff" stroke="#234c78" stroke-width="2.5"/>
+          <text x="394" y="78" text-anchor="middle" fill="#234c78" font-size="12.5" font-weight="900">③ 元老院</text>
+          <text x="394" y="100" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">完整紅磚方正議事廳</text>
+          <rect x="64" y="148" width="166" height="78" rx="8" fill="#fff" stroke="#245c43" stroke-width="2.5"/>
+          <text x="147" y="175" text-anchor="middle" fill="#245c43" font-size="12.5" font-weight="900">④ 凱撒神廟祭壇</text>
+          <text x="147" y="198" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">矮屋頂下永遠有鮮花</text>
+          <rect x="250" y="148" width="166" height="78" rx="8" fill="#fff" stroke="#8b261d" stroke-width="2.5"/>
+          <text x="333" y="175" text-anchor="middle" fill="#8b261d" font-size="12.5" font-weight="900">⑤ 農神廟 8 巨柱</text>
+          <text x="333" y="198" text-anchor="middle" fill="#231c17" font-size="11" font-weight="800">古羅馬國家金庫所在</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">07 古羅馬廣場核心五大必看地標（離線方位示意圖）</text>
+        </svg>`,
+        8: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#f7efe3"/>
+          <rect x="44" y="58" width="210" height="150" rx="8" fill="#fff" stroke="#8b261d" stroke-width="3"/>
+          <text x="149" y="96" text-anchor="middle" fill="#8b261d" font-size="13.5" font-weight="900">塞維魯凱旋門</text>
+          <text x="149" y="124" text-anchor="middle" fill="#231c17" font-size="12">看「除憶詛咒」被鑿掉的名字</text>
+          <text x="149" y="148" text-anchor="middle" fill="#5c5046" font-size="11.5">旁有道路零公里起點遺跡</text>
+          <rect x="274" y="58" width="166" height="150" rx="10" fill="#245c43"/>
+          <text x="357" y="106" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">⬆ 接著往山上走</text>
+          <text x="357" y="134" text-anchor="middle" fill="#ffefd0" font-size="13" font-weight="800">Palatino 指標</text>
+          <text x="357" y="160" text-anchor="middle" fill="#d3f3e2" font-size="11.5">走階梯上帕拉提諾山</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#8b261d"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">08 廣場西端塞維魯凱旋門 ➔ 轉上帕拉提諾山</text>
+        </svg>`,
+        9: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#e7f3ec"/>
+          <rect x="44" y="58" width="392" height="150" rx="12" fill="#fff" stroke="#245c43" stroke-width="3"/>
+          <text x="240" y="94" text-anchor="middle" fill="#245c43" font-size="15" font-weight="900">👑 Palatine ➔ Palace（宮殿一詞的源頭）</text>
+          <text x="240" y="126" text-anchor="middle" fill="#231c17" font-size="13" font-weight="800">• 羅馬建城傳說發源地（母狼哺育羅慕路斯）</text>
+          <text x="240" y="152" text-anchor="middle" fill="#231c17" font-size="13" font-weight="800">• 必看 160 公尺下沉式皇家花園（Stadio Palatino）</text>
+          <text x="240" y="180" text-anchor="middle" fill="#5c5046" font-size="12">綠樹遮蔭多、坡度平緩好走</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#245c43"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">09 帕拉提諾山：歷代羅馬皇帝山頂豪宅區</text>
+        </svg>`,
+        10: `<svg viewBox="0 0 480 250" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="250" fill="#eef6fb"/>
+          <rect x="34" y="54" width="412" height="118" rx="10" fill="#f7efe2" stroke="#c48c2c" stroke-width="3"/>
+          <text x="240" y="88" text-anchor="middle" fill="#8b261d" font-size="14.5" font-weight="900">📸 全場最神俯瞰機位（Terrazza Belvedere）</text>
+          <text x="240" y="118" text-anchor="middle" fill="#231c17" font-size="13" font-weight="800">古羅馬廣場 ＋ 提圖斯凱旋門 ＋ 羅馬競技場 一次同框！</text>
+          <text x="240" y="146" text-anchor="middle" fill="#245c43" font-size="12" font-weight="700">拍完順 Uscita 指標下山往帝國廣場大道離場</text>
+          <rect x="14" y="10" width="452" height="26" rx="6" fill="#245c43"/>
+          <text x="240" y="28" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">10 法爾內塞花園觀景台＆最終出口</text>
+        </svg>`
+      };
+      return svgs[stopId] || svgs[1];
+    }
+
+    function getOfflineArtworkSvg(art, stopNum) {
+      const shortTitle = art.name.replace(/（[^）]*）/g, "").replace(/[《》]/g, "").slice(0, 12);
+      return `<svg viewBox="0 0 240 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="180" fill="#f4ebda"/>
+        <rect x="10" y="10" width="220" height="160" rx="8" fill="#fffdf9" stroke="#c48c2c" stroke-width="3"/>
+        <rect x="66" y="28" width="108" height="22" rx="11" fill="#8b261d"/>
+        <text x="120" y="43" text-anchor="middle" fill="#ffefd0" font-size="11" font-weight="800">第 ${stopNum} 站 必看亮點</text>
+        <text x="120" y="92" text-anchor="middle" fill="#231c17" font-size="14" font-weight="900">${shortTitle}</text>
+        <text x="120" y="124" text-anchor="middle" fill="#8b261d" font-size="11" font-weight="700">🏛️ 離線實景辨識卡</text>
+      </svg>`;
+    }
+
+    /* Multi-Fallback Image Loader with 429 retry before offline SVG */
+    function handleImgFallback(imgEl, kind, stopId) {
+      if (!imgEl) return;
+      const retried = imgEl.getAttribute("data-retried") === "1";
+      if (!retried && navigator.onLine !== false) {
+        imgEl.setAttribute("data-retried", "1");
+        const curSrc = imgEl.src;
+        const jitter = 400 + Math.floor(Math.random() * 800);
+        setTimeout(() => {
+          imgEl.src = curSrc;
+        }, jitter);
+        return;
+      }
+
+      let fallbacks = [];
+      try {
+        fallbacks = JSON.parse(imgEl.getAttribute("data-fallbacks") || "[]");
+      } catch (e) {}
+
+      if (fallbacks.length > 0) {
+        const nextUrl = fallbacks.shift();
+        imgEl.setAttribute("data-fallbacks", JSON.stringify(fallbacks));
+        imgEl.setAttribute("data-retried", "0");
+        imgEl.src = nextUrl;
+        return;
+      }
+
+      if (kind === "stop" && stopId) {
+        const stage = document.getElementById(`vstage-${stopId}`);
+        if (stage) stage.classList.add("use-svg");
+        state.visualMode[stopId] = "svg";
+        const box = stage && stage.closest(".visual-box");
+        if (box) {
+          const chips = box.querySelectorAll(".v-chip");
+          if (chips[0]) chips[0].classList.remove("active");
+          if (chips[1]) chips[1].classList.add("active");
+        }
+      } else {
+        const wrap = imgEl.parentElement;
+        if (wrap) wrap.classList.add("use-svg");
+      }
+    }
+    window.handleImgFallback = handleImgFallback;
+
+    /* ============================================================
+       4. State Management
+       ============================================================ */
+    const STORAGE_KEY = "colosseo_concise_guide_2026_v12";
+    let state = {
+      route: "classic",
+      activeStop: 1,
+      activeTab: "guide",
+      checkedArts: {},
+      visitedStops: {},
+      collapsedStops: {},
+      expandedTexts: {},
+      visualMode: {},
+      textScale: 1.05,
+      readingMode: "compact",
+      voiceMode: "ai",
+      speechRate: 1.0,
+      artFilter: "all"
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          state = { ...state, ...JSON.parse(saved) };
+          state.visualMode = {}; // Always retry live photos on reload
+        } else {
+          STOPS_DATA.forEach(s => {
+            state.collapsedStops[s.id] = s.id !== 1;
+            state.expandedTexts[s.id] = false;
+          });
+        }
+      } catch (e) {
+        STOPS_DATA.forEach(s => {
+          state.collapsedStops[s.id] = s.id !== 1;
+        });
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* ============================================================
+       5. Pure-Chinese Dual-Engine Audio Guide
+       ============================================================ */
+    const audioState = {
+      activeKey: null,
+      isPaused: false,
+      title: "",
+      currentText: "",
+      currentSnippet: "",
+      progressPct: 0,
+      currentAudioEl: null,
+      playToken: 0,
+      ttsCache: {},
+      offlineChunks: [],
+      offlineChunkIdx: 0
+    };
+
+    function sanitizePureChineseSpeech(raw) {
+      if (!raw) return "";
+      return raw
+        .replace(/1F/gi, "一樓")
+        .replace(/2F/gi, "二樓")
+        .replace(/[（(][^）)]*[A-Za-zÀ-ÿ][^）)]*[）)]/g, "")
+        .replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’\-–—\s\/\.]*[A-Za-zÀ-ÿ]/g, "")
+        .replace(/\b[A-Za-zÀ-ÿ]\b/g, "")
+        .replace(/[⚠️🚨💡📸🚻📮✨👑⭐⚡★①②③④⑤🚪🎨📷🗺️🔊🎙️📖🪧🧭✅❌⛔⬅➡⬆⬇⛪🎒📍✓○🎫👟💧]/g, "")
+        .replace(/\n+/g, "。")
+        .replace(/[\s]{2,}/g, " ")
+        .replace(/。{2,}/g, "。")
+        .trim();
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binaryString = atob(base64);
+      const bytes = new Uint8Array(binaryString.length);
+      for (let i = 0; i < binaryString.length; i++) bytes[i] = binaryString.charCodeAt(i);
+      return bytes.buffer;
+    }
+
+    function pcmToWav(pcm16, sampleRate) {
+      const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+      const view = new DataView(buffer);
+      const writeStr = (off, s) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + pcm16.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, pcm16.length * 2, true);
+      for (let i = 0, off = 44; i < pcm16.length; i++, off += 2) view.setInt16(off, pcm16[i], true);
+      return new Blob([buffer], { type: "audio/wav" });
+    }
+
+    async function fetchGeminiTtsUrl(pureChineseText) {
+      const cacheKey = pureChineseText.slice(0, 120) + "_" + pureChineseText.length;
+      if (audioState.ttsCache[cacheKey]) return audioState.ttsCache[cacheKey];
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return null;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{
+          parts: [{
+            text: `請用親切、自然、輕鬆好懂的專業導遊口吻，以標準流暢的台灣繁體中文念出以下導覽重點（直接開始唸內容，不要加開場白）：\n${pureChineseText}`
+          }]
+        }],
+        generationConfig: {
+          responseModalities: ["AUDIO"],
+          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Sulafat" } } }
+        },
+        model: "gemini-2.5-flash-preview-tts"
+      };
+
+      try {
+        const controller = new AbortController();
+        const tid = setTimeout(() => controller.abort(), 12000);
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(tid);
+        if (!res.ok) return null;
+        const json = await res.json();
+        const part = json?.candidates?.[0]?.content?.parts?.[0];
+        const data = part?.inlineData?.data;
+        const mime = part?.inlineData?.mimeType || "";
+        if (data && mime.startsWith("audio/")) {
+          const rateMatch = mime.match(/rate=(\d+)/);
+          const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+          const wavBlob = pcmToWav(new Int16Array(base64ToArrayBuffer(data)), sampleRate);
+          const url = URL.createObjectURL(wavBlob);
+          audioState.ttsCache[cacheKey] = url;
+          return url;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function pickBestZhVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const zhTw = voices.filter(v => v.lang && (v.lang.toLowerCase().includes("zh-tw") || v.lang.toLowerCase().includes("zh_tw")));
+      const preferred = ["Natural", "Neural", "Enhanced", "Premium", "HsiaoChen", "YunJhe", "Meijia", "Google"];
+      for (const kw of preferred) {
+        const found = zhTw.find(v => v.name && v.name.includes(kw));
+        if (found) return found;
+      }
+      return zhTw[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh")) || null;
+    }
+
+    function splitNaturalSentences(text) {
+      const parts = text.match(/[^。！？；]+[。！？；]?/g) || [text];
+      return parts.map(s => s.trim()).filter(Boolean);
+    }
+
+    function stopEngines() {
+      audioState.playToken++;
+      if (audioState.currentAudioEl) {
+        try { audioState.currentAudioEl.pause(); audioState.currentAudioEl.src = ""; } catch (e) {}
+        audioState.currentAudioEl = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    async function speakText(key, title, rawText) {
+      if (audioState.activeKey === key && !audioState.isPaused) {
+        stopAudio();
+        return;
+      }
+      const pureText = sanitizePureChineseSpeech(rawText);
+      if (!pureText) return;
+
+      stopEngines();
+      const myToken = audioState.playToken;
+      audioState.activeKey = key;
+      audioState.isPaused = false;
+      audioState.title = title;
+      audioState.currentText = pureText;
+
+      const sentences = splitNaturalSentences(pureText);
+      audioState.currentSnippet = sentences[0] || pureText.slice(0, 38);
+      audioState.progressPct = 5;
+
+      if (state.voiceMode === "ai" && navigator.onLine !== false) {
+        updateAudioUI(true, "✨ 正在準備自然中文語音...");
+        const wavUrl = await fetchGeminiTtsUrl(pureText);
+        if (myToken !== audioState.playToken) return;
+        if (wavUrl) {
+          try {
+            const audio = new Audio(wavUrl);
+            audio.playbackRate = state.speechRate || 1.0;
+            audioState.currentAudioEl = audio;
+            const totalChars = sentences.reduce((sum, s) => sum + s.length, 0) || 1;
+            const sentenceEnds = [];
+            let acc = 0;
+            sentences.forEach(s => { acc += s.length; sentenceEnds.push(acc / totalChars); });
+
+            audio.onplay = () => { if (myToken === audioState.playToken) updateAudioUI(true, "✨ AI 真人感中文導覽播放中"); };
+            audio.ontimeupdate = () => {
+              if (myToken !== audioState.playToken || !audio.duration) return;
+              const ratio = Math.min(1, Math.max(0, audio.currentTime / audio.duration));
+              audioState.progressPct = Math.round(ratio * 100);
+              const idx = sentenceEnds.findIndex(end => ratio <= end);
+              audioState.currentSnippet = sentences[idx === -1 ? sentences.length - 1 : idx] || audioState.currentSnippet;
+              updateLiveReadingBar();
+            };
+            audio.onended = () => {
+              if (myToken !== audioState.playToken) return;
+              audioState.currentAudioEl = null;
+              audioState.activeKey = null;
+              audioState.isPaused = false;
+              audioState.progressPct = 0;
+              audioState.currentSnippet = "";
+              updateAudioUI(false);
+            };
+            audio.onerror = () => { if (myToken === audioState.playToken) startOfflineChunkedSpeech(myToken, pureText); };
+            await audio.play();
+            return;
+          } catch (e) {}
+        }
+      }
+
+      if (myToken === audioState.playToken) {
+        startOfflineChunkedSpeech(myToken, pureText);
+      }
+    }
+
+    function startOfflineChunkedSpeech(myToken, pureText) {
+      if (!("speechSynthesis" in window)) {
+        showToast("目前瀏覽器不支援語音播放功能。");
+        audioState.activeKey = null;
+        updateAudioUI(false);
+        return;
+      }
+      audioState.offlineChunks = splitNaturalSentences(pureText);
+      audioState.offlineChunkIdx = 0;
+      updateAudioUI(true, "📶 離線中文語音導覽播放中");
+
+      const speakNextChunk = () => {
+        if (myToken !== audioState.playToken) return;
+        if (audioState.offlineChunkIdx >= audioState.offlineChunks.length) {
+          audioState.activeKey = null;
+          audioState.isPaused = false;
+          audioState.progressPct = 0;
+          audioState.currentSnippet = "";
+          updateAudioUI(false);
+          return;
+        }
+        const sentence = audioState.offlineChunks[audioState.offlineChunkIdx];
+        audioState.currentSnippet = sentence;
+        audioState.progressPct = Math.round(((audioState.offlineChunkIdx + 1) / audioState.offlineChunks.length) * 100);
+        updateLiveReadingBar();
+
+        const utter = new SpeechSynthesisUtterance(sentence);
+        utter.lang = "zh-TW";
+        utter.rate = Math.max(0.75, Math.min(1.45, (state.speechRate || 1.0) * 0.96));
+        utter.pitch = 1.02;
+        const voice = pickBestZhVoice();
+        if (voice) utter.voice = voice;
+
+        utter.onend = () => {
+          if (myToken !== audioState.playToken) return;
+          audioState.offlineChunkIdx++;
+          setTimeout(speakNextChunk, 200);
+        };
+        utter.onerror = () => {
+          if (myToken !== audioState.playToken) return;
+          audioState.activeKey = null;
+          audioState.isPaused = false;
+          updateAudioUI(false);
+        };
+        window.speechSynthesis.speak(utter);
+      };
+
+      try {
+        window.speechSynthesis.cancel();
+        speakNextChunk();
+      } catch (e) {}
+    }
+
+    function speakStop(event, stopId) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      speakText(`stop-${stop.id}`, `第 ${stop.num} 站 ▸ ${stop.title}`, stop.speechText);
+    }
+
+    function speakSection(event, stopId, sectionType, paraIdx) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      if (sectionType === "glance") {
+        speakText(`glance-${stop.id}`, `第 ${stop.num} 站 ▸ ⚡ 3秒一眼看點`, stop.glancePoints.join("。"));
+      } else if (sectionType === "warn" && stop.warning) {
+        speakText(`warn-${stop.id}`, `第 ${stop.num} 站 ▸ ⚠️ 關鍵提醒`, stop.warning);
+      } else if (sectionType === "signs") {
+        const signText = `第 ${stop.num} 站現場指標中文提醒。` + stop.signs.map((sg, idx) => `第 ${idx + 1} 個指標是，${sg.zh}`).join("。");
+        speakText(`signs-${stop.id}`, `第 ${stop.num} 站 ▸ 🪧 現場指標`, signText);
+      } else if (sectionType === "deep-para") {
+        const paras = stop.deepStory.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+        if (paras[paraIdx]) speakText(`deep-${stop.id}-p${paraIdx}`, `第 ${stop.num} 站 ▸ 補充故事第 ${paraIdx + 1} 段`, paras[paraIdx]);
+      }
+    }
+
+    function speakArtwork(event, stopId, artId) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      const art = stop.artworks.find(a => a.id === artId);
+      if (!art) return;
+      speakText(`art-${art.id}`, `第 ${stop.num} 站 ▸ ${art.name}`, `${art.name}。${art.tip}`);
+    }
+
+    function speakSignRef(event, signId) {
+      if (event) event.stopPropagation();
+      const item = SIGNS_DATA.find(s => s.id === signId);
+      if (!item) return;
+      speakText(`signref-${item.id}`, `指標速查 ▸ ${item.zh}`, `這個牌子的意思是，${item.zh}。${item.note}`);
+    }
+
+    function speakTipCard(event, tipKey, title) {
+      if (event) event.stopPropagation();
+      const block = document.querySelector(`[data-speech-block="${tipKey}"]`);
+      if (!block) return;
+      const texts = Array.from(block.querySelectorAll(".tip-row-text")).map(el => el.innerText.trim());
+      speakText(tipKey, title, texts.join("。"));
+    }
+
+    function speakElementBlock(event, key, title) {
+      if (event) event.stopPropagation();
+      const block = document.querySelector(`[data-speech-block="${key}"]`);
+      if (!block) return;
+      const textEl = block.querySelector(".tip-row-text") || block;
+      speakText(key, title, textEl.innerText);
+    }
+
+    function scrollToActiveSpeechBlock() {
+      if (!audioState.activeKey) return;
+      const candidates = Array.from(document.querySelectorAll(`[data-speech-block="${audioState.activeKey}"]`));
+      const target = candidates.find(el => el.offsetParent !== null) || candidates[0];
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function updateLiveReadingBar() {
+      const snipEl = document.getElementById("audio-snippet");
+      const fillEl = document.getElementById("audio-progress-fill");
+      if (snipEl) snipEl.textContent = audioState.currentSnippet ? `正念到：「${audioState.currentSnippet}」` : "";
+      if (fillEl) fillEl.style.width = `${audioState.progressPct || 0}%`;
+    }
+
+    function syncReadingHighlight() {
+      document.querySelectorAll(".speaking-active").forEach(el => el.classList.remove("speaking-active"));
+      document.querySelectorAll(".now-reading-badge").forEach(el => el.remove());
+      if (!audioState.activeKey) return;
+      document.querySelectorAll(`[data-speech-block="${audioState.activeKey}"]`).forEach(target => {
+        target.classList.add("speaking-active");
+        const badge = document.createElement("div");
+        badge.className = `now-reading-badge ${audioState.isPaused ? "paused" : ""}`;
+        badge.innerHTML = `<span class="reading-eq"><i></i><i></i><i></i></span><span>${audioState.isPaused ? "⏸ 已暫停" : "正在朗讀這一段"}</span>`;
+        if (target.classList.contains("stop-card")) {
+          const host = target.classList.contains("collapsed") ? target.querySelector(".stop-title-block") : target.querySelector(".stop-body");
+          if (host) host.prepend(badge);
+        } else {
+          target.prepend(badge);
+        }
+      });
+    }
+
+    function togglePauseAudio() {
+      if (!audioState.activeKey) return;
+      if (audioState.currentAudioEl) {
+        if (audioState.isPaused) { audioState.currentAudioEl.play(); audioState.isPaused = false; }
+        else { audioState.currentAudioEl.pause(); audioState.isPaused = true; }
+        updateAudioUI(true);
+        return;
+      }
+      if ("speechSynthesis" in window) {
+        if (audioState.isPaused) { window.speechSynthesis.resume(); audioState.isPaused = false; }
+        else { window.speechSynthesis.pause(); audioState.isPaused = true; }
+        updateAudioUI(true);
+      }
+    }
+
+    function stopAudio() {
+      stopEngines();
+      audioState.activeKey = null;
+      audioState.isPaused = false;
+      audioState.progressPct = 0;
+      audioState.currentSnippet = "";
+      updateAudioUI(false);
+    }
+
+    function cycleSpeechRate() {
+      const rates = [0.9, 1.0, 1.15, 1.3];
+      state.speechRate = rates[(rates.indexOf(state.speechRate) + 1) % rates.length];
+      saveState();
+      document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      if (audioState.currentAudioEl) audioState.currentAudioEl.playbackRate = state.speechRate;
+    }
+
+    function setVoiceMode(mode) {
+      state.voiceMode = mode;
+      document.getElementById("voice-ai").classList.toggle("active", mode === "ai");
+      document.getElementById("voice-offline").classList.toggle("active", mode === "offline");
+      saveState();
+      showToast(mode === "ai" ? "✨ 已切為自然中文導覽（沒網自動切換離線）" : "📶 已切為純離線本機語音");
+    }
+
+    function updateAudioUI(isVisible, customStatus) {
+      document.getElementById("audio-bar").classList.toggle("visible", isVisible);
+      document.getElementById("audio-title").textContent = audioState.title || "";
+      document.getElementById("audio-status").textContent = customStatus || (audioState.isPaused ? "⏸ 語音已暫停" : "🔊 純中文自然導覽播放中");
+      document.getElementById("btn-audio-pause").textContent = audioState.isPaused ? "▶ 繼續" : "⏸ 暫停";
+      document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      updateLiveReadingBar();
+
+      document.querySelectorAll("[data-audio-key]").forEach(btn => {
+        const isThis = btn.getAttribute("data-audio-key") === audioState.activeKey;
+        btn.classList.toggle("speaking", isThis);
+        btn.textContent = isThis ? "⏹ 停止" : (btn.getAttribute("data-default-label") || "🔊 聽");
+      });
+      syncReadingHighlight();
+    }
+
+    function escapeAttrJson(arr) {
+      return JSON.stringify(arr || []).replace(/'/g, "&#39;");
+    }
+
+    /* ============================================================
+       6. Render Stop Cards, Gallery, Signs & Interactions
+       ============================================================ */
+    function renderStops() {
+      const container = document.getElementById("panel-guide");
+      container.innerHTML = STOPS_DATA.map(stop => {
+        const inRoute = stop.routes.includes(state.route);
+        const isVisited = !!state.visitedStops[stop.id];
+        const isCollapsed = !!state.collapsedStops[stop.id];
+        const isActive = state.activeStop === stop.id;
+        const isStoryExpanded = state.readingMode === "full" || !!state.expandedTexts[stop.id];
+        const useSvg = state.visualMode[stop.id] === "svg";
+        const isSpeakingStop = audioState.activeKey === `stop-${stop.id}`;
+        const isSpeakingGlance = audioState.activeKey === `glance-${stop.id}`;
+        const isSpeakingWarn = audioState.activeKey === `warn-${stop.id}`;
+        const isSpeakingSigns = audioState.activeKey === `signs-${stop.id}`;
+        const deepParas = stop.deepStory.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+        const nextStop = getNextRouteStop(stop.id);
+
+        return `
+          <article id="stop-card-${stop.id}" data-speech-block="stop-${stop.id}" class="stop-card ${isActive ? "active-card" : ""} ${isVisited ? "visited" : ""} ${isCollapsed ? "collapsed" : ""} ${!inRoute ? "skipped-route" : ""}">
+            <div class="stop-head" onclick="toggleCardCollapse(${stop.id})">
+              <div class="stop-head-left">
+                <div class="stop-num">${isVisited ? "✓" : stop.num}</div>
+                <div class="stop-title-block">
+                  <div class="stop-title">${stop.title}</div>
+                  <div class="stop-it-sub">
+                    <span>🇮🇹 ${stop.it}</span>
+                    <span class="floor-badge">${stop.floor}</span>
+                    ${!inRoute ? `<span class="route-skip-tag">${stop.skipLabel || "目前路線略過"}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="head-right-controls">
+                <button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})">
+                  ${isSpeakingStop ? "⏹ 停止" : "🔊 聽全站"}
+                </button>
+                <div class="toggle-chevron" aria-label="展開或收合">▾</div>
+              </div>
+            </div>
+
+            <div class="stop-body">
+              <!-- 3-Second Glance Bullet Box -->
+              <div class="glance-box" data-speech-block="glance-${stop.id}">
+                <div class="section-head-row">
+                  <div class="info-label">⚡ 3 秒一眼看點（抬頭看實景就夠了）</div>
+                  <button class="btn-art-speak ${isSpeakingGlance ? "speaking" : ""}" data-audio-key="glance-${stop.id}" data-default-label="🔊 聽重點" onclick="speakSection(event, ${stop.id}, 'glance')">
+                    ${isSpeakingGlance ? "⏹ 停止" : "🔊 聽重點"}
+                  </button>
+                </div>
+                <ul class="glance-list">
+                  ${stop.glancePoints.map(pt => `<li>${pt}</li>`).join("")}
+                </ul>
+              </div>
+
+              ${stop.warning ? `
+                <div class="${stop.warningType === "danger" ? "danger-box" : "warn-box"}" data-speech-block="warn-${stop.id}">
+                  <div class="section-head-row">
+                    <strong>${stop.warning}</strong>
+                    <button class="btn-art-speak ${isSpeakingWarn ? "speaking" : ""}" data-audio-key="warn-${stop.id}" data-default-label="🔊 聽" onclick="speakSection(event, ${stop.id}, 'warn')">
+                      ${isSpeakingWarn ? "⏹ 停止" : "🔊 聽"}
+                    </button>
+                  </div>
+                </div>
+              ` : ""}
+
+              <!-- Visual Recognition Photo + Offline SVG -->
+              <div class="visual-box">
+                <div class="visual-topbar">
+                  <span>📷 走對確認圖（點圖可放大）</span>
+                  <div class="visual-toggle-group">
+                    <button class="v-chip ${!useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'photo')">實景照</button>
+                    <button class="v-chip ${useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'svg')">離線簡圖</button>
+                  </div>
+                </div>
+                <div class="visual-stage ${useSvg ? "use-svg" : ""}" id="vstage-${stop.id}" onclick="openLightbox(${stop.id})">
+                  <img src="${stop.photoUrl}" data-fallbacks='${escapeAttrJson(stop.photoFallbacks)}' alt="${stop.title}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'stop', ${stop.id})" />
+                  <div class="visual-svg-fallback">${getOfflineSceneSvg(stop.id)}</div>
+                </div>
+                <div class="visual-caption">
+                  <div>${stop.photoCaption}</div>
+                </div>
+              </div>
+
+              <!-- Italian Signs -->
+              <div class="info-box" data-speech-block="signs-${stop.id}">
+                <div class="section-head-row">
+                  <div class="info-label">🪧 現場抬頭指標（義 ➔ 中）</div>
+                  <button class="btn-art-speak ${isSpeakingSigns ? "speaking" : ""}" data-audio-key="signs-${stop.id}" data-default-label="🔊 聽指標" onclick="speakSection(event, ${stop.id}, 'signs')">
+                    ${isSpeakingSigns ? "⏹ 停止" : "🔊 聽指標"}
+                  </button>
+                </div>
+                <div class="sign-chips">
+                  ${stop.signs.map(sg => `
+                    <span class="sign-chip">
+                      <span class="sign-it">${sg.it}</span>
+                      <span class="sign-zh">➔ ${sg.zh}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Must-See Landmarks Checklist + Horizontal Quick Strip -->
+              ${stop.artworks.length > 0 ? `
+                <div>
+                  <div class="art-section-title">
+                    <span>🏛️ 本站必看亮點</span>
+                    <span style="font-size:11.5px;color:var(--ink-muted);">共 ${stop.artworks.length} 項</span>
+                  </div>
+                  ${stop.artworks.length > 1 ? `
+                    <div class="art-strip-wrap">
+                      <div class="art-strip-track">
+                        ${stop.artworks.map(art => `
+                          <div class="art-strip-thumb" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)" title="${art.name}">
+                            <div class="art-strip-img-box">
+                              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                              <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+                            </div>
+                            <div class="art-strip-label">${art.name.replace(/（[^）]*）/g, "").replace(/[《》]/g, "")}</div>
+                          </div>
+                        `).join("")}
+                      </div>
+                    </div>
+                  ` : ""}
+                  <div class="art-list">
+                    ${stop.artworks.map(art => {
+                      const isChecked = !!state.checkedArts[art.id];
+                      const isArtSpeak = audioState.activeKey === `art-${art.id}`;
+                      return `
+                        <div class="art-item ${isChecked ? "checked" : ""}" data-speech-block="art-${art.id}">
+                          <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" aria-label="標記已看 ${art.name}" />
+                          <div class="art-thumb-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false)">
+                            <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+                            <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+                            <span class="art-zoom-badge">🔍 放大</span>
+                          </div>
+                          <div class="art-content">
+                            <div class="art-top">
+                              <div class="art-name">${art.name}</div>
+                              <button class="btn-art-speak ${isArtSpeak ? "speaking" : ""}" data-audio-key="art-${art.id}" data-default-label="🔊 聽" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                                ${isArtSpeak ? "⏹ 停止" : "🔊 聽"}
+                              </button>
+                            </div>
+                            <div class="art-meta">🇮🇹 ${art.itName}</div>
+                            <div class="art-tip">${art.tip}</div>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              <!-- Optional Collapsed Background -->
+              <div class="deep-story-box">
+                <div class="deep-story-head">
+                  <div class="info-label" style="margin:0;">📖 進階小故事</div>
+                  ${state.readingMode !== "full" ? `
+                    <button class="btn-expand-text" style="margin-top:0;" onclick="toggleDeepText(${stop.id})">
+                      ${isStoryExpanded ? "▲ 收合故事" : `▼ 展開 (${deepParas.length} 短段)`}
+                    </button>
+                  ` : ""}
+                </div>
+                ${isStoryExpanded ? `
+                  <div>
+                    ${deepParas.map((para, pIdx) => {
+                      const pKey = `deep-${stop.id}-p${pIdx}`;
+                      const isSpeakingPara = audioState.activeKey === pKey;
+                      return `
+                        <div class="story-para" data-speech-block="${pKey}">
+                          <div class="story-para-head">
+                            <span>第 ${pIdx + 1} 段</span>
+                            <button class="btn-art-speak ${isSpeakingPara ? "speaking" : ""}" data-audio-key="${pKey}" data-default-label="🔊 聽這段" onclick="speakSection(event, ${stop.id}, 'deep-para', ${pIdx})">
+                              ${isSpeakingPara ? "⏹ 停止" : "🔊 聽這段"}
+                            </button>
+                          </div>
+                          <div>${para}</div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <!-- Footer -->
+              <div class="stop-footer">
+                <button class="btn-visited ${isVisited ? "done" : ""}" onclick="toggleVisited(${stop.id})">
+                  ${isVisited ? "✓ 已走完本站" : "○ 標記已走過"}
+                </button>
+                ${nextStop ? `
+                  <button class="btn-next-stop" onclick="selectStop(${nextStop.id})">
+                    下一站：${nextStop.num}. ${nextStop.title.slice(0, 11)} ➔
+                  </button>
+                ` : `<span style="font-size:12.5px;font-weight:800;color:var(--forest);">🎉 已抵達最終觀景台與出口！</span>`}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateProgressStats();
+      updateMapVisuals();
+      syncReadingHighlight();
+    }
+
+    function setVisualMode(stopId, mode) {
+      state.visualMode[stopId] = mode;
+      saveState();
+      renderStops();
+    }
+
+    /* ============================================================
+       Lightbox (Uses Currently Resolved Img Src if Available)
+       ============================================================ */
+    const lightboxState = { slides: [], index: 0, touchStartX: 0 };
+
+    function openLightboxWithSlides(slides, startIdx) {
+      if (!slides || !slides.length) return;
+      lightboxState.slides = slides;
+      lightboxState.index = Math.max(0, Math.min(startIdx || 0, slides.length - 1));
+      renderLightboxSlide();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function renderLightboxSlide() {
+      const slides = lightboxState.slides;
+      const cur = slides[lightboxState.index];
+      const total = slides.length;
+      document.getElementById("lightbox-counter").textContent = `${lightboxState.index + 1} / ${total}`;
+      document.getElementById("lightbox-title").textContent = cur.title;
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.setAttribute("data-fallbacks", JSON.stringify(cur.fallbacks || []));
+      imgEl.src = cur.url;
+      document.getElementById("lightbox-caption").textContent = cur.caption || "";
+      document.getElementById("lightbox-prev").classList.toggle("hidden-nav", total <= 1);
+      document.getElementById("lightbox-next").classList.toggle("hidden-nav", total <= 1);
+
+      const stripEl = document.getElementById("lightbox-filmstrip");
+      if (total > 1) {
+        stripEl.classList.remove("hidden-strip");
+        stripEl.innerHTML = slides.map((s, idx) => `
+          <button class="film-thumb ${idx === lightboxState.index ? "active" : ""}" onclick="jumpLightboxSlide(${idx})">
+            <img src="${s.url}" alt="${s.title}" loading="eager" referrerpolicy="no-referrer" />
+          </button>
+        `).join("");
+      } else {
+        stripEl.classList.add("hidden-strip");
+      }
+    }
+
+    function stepLightbox(delta) {
+      const total = lightboxState.slides.length;
+      if (total <= 1) return;
+      lightboxState.index = (lightboxState.index + delta + total) % total;
+      renderLightboxSlide();
+    }
+
+    function jumpLightboxSlide(idx) {
+      lightboxState.index = idx;
+      renderLightboxSlide();
+    }
+
+    function openLightbox(stopId) {
+      if (state.visualMode[stopId] === "svg") return;
+      const slides = STOPS_DATA.map(s => {
+        const renderedImg = document.querySelector(`#vstage-${s.id} img`);
+        return {
+          url: (renderedImg && renderedImg.currentSrc) ? renderedImg.currentSrc : s.photoUrl,
+          fallbacks: s.photoFallbacks || [],
+          title: `${s.num}. ${s.title}`,
+          caption: s.photoCaption
+        };
+      });
+      const idx = STOPS_DATA.findIndex(s => s.id === stopId);
+      openLightboxWithSlides(slides, idx >= 0 ? idx : 0);
+    }
+
+    function openArtworkLightbox(event, stopId, artId, useAll) {
+      if (event) event.stopPropagation();
+      const slides = [];
+      (useAll ? STOPS_DATA : STOPS_DATA.filter(s => s.id === stopId)).forEach(st => {
+        st.artworks.forEach(a => {
+          const domImg = document.querySelector(`[data-speech-block="art-${a.id}"] img`);
+          slides.push({
+            url: (domImg && domImg.currentSrc) ? domImg.currentSrc : a.photoUrl,
+            fallbacks: a.photoFallbacks || [],
+            title: `${a.name}（第 ${st.num} 站）`,
+            caption: `${a.name}（${a.itName}）— ${a.tip}`,
+            artId: a.id
+          });
+        });
+      });
+      const idx = slides.findIndex(s => s.artId === artId);
+      openLightboxWithSlides(slides, idx >= 0 ? idx : 0);
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    (function setupSwipe() {
+      const stage = document.getElementById("lightbox-stage");
+      if (!stage) return;
+      stage.addEventListener("touchstart", e => { if (e.touches.length === 1) lightboxState.touchStartX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", e => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - lightboxState.touchStartX;
+        if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+
+    function toggleCardCollapse(stopId) {
+      state.activeStop = stopId;
+      state.collapsedStops[stopId] = !state.collapsedStops[stopId];
+      saveState();
+      renderStops();
+    }
+
+    function toggleDeepText(stopId) {
+      state.expandedTexts[stopId] = !state.expandedTexts[stopId];
+      saveState();
+      renderStops();
+    }
+
+    function toggleArtwork(artId) {
+      state.checkedArts[artId] = !state.checkedArts[artId];
+      saveState();
+      renderStops();
+      renderArtworkGallery();
+    }
+
+    function toggleVisited(stopId) {
+      state.visitedStops[stopId] = !state.visitedStops[stopId];
+      saveState();
+      renderStops();
+    }
+
+    function getNextRouteStop(currentId) {
+      const idx = STOPS_DATA.findIndex(s => s.id === currentId);
+      for (let i = idx + 1; i < STOPS_DATA.length; i++) {
+        if (STOPS_DATA[i].routes.includes(state.route)) return STOPS_DATA[i];
+      }
+      return null;
+    }
+
+    function selectStop(stopId) {
+      state.activeStop = stopId;
+      switchTab("guide");
+      if (state.readingMode === "compact") {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = s.id !== stopId; });
+      } else {
+        state.collapsedStops[stopId] = false;
+      }
+      saveState();
+      renderStops();
+      const el = document.getElementById(`stop-card-${stopId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setRoute(routeKey) {
+      state.route = routeKey;
+      document.querySelectorAll(".route-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-route") === routeKey);
+      });
+      saveState();
+      renderStops();
+      const names = { full: "完整深度版（全 10 站）", classic: "精華順路版（8 站）", fast: "省腳力重點版（5 站）" };
+      showToast(`已切換為：${names[routeKey]}`);
+    }
+
+    function setTextScale(scale) {
+      state.textScale = scale;
+      document.documentElement.style.setProperty("--text-scale", String(scale));
+      document.querySelectorAll("[data-scale]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-scale")) === scale);
+      });
+      saveState();
+    }
+
+    function setReadingMode(mode) {
+      state.readingMode = mode;
+      document.getElementById("mode-compact").classList.toggle("active", mode === "compact");
+      document.getElementById("mode-full").classList.toggle("active", mode === "full");
+      if (mode === "full") {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = false; state.expandedTexts[s.id] = true; });
+      } else {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = s.id !== state.activeStop; state.expandedTexts[s.id] = false; });
+      }
+      saveState();
+      renderStops();
+    }
+
+    function switchTab(tabName) {
+      const validTabs = ["guide", "artworks", "signs"];
+      const targetTab = validTabs.includes(tabName) ? tabName : "guide";
+      state.activeTab = targetTab;
+      saveState();
+      validTabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) btn.classList.toggle("active", t === targetTab);
+        if (panel) panel.classList.toggle("panel-hidden", t !== targetTab);
+      });
+      syncReadingHighlight();
+    }
+
+    function setArtFilter(filter) {
+      state.artFilter = filter;
+      ["all", "empire", "todo", "done"].forEach(f => {
+        const el = document.getElementById(`art-filter-${f}`);
+        if (el) el.classList.toggle("active", f === filter);
+      });
+      saveState();
+      renderArtworkGallery();
+    }
+
+    function renderArtworkGallery() {
+      const grid = document.getElementById("art-gallery-grid");
+      if (!grid) return;
+      const q = (document.getElementById("art-search")?.value || "").trim().toLowerCase();
+      const allArtworks = [];
+      STOPS_DATA.forEach(stop => stop.artworks.forEach(art => allArtworks.push({ stop, art })));
+
+      const empireCount = allArtworks.filter(({ art }) => !!art.empireCore).length;
+      const doneCount = allArtworks.filter(({ art }) => !!state.checkedArts[art.id]).length;
+      document.getElementById("art-filter-all").textContent = `全部 (${allArtworks.length})`;
+      document.getElementById("art-filter-empire").textContent = `🏛️ 帝國運作核心 (${empireCount})`;
+      document.getElementById("art-filter-todo").textContent = `⬜ 未看 (${allArtworks.length - doneCount})`;
+      document.getElementById("art-filter-done").textContent = `✅ 已看 (${doneCount})`;
+
+      const filtered = allArtworks.filter(({ stop, art }) => {
+        const isChecked = !!state.checkedArts[art.id];
+        if (state.artFilter === "empire" && !art.empireCore) return false;
+        if (state.artFilter === "todo" && isChecked) return false;
+        if (state.artFilter === "done" && !isChecked) return false;
+        if (!q) return true;
+        return art.name.toLowerCase().includes(q) || art.itName.toLowerCase().includes(q) || art.tip.toLowerCase().includes(q);
+      });
+
+      grid.innerHTML = filtered.map(({ stop, art }) => {
+        const isChecked = !!state.checkedArts[art.id];
+        const key = `art-${art.id}`;
+        const isSpeaking = audioState.activeKey === key;
+        return `
+          <article class="gallery-card ${isChecked ? "checked" : ""}" data-speech-block="${key}">
+            <div class="gallery-img-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', true)">
+              <img src="${art.photoUrl}" data-fallbacks='${escapeAttrJson(art.photoFallbacks)}' alt="${art.name}" loading="eager" referrerpolicy="no-referrer" onerror="handleImgFallback(this, 'art')" />
+              <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+              <span class="gallery-stop-pill">第 ${stop.num} 站</span>
+              <span class="art-zoom-badge">🔍 放大</span>
+            </div>
+            <div class="gallery-card-body">
+              <div class="gallery-card-head">
+                <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" />
+                <div style="min-width:0;flex:1;">
+                  <div class="art-name">${art.name}</div>
+                  <div class="art-meta">🇮🇹 ${art.itName}</div>
+                </div>
+              </div>
+              <div class="art-tip">${art.tip}</div>
+              <div class="gallery-card-footer">
+                <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽重點" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                  ${isSpeaking ? "⏹ 停止" : "🔊 聽重點"}
+                </button>
+                <button class="btn-jump-stop" onclick="selectStop(${stop.id})">📍 第 ${stop.num} 站 ➔</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      syncReadingHighlight();
+    }
+
+    function updateMapVisuals() {
+      document.querySelectorAll(".map-node").forEach(node => {
+        const sid = Number(node.getAttribute("data-stop"));
+        const stopObj = STOPS_DATA.find(s => s.id === sid);
+        const inRoute = stopObj && stopObj.routes.includes(state.route);
+        node.classList.toggle("active-node", sid === state.activeStop);
+        node.classList.toggle("visited-node", !!state.visitedStops[sid]);
+        node.classList.toggle("inactive-route", !inRoute);
+      });
+      const jump = document.getElementById("quick-jump");
+      if (jump) jump.value = String(state.activeStop);
+    }
+
+    function updateProgressStats() {
+      const totalArts = STOPS_DATA.reduce((sum, s) => sum + s.artworks.length, 0);
+      const checkedCount = Object.values(state.checkedArts).filter(Boolean).length;
+      const visitedCount = Object.values(state.visitedStops).filter(Boolean).length;
+      document.getElementById("progress-badge").textContent = `🏛️ 必看亮點打卡：${checkedCount} / ${totalArts}`;
+      document.getElementById("visited-badge").textContent = `📍 已走完站點：${visitedCount} / ${STOPS_DATA.length}`;
+    }
+
+    function renderSigns() {
+      const q = (document.getElementById("sign-search")?.value || "").trim().toLowerCase();
+      const filtered = SIGNS_DATA.filter(item => !q || item.it.toLowerCase().includes(q) || item.zh.includes(q) || item.note.includes(q));
+      document.getElementById("sign-grid").innerHTML = filtered.map(item => {
+        const key = `signref-${item.id}`;
+        const isSpeaking = audioState.activeKey === key;
+        return `
+          <div class="sign-ref-card cat-${item.cat}" data-speech-block="${key}">
+            <div class="sign-ref-top">
+              <div class="sign-ref-it">${item.it}</div>
+              <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽" onclick="speakSignRef(event, '${item.id}')">
+                ${isSpeaking ? "⏹ 停止" : "🔊 聽"}
+              </button>
+            </div>
+            <div class="sign-ref-zh">➔ ${item.zh}</div>
+            <div class="sign-ref-note">${item.note}</div>
+          </div>
+        `;
+      }).join("");
+      syncReadingHighlight();
+    }
+
+    let resetArmed = false;
+    let resetTimer = null;
+    function confirmResetProgress() {
+      const btn = document.getElementById("btn-reset");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "⚠️ 再點一次確認清空";
+        showToast("請在 4 秒內再點一次以清空打勾紀錄");
+        resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "↺ 重設打勾"; }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "↺ 重設打勾";
+      state.checkedArts = {};
+      state.visitedStops = {};
+      saveState();
+      renderStops();
+      renderArtworkGallery();
+      showToast("已清空打勾進度！");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+        /* ============================================================
+       One-Click Offline HTML Bundler (Embeds Loaded Images as Data URLs)
+       ============================================================ */
+    async function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function imageElementToDataUrl(imgEl) {
+      if (!imgEl || !imgEl.currentSrc || imgEl.currentSrc.startsWith("data:")) {
+        return imgEl && imgEl.currentSrc ? imgEl.currentSrc : "";
+      }
+      try {
+        const res = await fetch(imgEl.currentSrc, { mode: "cors" });
+        if (res.ok) {
+          const blob = await res.blob();
+          if (blob && blob.type.startsWith("image/")) {
+            return await blobToDataUrl(blob);
+          }
+        }
+      } catch (e) {}
+      try {
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          const canvas = document.createElement("canvas");
+          const maxW = 900;
+          const scale = imgEl.naturalWidth > maxW ? maxW / imgEl.naturalWidth : 1;
+          canvas.width = Math.round(imgEl.naturalWidth * scale);
+          canvas.height = Math.round(imgEl.naturalHeight * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(imgEl, 0, 0, canvas.width, canvas.height);
+          return canvas.toDataURL("image/jpeg", 0.82);
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    async function downloadEmbeddedOfflineHtml() {
+      const btn = document.getElementById("btn-bundle-offline");
+      if (btn && btn.disabled) return;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ 正在打包實景圖...";
+      }
+      showToast("正在將目前載入的實景圖轉為離線內嵌格式，請稍候...");
+
+      try {
+        const allImgs = Array.from(document.querySelectorAll("img"));
+        const srcToDataUrl = {};
+
+        for (const img of allImgs) {
+          const rawSrc = img.getAttribute("src") || "";
+          if (!rawSrc || rawSrc.startsWith("data:")) continue;
+          if (!srcToDataUrl[rawSrc]) {
+            const dataUrl = await imageElementToDataUrl(img);
+            if (dataUrl && dataUrl.startsWith("data:image/")) {
+              srcToDataUrl[rawSrc] = dataUrl;
+            }
+          }
+        }
+
+        const clonedStops = JSON.parse(JSON.stringify(STOPS_DATA));
+        let embeddedCount = 0;
+
+        clonedStops.forEach(stop => {
+          if (srcToDataUrl[stop.photoUrl]) {
+            stop.photoUrl = srcToDataUrl[stop.photoUrl];
+            stop.photoFallbacks = [];
+            embeddedCount++;
+          }
+          (stop.artworks || []).forEach(art => {
+            if (srcToDataUrl[art.photoUrl]) {
+              art.photoUrl = srcToDataUrl[art.photoUrl];
+              art.photoFallbacks = [];
+              embeddedCount++;
+            }
+          });
+        });
+
+        let fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const stopsMarkerStart = fullHtml.indexOf("const STOPS_DATA = [");
+        const stopsMarkerEnd = fullHtml.indexOf("/* ============================================================\n       2. Italian -> Chinese Field Sign Dictionary");
+        if (stopsMarkerStart !== -1 && stopsMarkerEnd !== -1) {
+          fullHtml =
+            fullHtml.slice(0, stopsMarkerStart) +
+            "const STOPS_DATA = " +
+            JSON.stringify(clonedStops) +
+            ";\n\n    " +
+            fullHtml.slice(stopsMarkerEnd);
+        }
+
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "羅馬競技場與古羅馬廣場_完全離線版.html";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+        showToast(`✅ 已打包 ${embeddedCount} 張實景圖並下載離線單檔！`);
+      } catch (e) {
+        showToast("打包時遇到部分圖片限制，已盡量保留可用實景。");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "📥 下載完全離線單檔（含實景圖）";
+        }
+      }
+    }
+
+    window.onload = function () {
+      loadState();
+      setTextScale(state.textScale || 1.05);
+      document.getElementById("mode-compact").classList.toggle("active", state.readingMode === "compact");
+      document.getElementById("mode-full").classList.toggle("active", state.readingMode === "full");
+
+      document.querySelectorAll(".route-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-route") === state.route);
+      });
+      renderSigns();
+      renderStops();
+      renderArtworkGallery();
+      setArtFilter(state.artFilter || "all");
+      switchTab(state.activeTab || "guide");
+    };
+  </script>
+</body>
+</html>
