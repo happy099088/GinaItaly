@@ -2002,6 +2002,28 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   .art-meta { font-size: calc(12.5px * var(--text-scale)); }
   .art-tip { font-size: calc(14px * var(--text-scale)); }
 
+  /* Name gets the full line; its speak button sits under it (as on the Vatican page) */
+  .art-content .art-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .art-strip-label { font-size: 12px; }
+  .art-section-title span[style],
+  .art-subthumbs-label,
+  .story-para-head span { font-size: 12.5px !important; }
+  .art-zoom-badge,
+  .gallery-stop-pill { font-size: 12px; }
+
+  /* Photo / offline-drawing switch */
+  .v-chip { min-height: 32px; padding: 4px 10px; font-size: 13px; border-radius: 8px; }
+  .visual-topbar { flex-wrap: wrap; gap: 6px; }
+
+  /* Mark visited: a proper button next to "next stop" */
+  .btn-visited { width: 100%; min-height: 44px; font-size: 14.5px; border-radius: 11px; }
+
+  /* Gallery tab: filters, checkboxes, jump buttons */
+  .gallery-filter-bar .tool-chip { min-height: 38px; padding: 6px 12px; font-size: 13.5px; }
+  .search-input { min-height: 44px; font-size: 16px; }
+  .art-checkbox { width: 24px; height: 24px; }
+  .btn-jump-stop { min-height: 38px; padding: 6px 12px; font-size: 13.5px; }
+
   /* Signs */
   .sign-chip { max-width: 100%; }
 
@@ -3624,7 +3646,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 </button>
                 ${nextStop ? `
                   <button class="btn-next-stop" onclick="selectStop(${nextStop.id})">
-                    下一站：${nextStop.num}. ${nextStop.title.slice(0, 11)} ➔
+                    下一站：${nextStop.num}. ${nextStop.title.length > 11 ? nextStop.title.slice(0, 11) + "…" : nextStop.title} ➔
                   </button>
                 ` : `<span style="font-size:12.5px;font-weight:800;color:var(--forest);">🎉 已抵達最終觀景台與出口！</span>`}
               </div>
