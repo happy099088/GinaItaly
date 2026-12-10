@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>梵諦岡博物館2026</title>
+  <title>梵諦岡博物館</title>
   <style>
     /* ============================================================
        Design Tokens & Vatican Parchment Aesthetic
@@ -352,13 +352,13 @@
     }
 
     .map-node.active-node circle.node-dot {
-      fill: #c28e2e !important;
-      stroke: #4b0f16 !important;
-      stroke-width: 3.5 !important;
+      stroke: #f6d58b !important;
+      stroke-width: 4 !important;
+      filter: drop-shadow(0 0 4px rgba(124, 28, 38, 0.45));
     }
 
     .map-node.visited-node circle.node-dot {
-      fill: #245c43;
+      fill: #245c43 !important;
     }
 
     .map-legend {
@@ -732,6 +732,25 @@
       border-radius: 12px;
       padding: 11px 13px;
       font-size: calc(14px * var(--text-scale));
+    }
+
+    .scene-list {
+      margin: 6px 0 0 0;
+      padding-left: 20px;
+    }
+
+    .scene-list li {
+      margin-bottom: 4px;
+    }
+
+    .scene-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .scene-block + .scene-block {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed #e3d6c2;
     }
 
     .info-label {
@@ -1262,6 +1281,10 @@
       color: var(--ink);
       margin-top: 5px;
       line-height: 1.6;
+    }
+
+    .art-tip-para + .art-tip-para {
+      margin-top: 6px;
     }
 
     .btn-art-speak {
@@ -1823,21 +1846,6 @@
       display: none;
     }
 
-    .lightbox-swipe-hint {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(18, 12, 10, 0.75);
-      color: #f8dfa3;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
     .lightbox-caption {
       padding: 10px 14px;
       background: #231a16;
@@ -2324,11 +2332,11 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   }
   .audio-controls {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
   }
-  .a-btn { min-height: 40px; font-size: 13.5px; padding: 6px 4px; white-space: nowrap; }
+  .a-btn { flex: 1 1 0; min-width: 0; min-height: 40px; font-size: 12.5px; padding: 6px 4px; white-space: nowrap; }
 
   /* Lightbox close button easy to hit */
   .lightbox-close { min-height: 40px; padding: 6px 14px; font-size: 14px; }
@@ -2354,7 +2362,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       <p>實景與名作圖鑑導覽地圖</p>
       <div class="hero-actions">
         <span class="hero-stat" id="visited-badge">📍 已走完站點：0 / 12</span>
-        <span class="hero-stat" id="progress-badge">🎨 名作打卡進度：0 / 20</span>
+        <span class="hero-stat" id="progress-badge">🎨 名作打卡進度：0 / 41</span>
         <button class="btn-hero" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
         <button class="btn-hero-ghost" id="btn-reset" onclick="confirmResetProgress()">↺ 重設打勾進度</button>
       </div>
@@ -2377,7 +2385,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       <div class="toolbar-group">
         <span>📖 展開模式：</span>
         <button class="tool-chip active" id="mode-compact" onclick="setReadingMode('compact')">精簡折疊</button>
-        <button class="tool-chip" id="mode-full" onclick="setReadingMode('full')">全部攤開細讀</button>
+        <button class="tool-chip" id="mode-full" onclick="setReadingMode('full')">全部展開</button>
       </div>
 
       <div class="toolbar-group">
@@ -2388,16 +2396,16 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     <!-- 3 Route Plans -->
     <section class="route-selector" aria-label="參觀路線切換">
       <button class="route-btn active" data-route="full" onclick="setRoute('full')">
-        <div class="route-title"><span>👑 完整經典（含繪畫館）</span><span class="route-time">約 3.5～4.5 小時</span></div>
-        <div class="route-desc">達文西、卡拉瓦喬、勞孔、地圖廊、雅典學院、西斯汀一次全收齊！</div>
+        <div class="route-title"><span>👑 完整經典路線</span><span class="route-time">約 3.5～4.5 小時</span></div>
+        <div class="route-desc">含繪畫館，全區必看一次收齊</div>
       </button>
       <button class="route-btn" data-route="classic" onclick="setRoute('classic')">
         <div class="route-title"><span>⭐ 標準精華路線</span><span class="route-time">約 2.5～3 小時</span></div>
-        <div class="route-desc">略過繪畫館支線，從松果中庭主軸一路爽看勞孔、地圖廊、拉斐爾與西斯汀。</div>
+        <div class="route-desc">略過繪畫館</div>
       </button>
       <button class="route-btn" data-route="fast" onclick="setRoute('fast')">
-        <div class="route-title"><span>⚡ 趕時間直奔西斯汀</span><span class="route-time">約 1.5～2 小時</span></div>
-        <div class="route-desc">走快速捷徑直衝西斯汀禮拜堂（⚠️ 會跳過拉斐爾畫室《雅典學院》）。</div>
+        <div class="route-title"><span>⚡ 節省時間路線</span><span class="route-time">約 1.5～2 小時</span></div>
+        <div class="route-desc">會跳過拉斐爾畫室《雅典學院》</div>
       </button>
     </section>
 
@@ -2411,125 +2419,146 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         </div>
 
         <select id="quick-jump" class="quick-jump" onchange="selectStop(Number(this.value))" aria-label="快速跳轉站點">
-          <option value="1">01. 北側城牆入口、安檢與售票大廳</option>
-          <option value="2">02. 梵諦岡繪畫館（達文西／卡拉瓦喬）</option>
-          <option value="3">03. 松果中庭（金色大球）</option>
-          <option value="4">04. 奇亞拉蒙蒂純白雕像長廊（海力克斯與無花果葉）</option>
-          <option value="5">05. 庇奧雕塑館（八角庭院／繆斯廳／圓形大廳／希臘十字廳）</option>
-          <option value="6">06. 二樓三連長廊（燭台➔掛毯➔地圖廊）</option>
-          <option value="7">07. ⚠️ 關鍵單行道岔路：索比斯基廳</option>
-          <option value="8">08. 拉斐爾畫室（《雅典學院》）</option>
-          <option value="9">09. 波吉亞公寓與現代館（隱藏梵谷）</option>
-          <option value="10">10. 終極高潮：西斯汀禮拜堂</option>
-          <option value="11">11. 圖書館折返長廊、書店與郵局</option>
-          <option value="12">12. 雙螺旋樓梯出口 ＆ 往聖彼得廣場</option>
+          <option value="1">01. 入口、安檢與售票大廳</option>
+          <option value="2">02. 繪畫館</option>
+          <option value="3">03. 松果中庭</option>
+          <option value="4">04. 白雕像長廊</option>
+          <option value="5">05. 庇奧雕塑館</option>
+          <option value="6">06. 燭台廊、掛毯廊和地圖長廊</option>
+          <option value="7">07. 索比斯基廳岔路</option>
+          <option value="8">08. 拉斐爾畫室</option>
+          <option value="9">09. 波吉亞公寓與現代館</option>
+          <option value="10">10. 西斯汀禮拜堂</option>
+          <option value="11">11. 折返長廊、書店與郵局</option>
+          <option value="12">12. 雙螺旋樓梯出口</option>
         </select>
 
         <div class="svg-map-wrap">
-          <svg viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="梵諦岡博物館分樓層動線圖">
+          <svg viewBox="0 0 360 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="梵諦岡博物館分樓層動線圖">
+            <defs>
+              <marker id="arr-main" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c1c26"/>
+              </marker>
+              <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#c53030"/>
+              </marker>
+            </defs>
+
             <!-- Floor Zones -->
-            <rect x="8" y="8" width="344" height="170" rx="12" fill="#efe6d6" stroke="#d5c2a3" stroke-width="1.5"/>
-            <text x="18" y="27" fill="#7c1c26" font-size="11.5" font-weight="900">1 樓入口與戶外中庭（Piano Terra）</text>
+            <rect x="8" y="8" width="344" height="164" rx="12" fill="#efe6d6" stroke="#d5c2a3" stroke-width="1.5"/>
+            <text x="18" y="27" fill="#7c1c26" font-size="11.5" font-weight="900">1 樓入口、中庭與雕塑館（Piano Terra）</text>
 
-            <rect x="8" y="188" width="344" height="162" rx="12" fill="#e8f0f8" stroke="#b8cde0" stroke-width="1.5"/>
-            <text x="18" y="207" fill="#234c78" font-size="11.5" font-weight="900">2 樓黃金三連長廊與拉斐爾畫室（Piano Superiore）</text>
+            <rect x="8" y="182" width="344" height="176" rx="12" fill="#e8f0f8" stroke="#b8cde0" stroke-width="1.5"/>
+            <text x="18" y="201" fill="#234c78" font-size="11.5" font-weight="900">2 樓長廊、拉斐爾畫室與波吉亞區（Piano Superiore）</text>
 
-            <rect x="8" y="360" width="344" height="172" rx="12" fill="#f7e8e8" stroke="#dfb7b7" stroke-width="1.5"/>
-            <text x="18" y="379" fill="#7c1c26" font-size="11.5" font-weight="900">下樓終極聖殿 ➔ 折返出口（1 樓）</text>
+            <rect x="8" y="368" width="344" height="120" rx="12" fill="#f7e8e8" stroke="#dfb7b7" stroke-width="1.5"/>
+            <text x="18" y="387" fill="#7c1c26" font-size="11.5" font-weight="900">1 樓西斯汀禮拜堂與出口</text>
 
             <!-- Route Paths -->
-            <path d="M 75 68 L 265 68" stroke="#c28e2e" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
-            <path d="M 75 68 L 75 135 L 180 135 L 285 135 L 285 245 L 185 245 L 75 245 L 75 315 L 185 315 L 285 315" stroke="#7c1c26" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-            <path d="M 185 245 Q 250 320 185 415" stroke="#c53030" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
-            <text x="226" y="344" fill="#a81d1d" font-size="9.5" font-weight="800">捷徑(略過08)</text>
-            <path d="M 285 315 L 285 415 L 185 415 L 185 485 L 75 485" stroke="#7c1c26" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+            <!-- 01 <-> 02 branch -->
+            <path d="M 94 62 L 254 62" stroke="#c28e2e" stroke-width="2.8" stroke-dasharray="5 4" fill="none"/>
+            <text x="174" y="54" text-anchor="middle" fill="#7a4d08" font-size="9.5" font-weight="800">支線先逛再回主線</text>
 
-            <!-- Interactive Nodes -->
+            <!-- Main route segments with directional arrows -->
+            <path d="M 76 78 L 76 110" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 92 130 L 156 130" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 192 130 L 256 130" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 276 146 L 276 216" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 260 236 L 196 236" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 160 236 L 96 236" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 76 252 L 76 292" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 92 312 L 148 312 L 148 398 L 276 398 L 276 414" stroke="#7c1c26" stroke-width="3.2" fill="none" stroke-linejoin="round" marker-end="url(#arr-main)"/>
+            <path d="M 258 436 L 196 436" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 160 436 L 96 436" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+
+            <!-- 07 -> 10 Shortcut (kept cleanly in open right space, zero text collision) -->
+            <path d="M 186 250 Q 240 318 272 414" stroke="#c53030" stroke-width="2.4" stroke-dasharray="5 4" fill="none" marker-end="url(#arr-red)"/>
+            <rect x="212" y="305" width="96" height="18" rx="6" fill="#fdecec" stroke="#e4b4b4" stroke-width="1"/>
+            <text x="260" y="318" text-anchor="middle" fill="#a81d1d" font-size="9.5" font-weight="800">捷徑（略過 08、09）</text>
+
+            <!-- Interactive Nodes (clean plain-text labels without icons) -->
             <g class="map-node" data-stop="1" onclick="selectStop(1)">
-              <circle class="node-dot" cx="75" cy="68" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="75" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">01</text>
-              <text x="75" y="96" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">北側入口</text>
+              <circle class="node-dot" cx="76" cy="62" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="76" y="66" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">01</text>
+              <rect x="44" y="80" width="64" height="15" rx="4" fill="#efe6d6"/>
+              <text x="76" y="91" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">北側入口</text>
             </g>
 
             <g class="map-node" data-stop="2" onclick="selectStop(2)">
-              <circle class="node-dot" cx="265" cy="68" r="16" fill="#c28e2e" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="265" y="72" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">02</text>
-              <text x="265" y="96" text-anchor="middle" fill="#6b4307" font-size="10.5" font-weight="800">繪畫館(支線)</text>
+              <circle class="node-dot" cx="272" cy="62" r="16" fill="#c28e2e" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="272" y="66" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">02</text>
+              <text x="272" y="91" text-anchor="middle" fill="#6b4307" font-size="10.5" font-weight="800">繪畫館（支線）</text>
             </g>
 
             <g class="map-node" data-stop="3" onclick="selectStop(3)">
-              <circle class="node-dot" cx="75" cy="135" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="75" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">03</text>
-              <text x="75" y="163" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">松果中庭🚻</text>
+              <circle class="node-dot" cx="76" cy="130" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="76" y="134" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">03</text>
+              <text x="76" y="159" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">松果中庭</text>
             </g>
 
             <g class="map-node" data-stop="4" onclick="selectStop(4)">
-              <circle class="node-dot" cx="180" cy="135" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="180" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">04</text>
-              <text x="180" y="163" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">白雕像長廊</text>
+              <circle class="node-dot" cx="176" cy="130" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="176" y="134" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">04</text>
+              <text x="176" y="159" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">白雕像長廊</text>
             </g>
 
             <g class="map-node" data-stop="5" onclick="selectStop(5)">
-              <circle class="node-dot" cx="285" cy="135" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="285" y="139" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">05</text>
-              <text x="285" y="163" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">庇奧雕塑館⬆</text>
+              <circle class="node-dot" cx="276" cy="130" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="276" y="134" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">05</text>
+              <rect x="240" y="148" width="72" height="15" rx="4" fill="#efe6d6"/>
+              <text x="276" y="159" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">庇奧雕塑館</text>
             </g>
 
             <g class="map-node" data-stop="6" onclick="selectStop(6)">
-              <circle class="node-dot" cx="285" cy="245" r="16" fill="#234c78" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="285" y="249" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">06</text>
-              <text x="285" y="273" text-anchor="middle" fill="#234c78" font-size="10.5" font-weight="800">二樓三連長廊</text>
+              <circle class="node-dot" cx="276" cy="236" r="16" fill="#234c78" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="276" y="240" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">06</text>
+              <text x="276" y="265" text-anchor="middle" fill="#234c78" font-size="10.5" font-weight="800">燭台/掛毯/地圖廊</text>
             </g>
 
             <g class="map-node" data-stop="7" onclick="selectStop(7)">
-              <circle class="node-dot" cx="185" cy="245" r="16" fill="#c53030" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="185" y="249" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">07</text>
-              <text x="185" y="273" text-anchor="middle" fill="#a81d1d" font-size="10.5" font-weight="900">⚠️關鍵岔路</text>
+              <circle class="node-dot" cx="176" cy="236" r="16" fill="#c53030" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="176" y="240" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">07</text>
+              <text x="176" y="265" text-anchor="middle" fill="#a81d1d" font-size="10.5" font-weight="900">索比斯基廳岔路</text>
             </g>
 
             <g class="map-node" data-stop="8" onclick="selectStop(8)">
-              <circle class="node-dot" cx="75" cy="315" r="16" fill="#234c78" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="75" y="319" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">08</text>
-              <text x="75" y="342" text-anchor="middle" fill="#234c78" font-size="10.5" font-weight="800">拉斐爾畫室</text>
+              <circle class="node-dot" cx="76" cy="236" r="16" fill="#234c78" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="76" y="240" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">08</text>
+              <rect x="40" y="254" width="72" height="15" rx="4" fill="#e8f0f8"/>
+              <text x="76" y="265" text-anchor="middle" fill="#234c78" font-size="10.5" font-weight="800">拉斐爾畫室</text>
             </g>
 
             <g class="map-node" data-stop="9" onclick="selectStop(9)">
-              <circle class="node-dot" cx="285" cy="315" r="16" fill="#234c78" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="285" y="319" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">09</text>
-              <text x="285" y="342" text-anchor="middle" fill="#234c78" font-size="10.5" font-weight="800">波吉亞/梵谷⬇</text>
+              <circle class="node-dot" cx="76" cy="312" r="16" fill="#234c78" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="76" y="316" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">09</text>
+              <text x="76" y="341" text-anchor="middle" fill="#234c78" font-size="10.5" font-weight="800">波吉亞與現代館</text>
             </g>
 
             <g class="map-node" data-stop="10" onclick="selectStop(10)">
-              <circle class="node-dot" cx="185" cy="415" r="18" fill="#7c1c26" stroke="#f6d58b" stroke-width="3"/>
-              <text x="185" y="419" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">10</text>
-              <text x="185" y="445" text-anchor="middle" fill="#7c1c26" font-size="11" font-weight="900">西斯汀禮拜堂</text>
+              <circle class="node-dot" cx="276" cy="436" r="18" fill="#7c1c26" stroke="#f6d58b" stroke-width="3"/>
+              <text x="276" y="440" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="900">10</text>
+              <text x="276" y="467" text-anchor="middle" fill="#7c1c26" font-size="11" font-weight="900">西斯汀禮拜堂</text>
             </g>
 
             <g class="map-node" data-stop="11" onclick="selectStop(11)">
-              <circle class="node-dot" cx="185" cy="485" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="185" y="489" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">11</text>
-              <text x="185" y="513" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">書店與郵局📮</text>
+              <circle class="node-dot" cx="176" cy="436" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="176" y="440" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">11</text>
+              <text x="176" y="465" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="800">書店與郵局</text>
             </g>
 
             <g class="map-node" data-stop="12" onclick="selectStop(12)">
-              <circle class="node-dot" cx="75" cy="485" r="16" fill="#245c43" stroke="#fffdf9" stroke-width="2.5"/>
-              <text x="75" y="489" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">12</text>
-              <text x="75" y="513" text-anchor="middle" fill="#245c43" font-size="10.5" font-weight="900">雙螺旋出口⛪</text>
+              <circle class="node-dot" cx="76" cy="436" r="16" fill="#7c1c26" stroke="#fffdf9" stroke-width="2.5"/>
+              <text x="76" y="440" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">12</text>
+              <text x="76" y="465" text-anchor="middle" fill="#241d18" font-size="10.5" font-weight="900">雙螺旋出口</text>
             </g>
           </svg>
         </div>
 
         <div class="map-legend">
-          <span class="legend-item"><span class="dot" style="background:#7c1c26"></span>主線必走</span>
-          <span class="legend-item"><span class="dot" style="background:#c28e2e"></span>繪畫館支線 / 當前站</span>
-          <span class="legend-item"><span class="dot" style="background:#234c78"></span>2 樓核心展區</span>
-          <span class="legend-item"><span class="dot" style="background:#245c43"></span>已完成打勾</span>
-        </div>
-
-        <div class="map-mini-tip">
-          <strong>⚠️ 兩大單行道：</strong><br>
-          ① 想去 <strong>02 繪畫館</strong>（達文西／卡拉瓦喬），過閘門要立刻右轉先去。<br>
-          ② <strong>07 索比斯基廳</strong>岔路一定要認明 <strong>Stanze di Raffaello（拉斐爾畫室）</strong>，別誤走捷徑下樓！
+          <span class="legend-item"><span class="dot" style="background:#7c1c26"></span>主線</span>
+          <span class="legend-item"><span class="dot" style="background:#c28e2e"></span>繪畫館支線</span>
+          <span class="legend-item"><span class="dot" style="background:#234c78"></span>2 樓</span>
+          <span class="legend-item"><span class="dot" style="background:#245c43"></span>已走過</span>
         </div>
       </aside>
 
@@ -2537,7 +2566,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       <section>
         <div class="view-tabs" role="tablist">
           <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 12 站實景</button>
-          <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🎨 必看名作圖鑑</button>
+          <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🎨 名作實圖</button>
           <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 義中指標速查表</button>
           <button class="tab-btn" id="tab-tips" style="display: none;" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button>
         </div>
@@ -2547,7 +2576,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 
         <!-- Panel 2: Must-See Artworks Visual Gallery -->
         <div id="panel-artworks" class="card-panel panel-hidden">
-          <h2 style="margin:0 0 6px 0;font-size:17px;color:var(--crimson);">🎨 梵諦岡博物館・必看名作圖鑑</h2>
+          <h2 style="margin:0 0 6px 0;font-size:17px;color:var(--crimson);">🎨 梵諦岡博物館・名作實圖</h2>
           <div class="gallery-filter-bar">
             <button class="tool-chip active" id="art-filter-all" onclick="setArtFilter('all')">全部名作</button>
             <button class="tool-chip" id="art-filter-todo" onclick="setArtFilter('todo')">⬜ 還沒看過</button>
@@ -2660,14 +2689,15 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   <div class="audio-bar" id="audio-bar" role="region" aria-label="語音導覽控制器">
     <div class="audio-meta">
       <div class="audio-status" id="audio-status">🔊 朗讀中</div>
-      <div class="audio-title" id="audio-title">第 01 站：入口城牆與安檢</div>
+      <div class="audio-title" id="audio-title">第 01 站：入口、安檢與售票大廳</div>
       <div class="audio-snippet" id="audio-snippet">準備朗讀中...</div>
       <div class="audio-progress-track">
         <div class="audio-progress-fill" id="audio-progress-fill"></div>
       </div>
     </div>
     <div class="audio-controls">
-      <button class="a-btn a-locate" onclick="scrollToActiveSpeechBlock()" title="一鍵跳到目前正在念的那一段">📍 跳到這段</button>
+      <button class="a-btn a-locate" onclick="scrollToActiveSpeechBlock()" title="一鍵跳到目前正在念的那一段">📍 定位</button>
+      <button class="a-btn" id="btn-audio-next" onclick="nextQueueItem()" title="跳到下一段" hidden>⏭ 下一段</button>
       <button class="a-btn" id="btn-audio-speed" onclick="cycleSpeechRate()" title="切換語速">1.0x</button>
       <button class="a-btn" id="btn-audio-pause" onclick="togglePauseAudio()">⏸ 暫停</button>
       <button class="a-btn a-stop" onclick="stopAudio()">⏹ 停止</button>
@@ -2692,7 +2722,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         <button class="lightbox-nav prev" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="上一張圖片">❮</button>
         <img id="lightbox-img" class="lightbox-img" alt="放大實景圖" referrerpolicy="no-referrer" />
         <button class="lightbox-nav next" id="lightbox-next" onclick="stepLightbox(1)" aria-label="下一張圖片">❯</button>
-        <div class="lightbox-swipe-hint" id="lightbox-swipe-hint">👈 點兩側按鈕看下一張 👉</div>
       </div>
       <div id="lightbox-caption" class="lightbox-caption"></div>
       <div class="lightbox-filmstrip" id="lightbox-filmstrip"></div>
@@ -2711,15 +2740,14 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       {
         id: 1,
         num: "01",
-        title: "北側城牆入口、安檢與售票大廳",
-        it: "Ingresso Musei Vaticani（梵諦岡博物館入口）",
+        title: "入口、安檢與售票大廳",
+        it: "Ingresso Musei Vaticani",
         floor: "1 樓（Piano Terra）",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vatican_Museums_entrance.jpg/960px-Vatican_Museums_entrance.jpg",
-        photoCaption: "實景對照：北側城牆入口外觀（認明門楣米開朗基羅與拉斐爾雕像；別誤走右手邊出口大拱門）",
+        photoCaption: "北側城牆入口外觀（認明門楣米開朗基羅與拉斐爾雕像；別誤走右手邊出口大拱門）",
         checkLandmark: "看到這畫面就對了：城牆磚壁＋現代大門＋雙雕塑門楣",
-        scene: "沿北側城牆走，最先看到的古典大拱門其實是「出口（Uscita）」別排錯！真正的入口在左手邊幾十公尺處，門楣有米開朗基羅與拉斐爾雕像。過安檢搭扶梯上去即為玻璃圓頂大廳。",
-        deepStory: "建議提前 15 分鐘抵達，走「Online Reservations」預約通道掃碼入場。\n\n進玻璃大廳後，右手邊有免費寄物處（Guardaroba）與洗手間（Bagni），建議先寄大包、上廁所再過驗票閘門。\n\n過閘門後：想看達文西與卡拉瓦喬，立刻往右穿花園去「繪畫館（Pinacoteca）」；不去就直接往左前方上樓去松果中庭。",
+        scene: "沿北側城牆走，最先看到的古典大拱門其實是「出口（Uscita）」別排錯，真正的入口在它左手邊幾十公尺處（門楣有米開朗基羅與拉斐爾雕像）。進場動線：\n1. 提前 15 分鐘走「Online Reservations」預約通道過安檢，搭手扶梯上到挑高玻璃圓頂的現代售票大廳\n2. 過閘門後若不去繪畫館，就直接往左前方上樓前往松果中庭",
         signs: [
           { it: "Ingresso", zh: "入口（走這裡）" },
           { it: "Online Reservations", zh: "線上預約專用通道" },
@@ -2728,180 +2756,167 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           { it: "Bagni / Toilette", zh: "洗手間（大廳右側，建議先上）" }
         ],
         warningType: "warn",
-        warning: "進閘門前的決定：想去「繪畫館（Pinacoteca）」看達文西與卡拉瓦喬，過閘門後要立刻往右先去！",
-        artworks: [],
-        speechText: "沿著北側城牆往前走，最先看到的古典大拱門其實是出口，千萬別排錯。真正的入口在左手邊幾十公尺處，門楣上有米開朗基羅和拉斐爾雕像。有預約票直接走專用通道過安檢上樓。進玻璃大廳後，建議先在右手邊免費寄放大型背包、上完廁所再刷卡過閘門。過閘門後，想看達文西和卡拉瓦喬真跡，要立刻往右去獨立的繪畫館；不去的話，就直接往左前方走去松果中庭。"
+        warning: "進閘門前的決定：建議先在大廳右側免費寄物、上廁所再刷卡過閘門；過閘門後想去「繪畫館（Pinacoteca）」看達文西與卡拉瓦喬，要立刻往右先去！",
+        artworks: []
       },
       {
         id: 2,
         num: "02",
-        title: "梵諦岡繪畫館（獨立寶藏支線）",
-        it: "Pinacoteca Vaticana（梵諦岡繪畫館）",
+        title: "繪畫館",
+        it: "Pinacoteca Vaticana",
         floor: "1 樓獨立建築（先逛完再折返主館）",
         routes: ["full"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Pinacoteca_vaticana_vista_dai_giardini_01.JPG/960px-Pinacoteca_vaticana_vista_dai_giardini_01.JPG",
-        photoCaption: "實景對照：穿過小花園見到的米黃色獨立繪畫館建築（內含 18 間挑高冷氣展廳）",
+        photoCaption: "穿過小花園見到的米黃色獨立繪畫館建築（內含 18 間挑高冷氣展廳）",
         checkLandmark: "看到這畫面就對了：綠意中庭後方的米黃色對稱宮殿建築",
-        scene: "過閘門往右穿過小花園，眼前這棟米黃色建築就是繪畫館。這裡人少冷氣涼，按年代分為第 1 室（Sala I）到第 18 室（Sala XVIII）。",
-        deepStory: "旅行團多半會跳過這裡，是全館最安靜好逛的寶藏區。\n\n時間有限直接看這三間就夠：第 8 室（Sala VIII）看拉斐爾絕筆《耶穌顯聖容》；第 9 室（Sala IX）看全館唯一達文西真跡《荒野中的聖傑羅姆》；第 12 室（Sala XII）看卡拉瓦喬光影名作《基督下葬》。逛完原路出來往左接回松果中庭。",
+        scene: "過閘門往右穿過小花園，眼前這棟米黃色建築就是繪畫館。這裡依年代從中世紀展到 19 世紀宗教畫，獨立於主館之外、跟團旅客多半略過，是全館最安靜冷氣又涼的一區。按年代分為第 1 室（Sala I）到第 18 室（Sala XVIII）；時間有限鎖定第 8、9、12 室即可，逛完原路出來往左就能接回松果中庭。",
         signs: [
-          { it: "Pinacoteca", zh: "梵諦岡繪畫館（獨立支線）" },
-          { it: "Sala VIII", zh: "第 8 展室（拉斐爾專廳）" },
+          { it: "Pinacoteca", zh: "梵諦岡繪畫館" },
+          { it: "Sala VIII", zh: "第 8 展室（拉斐爾）" },
           { it: "Sala IX", zh: "第 9 展室（達文西真跡）" },
-          { it: "Sala XII", zh: "第 12 展室（卡拉瓦喬名作）" }
+          { it: "Sala XII", zh: "第 12 展室（卡拉瓦喬）" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-transfiguration",
-            name: "拉斐爾《耶穌顯聖容》",
-            itName: "La Trasfigurazione（第 8 展室 Sala VIII）",
+            name: "第8室 拉斐爾《耶穌顯聖容》",
+            itName: "La Trasfigurazione",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Transfiguration_Raphael.jpg/960px-Transfiguration_Raphael.jpg",
-            tip: "拉斐爾 37 歲臨終絕筆，葬禮時就擺在棺木旁。上半部耶穌聖潔發光，下半部眾人慌亂驅魔，構圖張力極強。"
+            tip: "拉斐爾 37 歲過世前最後一幅畫，葬禮時就擺在他棺木旁邊。\n\n畫面上下分成兩個同時發生的聖經故事：上半部是耶穌帶著三位門徒登上他泊山，突然全身發光並與摩西、以利亞一同顯聖；下半部則是留在山腳的其他門徒，面對一位被惡靈附身的男孩束手無策，一邊神聖寧靜、一邊混亂焦急，對比非常強烈。"
           },
           {
             id: "art-jerome",
-            name: "達文西《荒野中的聖傑羅姆》",
-            itName: "San Girolamo（第 9 展室）",
+            name: "第9室 達文西《荒野中的聖傑羅姆》",
+            itName: "San Girolamo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Leonardo%2C_san_girolamo_2.jpg/960px-Leonardo%2C_san_girolamo_2.jpg",
-            tip: "全館唯一達文西真跡！雖未上色，但聖傑羅姆瘦削的頸部筋絡與溫馴獅子刻畫得極為傳神，曾被切成兩半流落街頭後奇蹟拼回。"
+            tip: "全館唯一的達文西真跡。這幅畫他只打了棕色底稿就沒繼續畫完，但聖傑羅姆瘦削的頸部筋絡和腳邊溫馴的獅子依然傳神（傳說聖傑羅姆曾幫獅子拔掉腳掌刺而成為好友）。\n\n這幅木板畫曾失傳並遭裁切拆散，19 世紀初才由拿破崙的舅舅費什樞機主教重新收齊拼回——相傳他先在羅馬舊貨店發現畫作主體，後來又找回被當成板材使用的頭部木塊（一說出自鞋匠店，屬流傳軼聞）。"
           },
           {
             id: "art-entombment",
-            name: "卡拉瓦喬《基督下葬》",
-            itName: "Deposizione（第 12 展室 Sala XII）",
+            name: "第12室 卡拉瓦喬《基督下葬》",
+            itName: "Deposizione",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Caravaggio_-_Entombment_of_Christ.jpg/960px-Caravaggio_-_Entombment_of_Christ.jpg",
-            tip: "巴洛克強烈明暗對比代表作！前景突出的石板彷彿衝出畫框，帶來站在墓穴下方仰望抬棺的震撼臨場感。"
+            tip: "卡拉瓦喬招牌的強烈明暗對比，把人物從全黑背景裡像打舞台光一樣照出來。\n\n留意左下角那塊斜斜伸出畫框的石板——它原本擺在教堂祭壇正上方，過去神父在底下舉起聖體時，信徒一抬頭看畫，就像抱著耶穌的聖約翰等人正把遺體往下送到自己眼前。"
           }
-        ],
-        speechText: "過閘門往右穿過小花園，這棟米黃色建築就是梵諦岡繪畫館，人少冷氣涼，非常好逛。時間有限只要鎖定三間精華：第八室看拉斐爾臨終絕筆耶穌顯聖容；第九室看全館唯一的達文西真跡，荒野中的聖傑羅姆；第十二室看卡拉瓦喬的基督下葬，光影對比像舞台打光一樣震撼。逛完走出建築往左，就能順路接回松果中庭。"
+        ]
       },
       {
         id: 3,
         num: "03",
-        title: "松果中庭（戶外地標廣場）",
-        it: "Cortile della Pigna（松果中庭）",
+        title: "松果中庭",
+        it: "Cortile della Pigna",
         floor: "1 樓戶外廣場",
         routes: ["full", "classic", "fast"],
-        photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cortile_della_Pigna%2C_Vatican_Museums.jpg/960px-Cortile_della_Pigna%2C_Vatican_Museums.jpg",
-        photoCaption: "實景對照：松果中庭草坪、中央裂開的金色巨球《球中之球》與遠端大壁龕青銅松果",
+        photoUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a4/11713_-_Vatican_-_Cortile_della_Pigna_%283482438956%29.jpg",
+        photoCaption: "松果中庭草坪、中央裂開的金色巨球《球中之球》與後方大壁龕青銅松果",
         checkLandmark: "看到這畫面就對了：草坪中央金色裂開大球＋遠方半圓拱頂大松果",
-        scene: "踏進陽光長方形大庭院，草坪中央立著一顆裂開露出齒輪的金色巨球；最北端半圓壁龕高台上放著近 4 公尺高的古羅馬青銅大松果與兩隻青銅孔雀。",
-        deepStory: "北端青銅大松果鑄於西元 1～2 世紀，原為古羅馬萬神殿附近神廟噴泉，但丁還曾將它寫進《神曲》。\n\n中央現代感十足的《球中之球》是雕塑家波莫多羅作品，外球象徵宇宙、內球象徵地球，有風時會緩緩轉動。",
+        scene: "踏進陽光開闊的長方形戶外庭院，這裡也是休息與使用洗手間的補給站。廣場中央與北端高台分別擺著本區兩件戶外雕塑，看完後從左側進入庇奧雕塑主館。",
         signs: [
-          { it: "Cortile della Pigna", zh: "松果中庭（現在位置）" },
+          { it: "Cortile della Pigna", zh: "松果中庭" },
           { it: "Museo Pio-Clementino", zh: "庇奧－克萊門蒂諾雕塑館（往左進主館）" },
-          { it: "Museo Gregoriano Egizio", zh: "古埃及館（順路右側可快速經過）" },
-          { it: "Caffetteria / Bagni", zh: "中庭咖啡廳" }
+          { it: "Museo Gregoriano Egizio", zh: "古埃及館（右側支線）" },
+          { it: "Caffetteria / Bagni", zh: "中庭咖啡廳與洗手間" }
         ],
         artworks: [
           {
             id: "art-sphere",
-            name: "波莫多羅《球中之球》",
-            itName: "Sfera con Sfera（中庭草坪正中央）",
-            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/11713_-_Vatican_-_Cortile_della_Pigna_%283482438956%29.jpg/500px-11713_-_Vatican_-_Cortile_della_Pigna_%283482438956%29.jpg",
-            tip: "雙層青銅裂開球體，露出機械齒輪結構，象徵現代世界外在圓融、內在複雜，風吹時會微微轉動。"
+            name: "中庭中央 波莫多羅《球中之球》",
+            itName: "Sfera con Sfera",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cortile_della_Pigna%2C_Vatican_Museums.jpg/960px-Cortile_della_Pigna%2C_Vatican_Museums.jpg",
+            tip: "義大利雕塑家波莫多羅 1990 年打造的雙層青銅裂開球體，露出內部複雜的齒輪般結構，一般常解讀為外球象徵宏觀世界或基督教宇宙、內球象徵脆弱的地球，風大或推動時可緩慢轉動。\n\n照片後方新古典主義柱廊是「新翼展廳」外牆，門楣拉丁碑文（PIVS · VII · P · M · FECIT · AN · XXII）整句意思是「最高教宗庇護七世於在位第 22 年（1822 年）建造」，逐字含意：\n・PIVS VII：教宗庇護七世（古典拉丁碑文沒有字母 U，都刻成 V）\n・P · M：最高教宗（Pontifex Maximus，源於古羅馬大祭司頭銜縮寫）\n・FECIT：建造、興建完成\n・AN · XXII：在位第 22 年（Anno XXII），他於 1800 年即位，第 22 年即西元 1822 年落成"
           },
           {
             id: "art-pigna",
-            name: "古羅馬巨型青銅大松果",
-            itName: "Fontana della Pigna（北端半圓壁龕高台）",
+            name: "北端壁龕 古羅馬青銅大松果",
+            itName: "Fontana della Pigna",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Fontana_della_Pigna%2C_Vatican_Museums_%2848759138977%29.jpg/960px-Fontana_della_Pigna%2C_Vatican_Museums_%2848759138977%29.jpg",
-            tip: "近兩千年歷史的古羅馬噴泉遺物，兩旁站著複製自聖天使堡（哈德良陵墓）的青銅孔雀。"
+            tip: "鑄於西元 1～2 世紀、近兩千年歷史的古羅馬噴泉遺物，原本擺在萬神殿附近神廟，連但丁都曾把它寫進《神曲》裡用來形容巨人的頭有多大；兩旁站著複製自聖天使堡（哈德良陵墓）的青銅孔雀。"
           }
-        ],
-        speechText: "走出戶外來到松果中庭，草坪正中央那顆裂開的閃亮金色大球叫球中之球，有風時還會微微轉動。廣場最北端高台上是快兩千年歷史的古羅馬青銅大松果，以前是神廟噴泉。"
+        ]
       },
       {
         id: 4,
         num: "04",
-        title: "奇亞拉蒙蒂純白雕像長廊（海力克斯＆無花果葉冷知識）",
-        it: "Museo Chiaramonti（奇亞拉蒙蒂博物館）",
+        title: "白雕像長廊",
+        it: "Museo Chiaramonti",
         floor: "1 樓（Piano Terra）",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg/960px-Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg",
-        photoCaption: "實景對照：挑高白色拱頂與左右兩側密密麻麻排滿上千尊古羅馬大理石人像的筆直長廊",
+        photoCaption: "挑高白色拱頂與左右兩側密密麻麻排滿上千尊古羅馬大理石人像的筆直長廊",
         checkLandmark: "看到這畫面就對了：純白長廊＋左右牆壁層層疊疊的古羅馬人頭與雕像",
-        scene: "筆直潔白的拱頂長廊，兩側牆面從地面到高處整齊排滿超過一千尊古羅馬半身胸像、浮雕與雕像，宛如兩千年前的羅馬肖像檔案室。",
-        deepStory: "古羅馬人崇尚寫實，兩側胸像連禿頭、皺紋與法令紋都如實雕刻，像在看古人真實大頭照。\n\n中段必看溫馨的《海力克斯與其嬰兒》，另外幾乎所有裸體男神雕像重要部位都貼著「無花果葉」，下方冷知識有解密！\n\n若相連的「新翼展廳（Braccio Nuovo）」有開放，可順道看《第一門的奧古斯都》與爬滿 16 個嬰兒的《尼羅河河神》；時間緊就悠閒快步走過接下一站。",
-        funFacts: [
-          {
-            id: "fact-figleaf",
-            title: "🍃 趣味冷知識：為什麼男神雕像重要部位都有「無花果葉」遮住？",
-            text: "16 世紀反宗教改革後，教廷認為宮殿展示裸體過於暴露，尤其 1857 年教宗庇護九世下令為館內數百尊男神雕像貼上《創世紀》亞當夏娃遮體用的大理石或石膏「無花果葉」，成為博物館獨特的歷史見證。"
-          }
-        ],
+        scene: "筆直潔白的拱頂長廊，兩側牆面從地面到高處整齊排滿超過一千尊古羅馬半身胸像與殘件——主廊像古羅馬人的寫實肖像檔案庫，連禿頭、皺紋與法令紋都照實刻出來；想看大尊完整名作，重點是廊中兩尊神像以及相連的「新翼展廳（Braccio Nuovo）」，時間緊則快步走過接下一站。\n\n走過去會發現許多男神雕像的重要部位都貼著「無花果葉」——自 16 世紀反宗教改革起，歷任教宗陸續認為宮殿展示裸體過於暴露，直到 18、19 世紀（包含教宗庇護九世時期）仍持續替裸體雕像加上石膏或金屬葉片遮掩，成了博物館獨特的歷史印記。",
         signs: [
-          { it: "Museo Chiaramonti", zh: "奇亞拉蒙蒂白雕像長廊（目前位置）" },
-          { it: "Braccio Nuovo", zh: "新翼展廳（若有開可看奧古斯都像）" },
-          { it: "Museo Pio-Clementino", zh: "往庇奧雕塑主館（順路直走接下一站）" }
+          { it: "Museo Chiaramonti", zh: "奇亞拉蒙蒂白雕像長廊" },
+          { it: "Braccio Nuovo", zh: "新翼展廳（奧古斯都、尼羅河河神、雅典娜）" },
+          { it: "Museo Pio-Clementino", zh: "往庇奧雕塑主館（直走接下一站）" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-hercules-telephus",
-            name: "《海力克斯與其嬰兒》（大力神與幼子忒勒福斯）",
-            itName: "Eracle e Telefo（奇亞拉蒙蒂長廊 Museo Chiaramonti）",
+            name: "長廊中段《海力克斯與其嬰兒》",
+            itName: "Eracle e Telefo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_%28Vatican%29.JPG/960px-0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_%28Vatican%29.JPG",
-            tip: "反差萌名作！披著獅皮的大力神海力克斯左手溫柔抱著幼子忒勒福斯，父子四目相交充滿慈愛，身上也貼著經典無花果葉。"
+            tip: "披著獅皮、力大無窮的大力神海力克斯，左手卻小心翼翼抱著小嬰兒忒勒福斯。\n\n小孩出生後曾被遺棄在深山，靠母鹿餵奶才活下來，海力克斯後來循線找回這個親生兒子，父子相認時才露出這麼溫柔的表情。身上也貼著一片後來補上的無花果葉。"
+          },
+          {
+            id: "art-ganymede",
+            name: "白雕像長廊《蓋尼米德與宙斯之鷹》",
+            itName: "Ganimede e l'aquila",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Ganymede_eagle_Chiaramonti_Inv1376.jpg/960px-Ganymede_eagle_Chiaramonti_Inv1376.jpg",
+            tip: "俊美的特洛伊王子蓋尼米德戴著弗里吉亞尖帽、手持酒杯，身旁站著化身成巨鷹的天神宙斯——神話裡宙斯愛慕他的美貌，化作老鷹將他帶上奧林帕斯山替眾神斟酒。\n\n有趣的是，他在眾多男神雕像之中只披短斗篷、雙腿微交叉斜靠，也幸運避開了後世大規模貼上無花果葉。"
           },
           {
             id: "art-augustus",
-            name: "《第一門的奧古斯都》雕像（新翼展廳）",
-            itName: "Augusto di Prima Porta（Braccio Nuovo 新翼展廳）",
+            name: "新翼展廳《第一門的奧古斯都》",
+            itName: "Augusto di Prima Porta",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Statue-Augustus.jpg/960px-Statue-Augustus.jpg",
-            tip: "羅馬開國皇帝奧古斯都經典像！身披精美胸甲演講，腳邊騎海豚的小愛神邱比特象徵他擁有維納斯血統。"
+            tip: "羅馬開國皇帝奧古斯都（屋大維）最著名的雕像，胸甲上精細刻著帕提亞人歸還羅馬軍團戰旗的外交功績。\n\n腳邊有個騎著海豚的小愛神邱比特——因為奧古斯都家族自稱是愛神維納斯的後代，邱比特與海豚正是用來宣告「皇帝擁有神明血統」。"
           },
           {
             id: "art-nile",
-            name: "《尼羅河河神》雕像（16 個小嬰兒爬滿全身）",
-            itName: "Statua del Nilo（Braccio Nuovo 新翼展廳）",
+            name: "新翼展廳《尼羅河河神》",
+            itName: "Statua del Nilo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/VaticanMuseums_Statue_of_River_Nile.jpg/960px-VaticanMuseums_Statue_of_River_Nile.jpg",
-            tip: "慈祥的尼羅河河神斜躺著，全身爬滿 16 個小嬰兒，代表河水氾濫上升 16 腕尺、象徵埃及大豐收！"
+            tip: "慈祥的尼羅河河神斜躺著，手肘靠著獅身人面像，身上爬滿 16 個活潑的小嬰兒。\n\n古羅馬人相信尼羅河每年定期氾濫時，水位只要剛好上升「16 腕尺」左右，埃及就會迎來大豐收（太少鬧飢荒、太多成水災），這 16 個嬰兒就是用來象徵豐收的水位高度。"
+          },
+          {
+            id: "art-athena-giustiniani",
+            name: "新翼展廳《朱斯蒂尼亞尼的雅典娜》",
+            itName: "Athena Giustiniani",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Athena_Giustiniani_-_Braccio_Nuovo%2C_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00910.jpg/960px-Athena_Giustiniani_-_Braccio_Nuovo%2C_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00910.jpg",
+            tip: "古羅馬仿自希臘古典時代的雅典娜立像，頭戴高聳科林斯頭盔、右手握長矛，胸前穿著鑲有梅杜莎頭像的魚鱗「神盾胸甲」。\n\n注意她右腳邊盤繞而上的大蛇——那是雅典衛城的守護聖蛇，象徵智慧、重生與雅典城邦的守護力量。"
           }
-        ],
-        speechText: "走進室內這條筆直純白長廊，左右兩側排滿超過一千尊古羅馬雕像與胸像，連皺紋和禿頭都寫實刻出來。中段別錯過抱著小嬰兒的大力神海力克斯，展現難得的鐵漢柔情。另外你會發現男神雕像重要部位幾乎都貼著無花果葉，這是十九世紀教宗為了維護莊重而下令加上的歷史見證。如果旁邊的新翼展廳有開，可以順便看看開國皇帝奧古斯都雕像，接著就進入下一站核心雕塑區。"
+        ]
       },
       {
         id: 5,
         num: "05",
-        title: "庇奧雕塑館：八角庭院、繆斯廳、圓形大廳＆希臘十字廳",
-        it: "Museo Pio-Clementino（皮歐克禮門提諾博物館・四大精華廳）",
+        title: "庇奧雕塑館",
+        it: "Museo Pio-Clementino",
         floor: "1 樓核心展區 ➔ 希臘十字廳後走白色階梯上 2 樓",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Laocoon_Vatican.jpg/500px-Laocoon_Vatican.jpg",
-        photoCaption: "實景對照：露天八角庭院鎮館藏品《拉奧孔與兒子們》（本區依序串聯八角庭院 ➔ 繆斯廳 ➔ 圓形大廳 ➔ 希臘十字廳）",
+        photoCaption: "露天八角庭院鎮館藏品《拉奧孔與兒子們》（本區依序串聯八角庭院 ➔ 繆斯廳 ➔ 圓形大廳 ➔ 希臘十字廳）",
         checkLandmark: "看到這畫面就對了：露天八角庭院五神作 ➔ 繆斯彩繪穹頂 ➔ 圓形大廳紫紅巨盆 ➔ 希臘十字廳皇室石棺",
-        scene: "全館藏品最密集的核心區！依序走過四大展廳：① 露天「八角庭院」雲集《拉奧孔》與《阿波羅》等五大名作；② 頭頂華麗天頂畫的「繆斯廳」；③ 建於 1779 年仿萬神殿的「圓形大廳」，中央擺著暴君尼祿紫紅巨盆、四周環繞眾神巨像；④ 壓軸「希臘十字廳」展示皇室紫紅石棺與地板雅典娜馬賽克。",
-        deepStory: "① 八角庭院是梵諦岡博物館 1506 年的起家地！必看《拉奧孔與兒子們》、《美景宮的阿波羅》、《海神／河神雕像》、《美景宮的赫密士》與卡諾瓦《凱旋的柏修斯》。\n\n② 繆斯廳中央是讓米開朗基羅不敢補手腳的《軀幹像》，記得抬頭看康卡繪製的《阿波羅與九位繆斯穹頂壁畫》。\n\n③ 圓形大廳上方 1779 年仿萬神殿大圓頂引入自然天光，正中央是暴君尼祿的紫紅斑岩巨盆，牆壁壁龕站滿希臘眾神與皇帝巨像（鍍金海力克斯、巴貝里尼赫拉、羊皮戰士朱諾、酒神安提諾烏斯、得墨忒耳、克勞狄烏斯化身宙斯與奧特里科利宙斯）。\n\n④ 最後壓軸「希臘十字廳」入口站著兩尊埃及紅花崗岩巨人門衛，左右擺著君士坦丁大帝母親「聖海倫娜」與女兒「君士坦丁娜」的紫紅斑岩石棺，地板中央鑲有《雅典娜盾牌馬賽克》。出廳後順白色階梯上 2 樓！",
-        funFacts: [
-          {
-            id: "fact-nero",
-            title: "🔥 歷史人物解密：圓形大廳巨盆的主人「暴君尼祿（Nero）」是誰？",
-            text: "尼祿（西元 37–68 年）是羅馬帝國第五位皇帝，以殘暴聞名，毒殺親屬並殘酷迫害基督徒。西元 64 年「羅馬大火」後，他在焦土上興建極盡奢華的「黃金宮」，圓形大廳中央這座直徑 4.7 公尺的埃及紫紅斑岩巨盆，相傳就曾擺在他的黃金宮中。"
-          },
-          {
-            id: "fact-dome1779",
-            title: "🏛️ 建築彩蛋：圓形大廳上方「仿萬神殿大圓頂（建於 1779 年）」",
-            text: "圓形大廳這座白色藻井大圓頂由建築師西蒙內蒂於 1779 年直接仿照羅馬萬神殿建造，頂端圓形天窗灑下柔和自然光，映照中央紫紅巨盆與外圈十座神像壁龕，莊嚴無比。"
-          }
-        ],
+        scene: "這裡是梵諦岡博物館 1506 年最早起家的核心展區，18 世紀擴建成雕塑館群，動線依序串聯四大展廳：\n1. 露天「八角庭院」\n2. 「繆斯廳」\n3. 1779 年仿照萬神殿蓋出採光圓頂的「圓形大廳」\n4. 壓軸的「希臘十字廳」，逛完順著白色階梯上 2 樓\n\n圓形大廳頭頂的白色藻井圓頂是 1779 年建築師西蒙內蒂直接仿照羅馬萬神殿打造的，頂端天窗會灑下自然光；廳中央直徑 4.7 公尺的埃及紫紅斑岩巨盆，相傳曾擺在以殘暴聞名的羅馬第五位皇帝「暴君尼祿」極盡奢華的黃金宮裡。",
         signs: [
-          { it: "Cortile Ottagono", zh: "① 八角庭院（拉奧孔、阿波羅、赫密士、河神、柏修斯）" },
-          { it: "Sala delle Muse", zh: "② 繆斯廳（軀幹殘像 ＆ 阿波羅與繆斯穹頂壁畫）" },
-          { it: "Sala Rotonda", zh: "③ 圓形大廳（1779 仿萬神殿圓頂、尼祿巨盆、周圍眾神雕像）" },
-          { it: "Sala a Croce Greca", zh: "④ 希臘十字廳（最後壓軸大廳：聖海倫娜＆君士坦丁娜石棺、雅典娜馬賽克）" },
-          { it: "Gallerie Superiori", zh: "往 2 樓長廊（走出希臘十字廳順白色階梯上樓）" }
+          { it: "Cortile Ottagono", zh: "八角庭院" },
+          { it: "Sala delle Muse", zh: "繆斯廳" },
+          { it: "Sala Rotonda", zh: "圓形大廳" },
+          { it: "Sala a Croce Greca", zh: "希臘十字廳" },
+          { it: "Gallerie Superiori", zh: "往 2 樓長廊（順白色階梯上樓）" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-laocoon",
-            name: "《拉奧孔與兒子們（勞孔群像）》",
-            itName: "Laocoön / Gruppo del Laocoonte（八角庭院 Cortile Ottagono）",
+            name: "八角庭院《拉奧孔與兒子們》",
+            itName: "Laocoön / Gruppo del Laocoonte",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Laocoon_Vatican.jpg/500px-Laocoon_Vatican.jpg",
             extraPhotos: [
               {
@@ -2910,54 +2925,54 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "八角庭院（Cortile Ottagono）露天實景全景：陽光灑落的古典迴廊四周壁龕，就是拉奧孔、阿波羅、赫密士、河神與柏修斯的家！"
               }
             ],
-            tip: "開館第一號鎮館之寶！特洛伊祭司拉奧孔與兩子遭巨蛇絞殺，緊繃肌肉與痛苦神情極具戲劇張力。"
+            tip: "特洛伊戰爭時，希臘人留下一匹巨大木馬在城外。祭司拉奧孔立刻看出這是陷阱，大聲警告大家千萬別把木馬拖進城（甚至拿長矛刺向木馬）；支持希臘的雅典娜（或海神波賽頓）為了不讓計畫曝光，派兩條巨蛇從海裡游上岸，把拉奧孔和兩個兒子活活纏死在祭壇旁。\n\n特洛伊人誤以為他觸怒神明才遭天譴，安心把木馬迎進城，最後導致特洛伊城破滅亡。1506 年這座雕像在羅馬出土時米開朗基羅也在現場，它也成為梵諦岡博物館開館第一件核心藏品。"
           },
           {
             id: "art-apollo",
-            name: "《美景宮的阿波羅（The Belvedere Apollo）》",
-            itName: "Apollo del Belvedere（八角庭院 Cortile Ottagono）",
+            name: "八角庭院《美景宮的阿波羅》",
+            itName: "Apollo del Belvedere",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Apollo_Belvedere-Vatican_Museums.jpg/960px-Apollo_Belvedere-Vatican_Museums.jpg",
-            tip: "古典男性完美比例典範！太陽神剛射出箭矢，姿態從容輕盈，與一旁痛苦的拉奧孔形成強烈對比。"
+            tip: "古羅馬人仿製自西元前 4 世紀希臘名家的雕像，多數學者推測描繪的是太陽神阿波羅左手握弓（出土時雙手已佚失）、剛射出神箭後從容轉身的瞬間，披風輕巧搭在手臂上。\n\n18 世紀藝術史家溫克爾曼對它讚不絕口，讓它長期被視為古典男性身材比例的範本，正好和旁邊痛苦掙扎的拉奧孔形成對比。"
           },
           {
             id: "art-rivergod",
-            name: "《海神／河神雕像（River God）》",
-            itName: "Divinità fluviale - Arno / Tigri（八角庭院 Cortile Ottagono）",
+            name: "八角庭院《海神／河神雕像》",
+            itName: "Divinità fluviale - Arno / Tigri",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/River_god_%28Arno%29.jpg/960px-River_god_%28Arno%29.jpg",
-            tip: "古羅馬哈德良時期河神臥像，文藝復興時期修復加上老虎頭與豐裕角，原為噴泉裝飾。"
+            tip: "古羅馬哈德良時期的河神臥像，原本是噴泉邊的裝飾雕塑（代表底格里斯河或阿爾諾河）。文藝復興時期修復時替他補上了右手、老虎頭和象徵富足的豐裕角。"
           },
           {
             id: "art-hermes",
-            name: "《美景宮的赫密士（The Belvedere Hermes）》",
-            itName: "Hermes del Belvedere（八角庭院 Cortile Ottagono）",
+            name: "八角庭院《美景宮的赫密士》",
+            itName: "Hermes del Belvedere",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Hermes_Belvedere.jpg/500px-Hermes_Belvedere.jpg",
-            tip: "仿古希臘風格傑作，信使神赫密士身姿微傾、神情憂鬱靜謐，曾是文藝復興畫家研究人體比例的範本。"
+            tip: "信使神赫密士也是引導亡靈前往冥界之神，因此這尊雕像雖然身姿微傾、肌肉勻稱，臉上卻帶著淡淡的靜謐與憂鬱，過去常被文藝復興畫家拿來當作研究人體比例的範本。"
           },
           {
             id: "art-perseus",
-            name: "卡諾瓦《凱旋的柏修斯（Perseus Triumphant）》",
-            itName: "Perseo trionfante - Antonio Canova（八角庭院 Cortile Ottagono）",
+            name: "八角庭院 卡諾瓦《凱旋的柏修斯》",
+            itName: "Perseo trionfante - Antonio Canova",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Perseus_Canova_Pio-Clementino_Inv969.jpg/960px-Perseus_Canova_Pio-Clementino_Inv969.jpg",
-            tip: "1800 年代新古典主義神作！當年拿破崙搶走阿波羅後，教宗買下卡諾瓦這尊手提梅杜莎頭顱的柏修斯填補空位。"
+            tip: "希臘英雄柏修斯靠雅典娜借他的青銅鏡盾避免直視梅杜莎而石化，順利砍下蛇髮女妖的頭顱。\n\n這座 1800 年代初的新古典主義雕塑之所以放在這裡，是因為當年拿破崙把隔壁的《阿波羅》搶去了巴黎，教宗為了填補空位，便買下當時名氣最響的卡諾瓦作品擺上原本的台座。"
           },
           {
             id: "art-torso",
-            name: "《貝爾維德雷的軀幹像》",
-            itName: "Torso del Belvedere（繆斯廳 Sala delle Muse 中央）",
+            name: "繆斯廳《貝爾維德雷的軀幹像》",
+            itName: "Torso del Belvedere",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Belvedere_Torso-Vatican_Museums.jpg/960px-Belvedere_Torso-Vatican_Museums.jpg",
-            tip: "雖無頭與四肢，米開朗基羅卻讚嘆「它已太完美不敢動一刀」，他在西斯汀畫的強壯背肌全靠研究這尊殘軀。"
+            tip: "這尊沒頭沒手腳的殘像為何這麼有名？據說教宗曾想請米開朗基羅幫它補齊頭跟四肢，被他一口婉拒，認為它現在的肌肉張力已經太完美、動一刀都是破壞。\n\n後來米開朗基羅在西斯汀禮拜堂畫出眾多壯碩男體（特別是《最後的審判》），背肌與身體扭轉的線條很多靈感都來自這座殘軀。"
           },
           {
             id: "art-muses-ceiling",
-            name: "《繆斯廳的穹頂壁畫：阿波羅與九位繆斯》",
-            itName: "Volta della Sala delle Muse - Tommaso Conca（繆斯廳天花板）",
+            name: "繆斯廳穹頂《阿波羅與九位繆斯》",
+            itName: "Volta della Sala delle Muse - Tommaso Conca",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca%2C_Tommaso.jpg/960px-Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca%2C_Tommaso.jpg",
-            tip: "抬頭必看！畫家康卡於 1782 年繪製，描繪太陽神阿波羅在帕納索斯山上指揮九位繆斯與古希臘詩人。"
+            tip: "畫家康卡於 1782 年繪製，描繪太陽神阿波羅在帕納索斯山上指揮九位繆斯與古希臘詩人。"
           },
           {
             id: "art-basin",
-            name: "圓形大廳（1779 仿萬神殿圓頂）＆尼祿紫紅斑岩巨盆",
-            itName: "Sala Rotonda & Tazza di Porfido di Nerone（圓形大廳正中央）",
+            name: "圓形大廳＆紫紅斑岩巨盆",
+            itName: "Sala Rotonda & Tazza di Porfido di Nerone",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_Round_Hall_%28Sala_Rotonda%29.jpg/960px-The_Round_Hall_%28Sala_Rotonda%29.jpg",
             extraPhotos: [
               {
@@ -2968,64 +2983,64 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
               {
                 url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/0_Sala_Rotonda_-_Mus%C3%A9e_Pio-Clemenino_%28Vatican%29.JPG/960px-0_Sala_Rotonda_-_Mus%C3%A9e_Pio-Clemenino_%28Vatican%29.JPG",
                 shortLabel: "圓形大廳全景",
-                caption: "圓形大廳廣角全景：正中央直徑 4.7 公尺的暴君尼祿紫紅斑岩巨盆、腳下古羅馬奧特里科利彩色馬賽克地板，與四周一圈希臘羅馬眾神雕像壁龕！"
+                caption: "圓形大廳廣角全景：正中央直徑約 4.7 公尺的紫紅斑岩巨盆（相傳與尼祿黃金宮有關）、腳下古羅馬奧特里科利彩色馬賽克地板，與四周一圈希臘羅馬眾神雕像壁龕！"
               }
             ],
-            tip: "1779 年仿萬神殿圓頂下方，擺著整塊埃及紫紅斑岩挖鑿的 4.7 公尺巨盆，腳下還有古羅馬彩色馬賽克。"
+            tip: "1779 年仿萬神殿圓頂下方，擺著整塊埃及紫紅斑岩挖鑿、直徑約 4.7 公尺的巨型石盆（出土於尼祿黃金宮與提圖斯浴場遺址一帶，傳統上常被稱為「尼祿巨盆」），腳下還有古羅馬彩色馬賽克。"
           },
           {
             id: "art-rotonda-hercules",
-            name: "圓形大廳眾神①：鍍金青銅《海力克斯（赫拉克勒斯）》",
-            itName: "Ercole Mastai Righetti（圓形大廳壁龕・全廳唯一金色巨像）",
+            name: "圓形大廳眾神①：鍍金青銅《海力克斯》",
+            itName: "Ercole Mastai Righetti",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Heracles_Herakles_Hercules.jpg/960px-Heracles_Herakles_Hercules.jpg",
-            tip: "3.83 公尺鍍金青銅巨像！古羅馬時期曾被閃電劈中並依習俗舉行「雷擊葬禮」封存地下，意外保存得金光如新。"
+            tip: "3.83 公尺高的鍍金青銅巨像，1864 年在羅馬出土時被封存在一塊刻著代表「天雷擊中」字樣的石板底下。\n\n古羅馬人相信遭閃電劈中的物體屬於天神，因此替它舉行「雷擊葬禮」就地埋入地下，意外避開戰亂與熔毀，兩千年後依然金光如新。"
           },
           {
             id: "art-rotonda-hera",
             name: "圓形大廳眾神②：《巴貝里尼的赫拉／朱諾女神》",
-            itName: "Hera Barberini / Giunone Barberini（圓形大廳壁龕）",
+            itName: "Hera Barberini / Giunone Barberini",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Hera_Barberini_Pio-Clementino_Inv254.jpg/960px-Hera_Barberini_Pio-Clementino_Inv254.jpg",
-            tip: "希臘眾神之母赫拉（朱諾），臨摹古希臘菲迪亞斯學派傑作，薄紗衣褶緊貼身形，高貴端莊。"
+            tip: "天后赫拉（羅馬神話稱朱諾）是宙斯的妻子、掌管婚姻與生育。這尊雕像仿自古希臘經典風格，輕薄細密的衣褶貼在身上若隱若現，以前一直屬於羅馬顯赫的巴貝里尼家族。"
           },
           {
             id: "art-rotonda-junosospita",
-            name: "圓形大廳眾神③：《羊皮戰士天后：朱諾・索斯皮塔》",
-            itName: "Juno Sospita / Giunone Lanuvina（圓形大廳壁龕）",
+            name: "圓形大廳眾神③：《羊皮戰士朱諾・索斯皮塔》",
+            itName: "Juno Sospita / Giunone Lanuvina",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Juno_Sospita_%28Vaticano%29.jpg/960px-Juno_Sospita_%28Vaticano%29.jpg",
-            tip: "最特別的天后造型！頭披帶羊角的山羊皮、手持長矛盾牌，是守護城邦的英勇女戰神化身。"
+            tip: "跟一般溫婉天后形象很不一樣的戰神版朱諾！在古羅馬拉努維奧地區，她被奉為「救主與守護神」，所以頭披帶角的山羊皮、手握長矛與盾牌，隨時準備上陣保衛城邦。"
           },
           {
             id: "art-rotonda-antinous",
-            name: "圓形大廳眾神④：《安提諾烏斯化身酒神戴奧尼索斯》",
-            itName: "Antinoo Braschi（圓形大廳壁龕・3.3 公尺巨像）",
+            name: "圓形大廳眾神④：《安提諾烏斯化身酒神》",
+            itName: "Antinoo Braschi",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Braschi_Antinous.jpg/960px-The_Braschi_Antinous.jpg",
-            tip: "哈德良皇帝最愛的美少年伴侶溺斃尼羅河後被皇帝封神，融合希臘酒神戴奧尼索斯與埃及冥神造型。"
+            tip: "安提諾烏斯原本是羅馬皇帝哈德良極為寵愛的美少年伴侶，西元 130 年兩人同遊埃及時他在尼羅河意外溺斃（死因成謎，一說是他自願投河為皇帝祈福）。\n\n哈德良悲痛之餘下令把他封神，這尊 3.3 公尺巨像把酒神的常春藤花冠和埃及神祇頭飾融在一起。"
           },
           {
             id: "art-rotonda-demeter",
-            name: "圓形大廳眾神⑤：《豐收女神得墨忒耳／刻瑞斯》",
-            itName: "Demetra / Cerere（圓形大廳壁龕）",
+            name: "圓形大廳眾神⑤：《豐收女神得墨忒耳》",
+            itName: "Demetra / Cerere",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Museo_Pio-Clementino_Ceres_Demeter.jpg/960px-Museo_Pio-Clementino_Ceres_Demeter.jpg",
-            tip: "奧林帕斯十二主神之一、掌管農業豐收的慈母女神得墨忒耳，衣裙垂墜感極為柔美。"
+            tip: "奧林帕斯十二主神之一、掌管農業與穀物豐收的女神得墨忒耳（羅馬稱刻瑞斯），傳說四季交替就源自她對女兒春神被冥王搶走的思念與重逢。雕像的手持麥穗為後世修復補上，衣裙垂墜的線條非常柔和。"
           },
           {
             id: "art-rotonda-claudius",
-            name: "圓形大廳眾神⑥：《克勞狄烏斯皇帝化身神王宙斯》",
-            itName: "Claudio come Giove（圓形大廳壁龕）",
+            name: "圓形大廳眾神⑥：《克勞狄烏斯化身宙斯》",
+            itName: "Claudio come Giove",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Statua_di_claudio_da_lanuvio%2C_37-54_dc..JPG/960px-Statua_di_claudio_da_lanuvio%2C_37-54_dc..JPG",
-            tip: "羅馬皇帝神化成宙斯！上半身全裸展現神威、右腳邊站著宙斯神鳥老鷹，頭部原本其實是暴君卡利古拉改刻而成。"
+            tip: "典型的古羅馬政治宣傳雕像：克勞狄烏斯皇帝本人天生跛腳且步入中年，雕像臉部如實刻出他的眼袋與法令紋，身體卻直接配上一具神王宙斯般年輕健美的裸體肌肉，頭戴橡樹葉冠、右腳邊還站著宙斯專屬的老鷹（早期羅馬帝國也常見將遇刺前任卡利古拉雕像改刻重用的做法）。"
           },
           {
             id: "art-rotonda-zeus",
-            name: "圓形大廳眾神⑦：《奧特里科利的宙斯》巨型半身像",
-            itName: "Zeus di Otricoli（圓形大廳必看半身像）",
+            name: "圓形大廳眾神⑦：《奧特里科利的宙斯》",
+            itName: "Zeus di Otricoli",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Jupiter%2C_Vatican_Museums.jpg/960px-Jupiter%2C_Vatican_Museums.jpg",
-            tip: "最經典的宙斯長相範本！獅鬃般翻湧的長髮絡腮鬍與深邃眉宇，展現震撼天地的至高神威。"
+            tip: "後世繪畫與雕塑最常參考的「宙斯長相範本」！這尊巨型大理石胸像有著像獅子鬃毛一樣向兩側翻湧的捲髮與濃密絡腮鬍，加上微蹙的眉宇，把希臘神王不怒自威的神態刻得很傳神。"
           },
           {
             id: "art-rotonda-emperors",
-            name: "圓形大廳眾神⑧：《神化皇帝坐像（加爾巴）＆哈德良／皇后巨型半身像》",
-            itName: "Galba seduto, Busto di Adriano, Faustina & Plotina（圓形大廳壁龕與圓柱）",
+            name: "圓形大廳眾神⑧：《皇帝坐像＆巨型半身像》",
+            itName: "Galba seduto, Busto di Adriano, Faustina & Plotina",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/6792_-_Galba_%28Museo_Pio-Clementino%29_-_Foto_Giovanni_Dall%27Orto%2C_10_june_2011.jpg/960px-6792_-_Galba_%28Museo_Pio-Clementino%29_-_Foto_Giovanni_Dall%27Orto%2C_10_june_2011.jpg",
             extraPhotos: [
               {
@@ -3044,144 +3059,131 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "《普羅提娜皇后巨型半身像（Plotina）》：圖拉真皇帝的賢德皇后，頭戴高聳的羅馬帝國時期扇形頭冠髮髻，氣質端莊威嚴。"
               }
             ],
-            tip: "仿奧林匹亞宙斯坐姿的加爾巴皇帝坐像，以及壁龕間圓柱上的哈德良皇帝、大福斯蒂娜與普羅提娜皇后巨型半身像（點下方小圖可右滑放大看）。"
+            tip: "經 18 世紀修復師補刻復原為加爾巴皇帝的古羅馬坐像（仿奧林匹亞宙斯坐姿），以及壁龕間圓柱上的哈德良皇帝、大福斯蒂娜與普羅提娜皇后巨型半身像。\n\n哈德良帶起了羅馬皇帝蓄鬍的風潮，兩位皇后則各自留著當時流行的高聳盤髮，點附圖就能放大細看。"
+          },
+          {
+            id: "art-croce-panorama",
+            name: "希臘十字廳全景",
+            itName: "Sala a Croce Greca",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Early_morning_in_the_Vatican_Museums_%286%29_%2848759316727%29.jpg/960px-Early_morning_in_the_Vatican_Museums_%286%29_%2848759316727%29.jpg",
+            tip: "庇奧雕塑館最後的壓軸大廳，四邊等長呈現希臘十字形平面。\n\n照片左右兩側就是君士坦丁大帝母親與女兒的紫紅斑岩石棺，中央木欄杆圍住的是地板雅典娜馬賽克，正前方拱門後就是通往 2 樓的西蒙內蒂白色階梯。"
           },
           {
             id: "art-croce-helena",
-            name: "希臘十字廳①：《聖海倫娜紫紅斑岩石棺》＆希臘十字廳全景",
-            itName: "Sarcofago di Sant'Elena（希臘十字廳 Sala a Croce Greca・右側）",
+            name: "希臘十字廳①：《聖海倫娜紫紅斑岩石棺》",
+            itName: "Sarcofago di Sant'Elena",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Sarcophagus_of_Helena_in_Vatikan.jpg/960px-Sarcophagus_of_Helena_in_Vatikan.jpg",
-            extraPhotos: [
-              {
-                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Vatikanische_Museen_Sala_A_Croce_Greca.jpg/960px-Vatikanische_Museen_Sala_A_Croce_Greca.jpg",
-                shortLabel: "希臘十字廳全景",
-                caption: "皮歐克禮門提諾博物館最後壓軸大廳《希臘十字廳（Sala a Croce Greca）》空間全景：四邊等長的十字形廳堂、紫紅皇室石棺與地板雅典娜馬賽克！"
-              }
-            ],
-            tip: "希臘十字廳鎮廳之寶！君士坦丁大帝母親聖海倫娜的紫紅斑岩石棺，刻滿羅馬騎兵征戰浮雕，原本可能是為皇帝本人打造。"
+            tip: "這座石棺用的「紫紅斑岩」只產在埃及沙漠，古羅馬時期只有皇帝皇室能用。\n\n棺身是君士坦丁大帝的母親聖海倫娜，但上頭刻的卻是羅馬騎兵征戰俘虜蠻族的戰爭浮雕，學者猜測這口石棺最初原本是為男性皇室或皇帝本人打造的。"
           },
           {
             id: "art-croce-constantina",
             name: "希臘十字廳②：《君士坦丁娜紫紅斑岩石棺》",
-            itName: "Sarcofago di Costantina（希臘十字廳 Sala a Croce Greca・左側）",
+            itName: "Sarcofago di Costantina",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Sarcophagus_of_Constantina.jpg/960px-Sarcophagus_of_Constantina.jpg",
-            tip: "君士坦丁大帝女兒的紫紅斑岩石棺，與母親戰場風相反，刻著小天使採葡萄釀酒與永生孔雀，充滿早期基督教美感。"
+            tip: "君士坦丁大帝女兒君士坦丁娜的紫紅斑岩石棺，和對面母親的戰場風格完全不同，上面刻著小天使採葡萄釀酒與永生孔雀——在早期基督教藝術裡，葡萄象徵基督的寶血、孔雀象徵靈魂不朽。"
           },
           {
             id: "art-croce-mosaic",
-            name: "希臘十字廳③：《雅典娜女神盾牌馬賽克＆埃及花崗岩門衛巨人》",
-            itName: "Mosaico di Atena & Telamoni Egizi（希臘十字廳中央地板與入口門柱）",
+            name: "希臘十字廳③：《雅典娜神盾馬賽克》",
+            itName: "Mosaico di Atena",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/0_Ath%C3%A9na_%C3%A0_l%27%C3%A9gide_-_Mosa%C3%AFque_-_Pio_Clementino_%28Vatican%29.JPG/960px-0_Ath%C3%A9na_%C3%A0_l%27%C3%A9gide_-_Mosa%C3%AFque_-_Pio_Clementino_%28Vatican%29.JPG",
-            extraPhotos: [
-              {
-                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_%28Vatican%29.JPG/960px-0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_%28Vatican%29.JPG",
-                shortLabel: "埃及紅花崗岩門衛",
-                caption: "希臘十字廳入口兩側：來自哈德良別墅的兩尊古埃及風格粉紅花崗岩巨人門柱（Telamones），造型仿安提諾烏斯化身法老，氣勢非凡！"
-              }
-            ],
-            tip: "廳中央地板鑲著西元 3 世紀《雅典娜盾牌》彩色馬賽克，入口兩側站著兩尊古埃及紅花崗岩法老巨人門衛。"
+            tip: "中央地板西元 3 世紀的彩色馬賽克：外圈藍色圓環畫著日月星辰，正中間戴頭盔的是雅典娜，她胸前那片綠色魚鱗護甲就是鑲著梅杜莎頭像的「神盾胸甲（Aegis）」。"
+          },
+          {
+            id: "art-croce-telamoni",
+            name: "希臘十字廳④：《埃及門衛巨人》",
+            itName: "Telamoni Egizi",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_%28Vatican%29.JPG/960px-0_T%C3%A9lamon_d%27Antino%C3%BCs_-Museo_Pio-Clementino_%28Vatican%29.JPG",
+            tip: "希臘十字廳入口兩側站著兩尊來自哈德良別墅的古埃及粉紅花崗岩巨人門柱，造型仿照哈德良皇帝寵愛的美少年安提諾烏斯化身埃及法老的模樣，抬頭就能看到它像石柱一樣撐住門楣。"
           }
-        ],
-        speechText: "這裡是全館雕塑精華區，依序走過四個大廳。第一站露天八角庭院，必看痛苦掙扎的拉奧孔與兒子們、比例完美的美景宮阿波羅、河神雕像、赫密士，以及手提梅杜莎頭顱的凱旋柏修斯。第二站繆斯廳，中央是讓米開朗基羅佩服的軀幹殘像，記得抬頭看阿波羅與九位繆斯的穹頂壁畫。第三站圓形大廳，頭頂一七七九年仿萬神殿大圓頂灑下天光，正中央是一座巨大的紫紅斑岩盆，四周壁龕站滿鍍金青銅海力克斯、赫拉、羊皮戰士朱諾、酒神安提諾烏斯、得墨忒耳與宙斯等眾神巨像。最後壓軸第四站希臘十字廳，入口有兩尊埃及紅花崗岩巨人，左右擺著君士坦丁母親聖海倫娜與女兒的紫紅石棺，地板還有雅典娜盾牌馬賽克。逛完順白色階梯上二樓。"
+        ]
       },
       {
         id: 6,
         num: "06",
-        title: "二樓三連長廊：燭台廊 ➔ 掛毯廊 ➔ 地圖長廊",
-        it: "Galleria dei Candelabri / degli Arazzi / delle Carte Geografiche（二樓三連長廊）",
-        floor: "2 樓（Piano Superiore・全程直線）",
+        title: "燭台廊、掛毯廊和地圖長廊",
+        it: "Galleria dei Candelabri / degli Arazzi / delle Carte Geografiche",
+        floor: "2 樓（Piano Superiore）",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0_Galleria_delle_carte_geografiche_%281%29.JPG/960px-0_Galleria_delle_carte_geografiche_%281%29.JPG",
-        photoCaption: "實景對照：全長 120 公尺的《地圖長廊》，頭頂滿是金碧輝煌的拱頂壁畫與 40 幅古義大利地圖",
+        photoCaption: "全長 120 公尺的《地圖長廊》，頭頂滿是結合壁畫、鍍金與裝飾框架的拱頂與 40 幅古義大利地圖",
         checkLandmark: "看到這畫面就對了：金光閃閃拱形天花板＋兩側深藍色海洋古地圖",
-        scene: "上 2 樓後筆直連走三段長廊：先是明亮的「燭台廊」，再進入燈光調暗的「掛毯廊」，最後是金碧輝煌長達 120 公尺的「地圖長廊」，滿眼金色拱頂非常震撼！",
-        deepStory: "三條長廊全長近三百公尺，完全直線無岔路。\n\n在昏暗的「掛毯廊」左手邊必看《耶穌復活》——請一邊往前走、一邊盯著耶穌眼睛與腳下石棺，角度會神奇地「跟著你轉動」！\n\n壓軸「地圖長廊」天花板結合壁畫、鍍金與裝飾框架！左右兩牆繪有 40 幅 16 世紀義大利全境古地圖（左西岸、右東岸），記得找找威尼斯與羅馬。",
+        scene: "上 2 樓後筆直連走三段長廊、全長近三百公尺完全沒有岔路，依序經過：\n1. 陳列古典燭台與石雕的「燭台廊」\n2. 掛著 16 世紀比利時織錦的「掛毯廊」\n3. 1580 年代繪製、長達 120 公尺的「地圖長廊」（左牆畫義大利西岸、右牆畫東岸）",
         signs: [
-          { it: "Galleria dei Candelabri", zh: "第 1 段：燭台長廊" },
-          { it: "Galleria degli Arazzi", zh: "第 2 段：掛毯長廊（必看眼神追蹤掛毯）" },
-          { it: "Galleria delle Carte Geografiche", zh: "第 3 段：地圖長廊（120公尺黃金大道）" }
+          { it: "Galleria dei Candelabri", zh: "第 1 段：燭台廊" },
+          { it: "Galleria degli Arazzi", zh: "第 2 段：掛毯廊" },
+          { it: "Galleria delle Carte Geografiche", zh: "第 3 段：地圖長廊" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-tapestry",
-            name: "掛毯廊《耶穌復活》3D 視覺追蹤掛毯",
-            itName: "Resurrezione di Cristo（掛毯長廊左側牆面）",
+            name: "掛毯廊《耶穌復活》視覺追蹤掛毯",
+            itName: "Resurrezione di Cristo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/La_Resurrezione%2C_workshop_of_Pieter_van_Aelst%2C_1525_-_1531.jpg/960px-La_Resurrezione%2C_workshop_of_Pieter_van_Aelst%2C_1525_-_1531.jpg",
-            tip: "邊往前走邊盯著耶穌眼睛和石棺看，他的眼神與透視角度會像活過來一樣跟著你移動！"
+            tip: "邊從左往右走邊盯著耶穌眼睛和石棺看！\n\n這是 16 世紀比利時布魯塞爾工坊依拉斐爾畫派底稿織成的作品，藉由耶穌正面凝視的構圖與石棺斜角明暗透視，不管走到哪一側看，都會產生眼神和石棺方向跟著你轉過來的視覺錯覺。"
           },
           {
             id: "art-maps",
-            name: "《地圖長廊》40 幅 16 世紀古義大利地圖與黃金天頂",
-            itName: "Galleria delle Carte Geografiche（2 樓黃金長廊）",
+            name: "地圖長廊《40 幅古義大利地圖與天頂》",
+            itName: "Galleria delle Carte Geografiche",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0_Galleria_delle_carte_geografiche_%281%29.JPG/960px-0_Galleria_delle_carte_geografiche_%281%29.JPG",
-            extraPhotos: [
-              {
-                url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg/960px-Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg",
-                shortLabel: "威尼斯古地圖特寫",
-                caption: "地圖長廊牆面實拍特寫《16 世紀威尼斯水都古地圖》：連大運河彎道、聖馬可廣場與潟湖海面小帆船都細膩描繪！"
-              }
-            ],
-            tip: "全館最華麗的黃金大道！抬頭欣賞1580 年代繪製的天花板壁畫、鍍金與灰泥裝飾框架；兩側則是描繪義大利地區與教廷領地的地圖。"
+            tip: "1580 年代教宗國當時還沒有統一義大利，卻請地理學家兼修士依亞平寧山脈為中線，把亞得里亞海與第勒尼安海兩岸的 40 個地區畫在左右兩牆上。\n\n抬頭也能欣賞結合壁畫、鍍金與灰泥裝飾的天花板。"
+          },
+          {
+            id: "art-maps-venice",
+            name: "地圖長廊《威尼斯古地圖特寫》",
+            itName: "Mappa di Venezia",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg/960px-Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg",
+            tip: "地圖長廊牆面實拍特寫，專畫 16 世紀的威尼斯水都。\n\n連 S 形大運河彎道、聖馬可廣場，以及潟湖海面上的小帆船與島嶼都描繪得相當細膩，可看出五百年前的製圖功力。"
           }
-        ],
-        speechText: "爬上二樓後會筆直走過三條長廊，完全沒有岔路。先經過燭台長廊，接著進到光線較暗的掛毯長廊，左手邊必看耶穌復活掛毯，記得一邊往前走一邊盯著耶穌眼睛和石棺，角度會神奇地跟著你轉向。最後踏進一百二十公尺長的地圖長廊，地圖長廊的天花板結合壁畫、鍍金與裝飾框架；可以抬頭觀察其中豐富的裝飾細節。左右兩牆掛著四十幅四百多年前的義大利全境古地圖，左牆西岸、右牆東岸，可以找找威尼斯和羅馬。"
+        ]
       },
       {
         id: 7,
         num: "07",
-        title: "⚠️ 關鍵單行道岔路：索比斯基廳（千萬別走錯！）",
-        it: "Sala Sobieski（索比斯基廳・全館最重要分岔點）",
+        title: "索比斯基廳岔路",
+        it: "Sala Sobieski",
         floor: "2 樓轉折點",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/La_Sala_Sobieski_dei_Musei_Vaticani_-FG1.jpg/960px-La_Sala_Sobieski_dei_Musei_Vaticani_-FG1.jpg",
-        photoCaption: "實景對照：走出地圖長廊看到整面超巨大騎兵戰爭油畫《維也納之戰》時，請立刻停下來看指標！",
+        photoCaption: "波蘭畫家揚・馬泰伊科巨幅油畫《維也納之戰》— 索比斯基廳地標",
         checkLandmark: "看到這畫面就對了：整面牆巨大的波蘭國王騎馬戰爭油畫",
-        scene: "走出閃亮地圖長廊，看到整面牆超巨大的波蘭國王騎兵戰爭油畫《維也納之戰》時，後方就是全館最關鍵的「雙向分岔指標」！",
-        deepStory: "指標會分成「Stanze di Raffaello（拉斐爾畫室）」與「Cappella Sistina - Percorso Breve（西斯汀快速捷徑）」。\n\n別急著下樓！往「Stanze di Raffaello（拉斐爾畫室）」走過去。",
+        scene: "這間展廳以波蘭畫家揚・馬泰伊科於 1883 年繪製的巨幅油畫《維也納之戰》命名。1683 年鄂圖曼帝國大軍包圍維也納、歐洲情勢危急之際，波蘭國王揚三世・索比斯基率領著名的「翼騎兵」跨國援救並擊潰圍城軍隊；兩百週年時波蘭將此畫獻給教宗良十三世，象徵守住歐洲大門的歷史戰役。\n\n畫中描繪騎在白馬上的索比斯基將捷報交給身旁修士轉呈教宗，後方披著白色羽翼的騎兵與滿地戰利品細節豐富，是館內少見的近代歷史巨作。",
         signs: [
-          { it: "Stanze di Raffaello", zh: "✅ 強烈建議走這條！往拉斐爾畫室（看雅典學院）" },
-          { it: "Percorso Breve", zh: "⚠️ 快速捷徑（直下西斯汀，會錯過拉斐爾畫室！）" },
-          { it: "Sala Sobieski", zh: "索比斯基廳（巨幅騎兵油畫地標）" }
+          { it: "Stanze di Raffaello", zh: "拉斐爾畫室（看雅典學院）" },
+          { it: "Percorso Breve", zh: "捷徑往西斯汀禮拜堂（會錯過拉斐爾畫室）" },
+          { it: "Sala Sobieski", zh: "索比斯基廳" }
         ],
         warningType: "danger",
-        warning: "🚨 看到巨幅戰爭油畫後，請朝著「Stanze di Raffaello（拉斐爾畫室）」走！千萬別誤走「Percorso Breve（快速捷徑）」下樓！",
-        artworks: [],
-        speechText: "走出地圖長廊看到整面牆巨大的騎兵戰爭油畫時，指標會分成拉斐爾畫室和西斯汀快速捷徑，一定要認明拉斐爾畫室走過去才能看到雅典學院，逛完一樣會順路接到西斯汀禮拜堂。"
+        warning: "走出地圖長廊看到整面巨幅戰爭油畫後，沿著「Stanze di Raffaello（拉斐爾畫室）」指標走過去。別誤走「Percorso Breve（快速捷徑）」下樓！",
+        artworks: []
       },
       {
         id: 8,
         num: "08",
-        title: "拉斐爾畫室：四大宮殿全解析（康斯坦丁➔伊利奧多羅➔簽字廳➔博爾戈火災廳）",
-        it: "Stanze di Raffaello（拉斐爾畫室・四連教宗居室）",
+        title: "拉斐爾畫室",
+        it: "Stanze di Raffaello",
         floor: "2 樓教宗原居室（共 4 間相通）",
         routes: ["full", "classic"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg/960px-The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg",
-        photoCaption: "實景對照：第 3 間簽字廳（Stanza della Segnatura）正牆上的不朽神作《雅典學院》（本區共含 4 大展室與 7 幅重點壁畫）",
+        photoCaption: "第 3 間簽字廳（Stanza della Segnatura）正牆上的不朽神作《雅典學院》（本區共含 4 大展室與 7 幅重點壁畫）",
         checkLandmark: "看到這畫面就對了：依序走過康斯坦丁大廳 ➔ 伊利奧多羅廳 ➔ 簽字廳《雅典學院》 ➔ 博爾戈火災廳",
-        scene: "四間相通的教宗私人居室，牆壁天花板鋪滿文藝復興濕壁畫！依序走過：① 面積最大的「康斯坦丁大廳」➔ ② 彰顯神蹟的「伊利奧多羅廳」➔ ③ 藏有《雅典學院》的「簽字廳」➔ ④ 原教廷最高法院「博爾戈火災廳」。",
-        deepStory: "① 康斯坦丁大廳面積最大，由拉斐爾設計、過世後由學生完成，描繪首位信奉天主教的羅馬皇帝康斯坦丁故事，必看《十字架顯聖／戰役》與《康斯坦丁的洗禮》。\n\n② 伊利奧多羅廳彰顯神蹟與教宗地位，必看《良一世與阿提拉的對峙》與《解救聖伯多祿》——拉斐爾利用牆下真實門洞兩旁畫出對稱階梯，結合透視錯覺與三種光源營造驚險劫獄感。\n\n③ 簽字廳象徵真善美，一面是拉斐爾在羅馬首作《聖禮的爭辯》，對面是巔峰神作《雅典學院》，巧妙連結前方真實拱門與畫中階梯建築，讓古今哲學家齊聚一堂。\n\n④ 博爾戈火災廳原為教廷最高法院會議室，《博爾戈火災》描繪九世紀聖伯多祿教堂旁大火，在教宗利奧四世祈禱下奇蹟熄滅。",
-        funFacts: [
-          {
-            id: "fact-michelangelo-boots",
-            title: "🥾 趣味冷知識：中央兩人拿的書，就是辨識身分的線索。",
-            text: "柏拉圖拿的是《蒂邁歐篇》，亞里斯多德拿的是《倫理學》。所以辨認他們，不必只靠紅衣、藍衣或手勢；書名也是拉斐爾留下的線索。"
-          }
-        ],
+        scene: "四間相通的教宗私人居室，牆面與天花板鋪滿文藝復興濕壁畫，依序走過：\n1. 面積最大、由拉斐爾設計並交給學生完成的「康斯坦丁大廳」\n2. 彰顯教宗神蹟的「伊利奧多羅廳」\n3. 代表真善美、藏有《雅典學院》的「簽字廳」\n4. 原教廷最高法院會議室「博爾戈火災廳」\n\n第 3 間簽字廳《雅典學院》中央兩人拿的書其實也是辨識線索——柏拉圖拿的是《蒂邁歐篇》，亞里斯多德拿的是《倫理學》，不必只靠紅袍、藍袍或手勢就能認出他們。",
         signs: [
-          { it: "Sala di Costantino", zh: "第 1 間：康斯坦丁大廳（面積最大，拉斐爾設計、學生完成）" },
-          { it: "Stanza di Eliodoro", zh: "第 2 間：伊利奧多羅廳（彰顯神蹟：良一世與阿提拉、解救聖伯多祿）" },
-          { it: "Stanza della Segnatura", zh: "第 3 間：簽字廳（真善美：《雅典學院》、《聖禮的爭辯》）" },
-          { it: "Stanza dell'Incendio del Borgo", zh: "第 4 間：博爾戈火災廳（教廷最高法院舊址：《博爾戈火災》）" }
+          { it: "Sala di Costantino", zh: "第 1 室：康斯坦丁大廳" },
+          { it: "Stanza di Eliodoro", zh: "第 2 室：伊利奧多羅廳" },
+          { it: "Stanza della Segnatura", zh: "第 3 室：簽字廳（《雅典學院》）" },
+          { it: "Stanza dell'Incendio del Borgo", zh: "第 4 室：博爾戈火災廳" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-constantine-cross",
-            name: "第1室〈康斯坦丁對馬克斯提烏斯的戰役／十字架顯聖〉",
-            itName: "Battle of Constantine against Maxentius / Vision of the Cross（康斯坦丁大廳）",
+            name: "第1室 康斯坦丁大廳〈十字架顯聖〉",
+            itName: "Vision of the Cross / Battle of Constantine",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/School_of_Raphael_-_Vision_of_the_Cross.jpg/960px-School_of_Raphael_-_Vision_of_the_Cross.jpg",
             extraPhotos: [
               {
@@ -3194,15 +3196,15 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           },
           {
             id: "art-constantine-baptism",
-            name: "第1室〈康斯坦丁的洗禮〉",
-            itName: "Baptism of Constantine（康斯坦丁大廳 Sala di Costantino）",
+            name: "第1室 康斯坦丁大廳〈康斯坦丁的洗禮〉",
+            itName: "Baptism of Constantine",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Raphael_Baptism_Constantine.jpg/960px-Raphael_Baptism_Constantine.jpg",
             tip: "描繪羅馬首位基督教皇帝康斯坦丁大帝跪在洗禮池前接受教宗施洗的莊嚴時刻。"
           },
           {
             id: "art-leo-attila",
-            name: "第2室〈良一世與阿提拉的對峙〉（附同廳另兩幅神蹟壁畫）",
-            itName: "Encounter of Leo the Great with Attila（伊利奧多羅廳 Stanza di Eliodoro）",
+            name: "第2室 伊利奧多羅廳〈良一世與阿提拉〉",
+            itName: "Encounter of Leo the Great with Attila",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Raphael_-_The_Meeting_of_Leo_the_Great_and_Attila.jpg/960px-Raphael_-_The_Meeting_of_Leo_the_Great_and_Attila.jpg",
             extraPhotos: [
               {
@@ -3220,15 +3222,15 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           },
           {
             id: "art-stpeter",
-            name: "第2室〈解救聖伯多祿〉",
-            itName: "Liberation of St Peter（伊利奧多羅廳 Stanza di Eliodoro・窗門正上方）",
+            name: "第2室 伊利奧多羅廳〈解救聖伯多祿〉",
+            itName: "Liberation of St Peter",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Raphael_-_Deliverance_of_Saint_Peter.jpg/960px-Raphael_-_Deliverance_of_Saint_Peter.jpg",
-            tip: "全廳最精彩！利用下方真實門洞兩側畫階梯，右邊天使使士兵睡著救人、左邊士兵挨罵，光影透視堪比電影。"
+            tip: "全廳最巧思的構圖！拉斐爾直接利用牆面下方的真實門洞當背景，在左右兩邊畫出對稱階梯和三種不同光源（天使聖光、月光與火把光）。\n\n右邊天使使看守士兵睡著、帶著聖伯多祿悄悄逃獄，左邊則是士兵發現人不見正急著報告。"
           },
           {
             id: "art-disputa",
-            name: "第3室〈聖禮的爭辯〉（附同廳〈帕納索斯山〉）",
-            itName: "Disputation over the Most Holy Sacrament（簽字廳・《雅典學院》正對面）",
+            name: "第3室 簽字廳〈聖禮的爭辯〉",
+            itName: "Disputation over the Most Holy Sacrament",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Disputa_del_Sacramento_%28Rafael%29.jpg/960px-Disputa_del_Sacramento_%28Rafael%29.jpg",
             extraPhotos: [
               {
@@ -3237,109 +3239,133 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "第 3 室簽字廳另一面代表「美（藝術與詩歌）」的壁畫〈帕納索斯山（The Parnassus）〉：太陽神阿波羅在山頂拉琴，荷馬、但丁與九位繆斯女神環繞四周！"
               }
             ],
-            tip: "拉斐爾在羅馬首幅濕壁畫！上層上帝、耶穌與聖母聖約翰，下層人間聖徒圍繞聖壇爭論彌撒聖禮。"
+            tip: "拉斐爾剛到羅馬時畫的第一幅濕壁畫，代表「善與神學」。\n\n畫面分成天上與人間兩層：上方雲端坐著上帝、耶穌與聖母、聖約翰，下方則是教宗、神學家與詩人但丁等人圍著中央聖體祭壇熱烈討論。"
           },
           {
             id: "art-athens",
-            name: "第3室〈雅典學院〉（全人物放大截圖＋穿大靴子的米開朗基羅）",
-            itName: "School of Athens（簽字廳 Stanza della Segnatura）",
+            name: "第3室 簽字廳〈雅典學院〉",
+            itName: "School of Athens",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg/960px-The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg",
             extraPhotos: [
               {
                 url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Sanzio_01_Plato_Aristotle.jpg/500px-Sanzio_01_Plato_Aristotle.jpg",
                 shortLabel: "柏拉圖＆亞里斯多德",
-                caption: "《雅典學院》正中央放大截圖：穿紅袍指天的是柏拉圖（容貌畫成達文西），穿藍袍掌心向下的是他的學生亞里斯多德！"
+                caption: "《雅典學院》正中央放大截圖：穿紅袍指天的是柏拉圖（普遍認為借用了達文西的容貌），穿藍袍掌心向下的是他的學生亞里斯多德！"
               },
               {
                 url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Sanzio_01_Heraclitus.jpg/500px-Sanzio_01_Heraclitus.jpg",
                 shortLabel: "穿大靴子米開朗基羅",
-                caption: "《雅典學院》前排階梯放大截圖：左手撐頭、右手拿筆，倚著石塊沉思的人，則是以米開朗基羅肖像呈現的赫拉克利特。"
+                caption: "《雅典學院》前排階梯放大截圖：左手撐頭、右手拿筆倚著石塊沉思的赫拉克利特，一般認為是拉斐爾以米開朗基羅為原型補畫上去的。"
               },
               {
                 url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Sanzio_01_Pythagoras.jpg/500px-Sanzio_01_Pythagoras.jpg",
                 shortLabel: "畢達哥拉斯寫書",
-                caption: "《雅典學院》左下方放大截圖：專注拿著大書本振筆疾書的就是發明畢氏定理的數學家「畢達哥拉斯」！"
+                caption: "《雅典學院》左下方放大截圖：低頭振筆疾書、前方小黑板畫著音律比例圖的就是古希臘數學家「畢達哥拉斯」！"
               },
               {
                 url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Sanzio_01_Euclid.jpg/500px-Sanzio_01_Euclid.jpg",
                 shortLabel: "歐幾里得拿圓規",
-                caption: "《雅典學院》右下方放大截圖：歐幾里得正用圓規教授幾何。"
+                caption: "《雅典學院》右下方放大截圖：彎腰用圓規在石板上示範幾何學的歐幾里得（常被認為借用了建築師布拉曼特的容貌）。"
               }
             ],
-            tip: "拉斐爾巔峰神作！後方左為阿波羅、右為雅典娜；必找中央紅袍柏拉圖與藍袍亞里斯多德、右二黑帽拉斐爾自畫像、左下寫書畢達哥拉斯、右下拿圓規歐幾里得，以及前排穿大靴子，倚著石塊沉思的人，則是以米開朗基羅肖像呈現的赫拉克利特。"
+            tip: "拉斐爾把不同時代的古希臘哲學家與科學家全聚在同一座殿堂裡。中央紅袍指天的是柏拉圖（普遍認為借用了達文西的容貌，主張追求精神理念）、藍袍掌心向下的是學生亞里斯多德（注重現實觀察）。\n\n另外可找右邊戴黑帽看向觀眾的拉斐爾自畫像、左下寫書的畢達哥拉斯、右下拿圓規的歐幾里得，以及前排穿大靴子倚著石塊沉思、一般認為以米開朗基羅為原型補畫的赫拉克利特。"
           },
           {
             id: "art-borgo-fire",
-            name: "第4室〈博爾戈火災〉",
-            itName: "Fire in the Borgo（博爾戈火災廳 Stanza dell'Incendio del Borgo）",
+            name: "第4室 博爾戈火災廳〈博爾戈火災〉",
+            itName: "Fire in the Borgo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Raphael_-_Fire_in_the_Borgo.jpg/960px-Raphael_-_Fire_in_the_Borgo.jpg",
-            tip: "九世紀聖伯多祿教堂旁大火，災民攀牆背父逃生，遠方教宗利奧四世舉手祈禱後大火奇蹟熄滅。"
+            tip: "畫的是西元 847 年羅馬老聖彼得教堂旁的一場大火，遠方陽台上教宗利奧四世舉手祈禱後，大火便奇蹟熄滅。\n\n拉斐爾還巧妙借用了古羅馬史詩《埃涅阿斯紀》的典故，在左下角畫了一位年輕人背著年邁父親逃出火場，把羅馬建城傳說與教宗神蹟結合在一起。"
           }
-        ],
-        speechText: "歡迎來到拉斐爾畫室，四間相通的教宗居室。第一間康斯坦丁大廳面積最大，由拉斐爾設計、學生完成，必看天際出現十字架預告勝利的十字架顯聖，以及康斯坦丁的洗禮。第二間伊利奧多羅廳彰顯神蹟，必看教宗良一世與匈奴領袖阿提拉的對峙，以及利用牆下真實門洞兩旁畫出階梯、天使施法營救聖伯多祿的透視神作。第三間簽字廳象徵真善美，一邊是聖禮的爭辯，對面就是不朽名作雅典學院！畫裡必找中央紅袍柏拉圖和藍袍亞里斯多德、右邊數來第二位戴黑帽的拉斐爾自己、左下寫書的畢達哥拉斯、右下拿圓規的歐幾里得，還有前排唯一穿著大靴子、倚著石塊沉思的人，則被認為是以米開朗基羅肖像呈現的赫拉克利特。最後第四間博爾戈火災廳，看九世紀教堂旁大火在教宗祈禱下奇蹟熄滅。"
+        ]
       },
       {
         id: 9,
         num: "09",
-        title: "波吉亞公寓與現代宗教藝術館（隱藏梵谷真跡）",
-        it: "Appartamento Borgia & Collezione d'Arte Contemporanea（波吉亞公寓與現代館）",
+        title: "波吉亞公寓與現代館",
+        it: "Appartamento Borgia & Collezione d'Arte Contemporanea",
         floor: "1 樓過渡展區（下樓往西斯汀必經）",
         routes: ["full", "classic"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Appartamento_borgia%2C_05.JPG/960px-Appartamento_borgia%2C_05.JPG",
-        photoCaption: "實景對照：金藍配色、繁複華麗的波吉亞公寓彩繪拱頂（走出去會突然變成現代美術館）",
+        photoCaption: "金藍配色、繁複華麗的波吉亞公寓彩繪拱頂（走出去會突然變成現代美術館）",
         checkLandmark: "看到這畫面就對了：濃烈金藍色拱頂房間 ➔ 接著瞬間變身純白現代畫廊",
-        scene: "離開第 4 間拉斐爾畫室下樓，先經過金藍配色的華麗「波吉亞公寓」，接著畫風突然 180 度轉變，進入純白極簡的「現代宗教藝術館」。",
-        deepStory: "波吉亞公寓原本供教宗亞歷山大六世居住與接見訪客。\n\n接著穿過現代宗教藝術館時別急著衝過，牆上悄悄藏著梵谷親筆《聖母憐子圖》、馬諦斯、夏卡爾與達利真跡！",
+        scene: "離開第 4 間拉斐爾畫室下樓後，依序會經過兩區風格反差極大的空間：\n1. 15 世紀末教宗亞歷山大六世住過的「波吉亞公寓」，由畫家賓圖里基奧領銜在拱頂與牆面鋪滿金箔浮雕與濃烈藍金濕壁畫\n2. 1973 年由教宗保祿六世創立的「現代宗教藝術館」，一口氣收藏梵谷、羅丹、高更、馬諦斯與達利等近現代名家作品，走完就準備進入西斯汀禮拜堂",
         signs: [
-          { it: "Appartamento Borgia", zh: "波吉亞公寓（金藍華麗拱頂）" },
-          { it: "Collezione d'Arte Contemporanea", zh: "現代宗教藝術館（藏有梵谷與馬諦斯）" },
-          { it: "Cappella Sistina", zh: "往西斯汀禮拜堂（順路馬上就到了！）" }
+          { it: "Appartamento Borgia", zh: "波吉亞公寓" },
+          { it: "Collezione d'Arte Contemporanea", zh: "現代宗教藝術館（梵谷、羅丹、高更）" },
+          { it: "Cappella Sistina", zh: "往西斯汀禮拜堂" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
+            id: "art-borgia-catherine",
+            name: "波吉亞公寓 賓圖里基奧《聖凱薩琳的爭辯》",
+            itName: "Disputa di Santa Caterina - Pinturicchio",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Pinturicchio_-_St_Catherine%27s_Disputation_-_WGA17820.jpg/960px-Pinturicchio_-_St_Catherine%27s_Disputation_-_WGA17820.jpg",
+            tip: "波吉亞公寓「諸聖廳」最華麗的主牆壁畫，背景畫著貼有立體金箔裝飾的君士坦丁凱旋門，描繪亞歷山卓的聖凱薩琳在羅馬皇帝面前與五十位學者辯論信仰。\n\n畫面中央的金髮少女聖凱薩琳，民間傳說常猜測是以教宗亞歷山大六世著名的女兒「盧克雷齊亞・波吉亞」為模特兒（不過藝術史學界對此並無定論）。"
+          },
+          {
+            id: "art-borgia-resurrection",
+            name: "波吉亞公寓 賓圖里基奧《耶穌復活與教宗亞歷山大六世》",
+            itName: "Resurrezione - Pinturicchio",
+            photoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/53/Pinturicchio_-_The_Resurrection_-_WGA17810.jpg",
+            tip: "位於波吉亞公寓「奧秘廳」，基督在鑲滿金色立體灰泥圓點的聖光中升起。\n\n最值得細看的是左下角披著華麗金錦斗篷、脫下教宗三重冕跪地合十的老者，正是這座公寓的主人——出身波吉亞家族、歷史上評價兩極的教宗亞歷山大六世本人寫實側面像。"
+          },
+          {
             id: "art-vangogh",
-            name: "梵谷《聖母憐子圖》（隱藏彩蛋）",
-            itName: "Pietà - Vincent van Gogh（現代宗教藝術館內）",
+            name: "現代宗教藝術館 梵谷《聖母憐子圖》",
+            itName: "Pietà - Vincent van Gogh",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Vincent_van_gogh%2C_piet%C3%A0_%28da_delacroix%29%2C_1889_circa_%28musei_vaticani%29_02.jpg/960px-Vincent_van_gogh%2C_piet%C3%A0_%28da_delacroix%29%2C_1889_circa_%28musei_vaticani%29_02.jpg",
-            tip: "梵諦岡真的藏有梵谷真跡！這是他在精神療養院時期用招牌漩渦筆觸畫的《聖母憐子圖》。"
+            tip: "很多人不知道梵諦岡也藏有梵谷真跡。\n\n這是 1889 年他在法國聖雷米療養院休養時，看著德拉克洛瓦的版畫臨摹重繪的小幅《聖母憐子圖》，用他招牌的藍黃色調與激動筆觸描繪耶穌受難後躺在聖母懷裡的瞬間。"
+          },
+          {
+            id: "art-rodin-thinker",
+            name: "現代宗教藝術館 羅丹《沉思者》",
+            itName: "Il Pensatore - Auguste Rodin",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Auguste_rodin%2C_il_pensatore%2C_1880_ca.jpg/960px-Auguste_rodin%2C_il_pensatore%2C_1880_ca.jpg",
+            tip: "現代宗教藝術館裡也看得到法國雕塑大師羅丹代表作《沉思者》的石膏上色版。\n\n這尊托腮俯視的男子最初是羅丹為巨型浮雕門《地獄之門》（取材自但丁《神曲》）頂端設計的人物，凝視人間苦難與命運陷入深思，剛好和下一站西斯汀禮拜堂的《最後的審判》相互呼應。"
+          },
+          {
+            id: "art-gauguin",
+            name: "現代宗教藝術館 高更《清心的人有福了》",
+            itName: "Beati i puri di cuore - Paul Gauguin",
+            photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Paul_gauguin%2C_matteo_5-8_beati_i_puri_di_cuore%2C_1892_ca..JPG/960px-Paul_gauguin%2C_matteo_5-8_beati_i_puri_di_cuore%2C_1892_ca..JPG",
+            tip: "與梵谷同時期的後印象派大師高更罕見的木板浮雕彩繪，右下角刻著馬太福音五章八節「MAT 5-8（清心的人有福了）」。\n\n左上角為十字架上的受難基督，右側一排披著深色斗篷低頭祈禱的人物，保留了天然木紋與質樸粗獷的雕刻刀痕。"
           }
-        ],
-        speechText: "走出第四間拉斐爾畫室下樓，會先經過金藍配色的波吉亞公寓。接著畫風突然變成純白現代美術館，別急著衝過去，牆上悄悄藏著梵谷親筆的聖母憐子圖，還有馬諦斯與達利真跡。走完這幾間就準備進入西斯汀禮拜堂了。"
+        ]
       },
       {
         id: 10,
         num: "10",
-        title: "終極高潮：西斯汀禮拜堂（米開朗基羅雙重奇蹟）",
-        it: "Cappella Sistina（西斯汀禮拜堂・現場嚴禁拍照與交談）",
+        title: "西斯汀禮拜堂",
+        it: "Cappella Sistina",
         floor: "1 樓核心聖殿",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/CAPPELLA_SISTINA_Ceiling.jpg/960px-CAPPELLA_SISTINA_Ceiling.jpg",
         photoCaption: "官方檔案對照：米開朗基羅耗時四年繪製的天頂《創世紀》（現場嚴禁舉起手機或相機拍照！）",
         checkLandmark: "進門前先看圖背重點：頭頂 9 幅《創世紀》＋祭壇巨牆《最後的審判》",
-        scene: "穿過小木門踏進挑高 20 公尺的神聖殿堂「西斯汀禮拜堂」，這裡也是秘密選舉新教宗的場地。現場嚴禁拍照與說話，建議找兩側長石凳坐下慢慢仰望。",
-        deepStory: "① 天花板《創世紀》：1508 年米開朗基羅站在高空鷹架苦畫四年！中軸正中央是《創造亞當》，上帝背後飄揚的暗紅披風形狀像極人類大腦橫切面，象徵賜予智慧。\n\n② 祭壇巨牆《最後的審判》：60 歲米開朗基羅重返繪製的藍色史詩！必找兩大彩蛋：耶穌右下方聖人手提的痛苦人皮被認為是米開朗基羅自畫像；最右下角長著驢耳朵、被毒蛇纏住的地獄判官，被解讀為影射曾批評這幅作品的教廷禮儀官。\n\n③ 出口提醒：面對祭壇，自由行散客請走【左後方】出口；右後方僅供官方導覽團直通聖彼得大教堂，散客會被請回。",
+        scene: "穿過小木門踏進建於 15 世紀末、挑高約 20 公尺的「西斯汀禮拜堂」，這裡不僅是教宗的私人禮拜堂，更是歷代樞機主教舉行秘密會議（Conclave）選出新教宗的神聖殿堂。\n\n禮拜堂由天頂《創世紀》、祭壇大牆《最後的審判》與兩側壁畫組成，建議找兩側長石凳坐下慢慢仰望。",
         signs: [
-          { it: "SILENZIO", zh: "🚫 保持絕對安靜" },
-          { it: "VIETATO FOTOGRAFARE", zh: "🚫 嚴禁拍照、錄影" },
-          { it: "Uscita（左後方）", zh: "✅ 一般自由行散客出口（往圖書館折返）" },
-          { it: "Gruppi Autorizzati（右後方）", zh: "⛔ 官方授權導覽團專用道（散客勿進）" }
+          { it: "SILENZIO", zh: "保持絕對安靜" },
+          { it: "VIETATO FOTOGRAFARE", zh: "嚴禁拍照、錄影" },
+          { it: "Uscita（左後方）", zh: "一般散客出口（往圖書館折返）" },
+          { it: "Gruppi Autorizzati（右後方）", zh: "官方授權導覽團專用道（散客勿進）" }
         ],
         warningType: "danger",
-        warning: "🚫 裡面嚴禁拍照錄影與交談，請先在門外聽完語音導覽並收起手機！散客離開時面對祭壇走「左後方出口」。",
+        warning: "🚫 裡面嚴禁拍照錄影與交談，請先在門外聽完語音導覽並收起手機！離開時面對祭壇，自由行散客請走【左後方】出口（右後方通道僅限官方導覽團直通聖彼得大教堂，散客會被請回）。",
         artworks: [
           {
             id: "art-adam",
-            name: "米開朗基羅《創造亞當》（天頂中軸）",
-            itName: "La Creazione di Adamo（天花板中段）",
+            name: "禮拜堂天頂 米開朗基羅《創造亞當》",
+            itName: "La Creazione di Adamo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Creation_of_Adam_Michelangelo.jpg/960px-Creation_of_Adam_Michelangelo.jpg",
-            tip: "指尖即將相觸的經典瞬間！上帝背後暗紅披風形狀呼應人類大腦橫切面，左手臂下攬著尚未被創造的夏娃。"
+            tip: "1508 年起米開朗基羅站在高空鷹架上苦畫四年，完成天頂《創世紀》。正中央的《創造亞當》刻意讓上帝與亞當的指尖保留一點點空隙，抓住生命火花即將傳過去的那一瞬間。\n\n近代也有醫學與藝術研究者提出假說，認為上帝背後飄揚的暗紅披風輪廓酷似人類大腦橫切面，可能暗喻賦予人類理性與智慧；而他左手臂下攬著的女子，學者多半解讀為尚未誕生的夏娃（也有神聖智慧或聖母瑪利亞等不同說法）。"
           },
           {
             id: "art-judgment",
-            name: "米開朗基羅《最後的審判》（祭壇整面巨牆・附兩大彩蛋特寫）",
-            itName: "Il Giudizio Universale（盡頭祭壇大牆）",
+            name: "祭壇巨牆 米開朗基羅《最後的審判》",
+            itName: "Il Giudizio Universale",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_%28Michelangelo%29.jpg/960px-Last_Judgement_%28Michelangelo%29.jpg",
             extraPhotos: [
               {
@@ -3353,65 +3379,61 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "《最後的審判》彩蛋特寫②：最右下角長著驢耳朵、被巨蛇纏繞下體的地獄判官米諾斯——被解讀為影射曾批評這幅作品的教廷禮儀官。"
               }
             ],
-            tip: "必找兩大彩蛋：基督右下方聖人提著的痛苦人皮被認為是米開朗基羅自畫像；右下角驢耳朵地獄判官則被解讀為影射曾批評這幅作品的教廷禮儀官。"
+            tip: "米開朗基羅 60 歲時重回西斯汀畫的祭壇大牆，描繪世界末日基督降臨審判善惡。\n\n畫裡有兩個著名的彩蛋：基督右下方殉道聖人手裡提著的那張痛苦人皮，常被認為是米開朗基羅本人的自畫像；最右下角長著驢耳朵、被毒蛇纏住的地獄判官，則被解讀為影射當年曾批評這幅裸體畫不雅的教廷禮儀官。"
           },
           {
             id: "art-botticelli",
-            name: "波提切利等大師的兩側牆壁壁畫",
-            itName: "Storie di Mosè e di Cristo（左右側牆中層）",
+            name: "禮拜堂左右側牆 波提切利等大師壁畫",
+            itName: "Storie di Mosè e di Cristo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg/960px-Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg",
-            tip: "兩側牆壁有波提切利等佛羅倫斯大師繪製的摩西與耶穌生平壁畫，同樣是國寶級水準。"
+            tip: "在米開朗基羅動筆畫天花板之前，教宗其實先找了波提切利、佩魯吉諾、基蘭達奧等佛羅倫斯大師，把禮拜堂左右兩面牆畫滿摩西與耶穌生平的故事——大家常只顧著仰望頭頂，別忘了這兩排牆壁也都是文藝復興初期的一流名作。"
           }
-        ],
-        speechText: "進小木門前請先收起手機！西斯汀禮拜堂是秘密選舉新教宗的聖殿，裡面嚴禁拍照錄影和說話，建議坐上兩側石凳慢慢仰望。二十公尺高的天花板，是米開朗基羅苦畫四年的創世紀，正中央創造亞當裡，上帝背後的暗紅披風形狀像極了人類大腦橫切面。盡頭祭壇巨牆則是最後的審判，記住兩個必找彩蛋：基督右下方聖人手裡提著的痛苦人皮，就是米開朗基羅自畫像；最右下角長著驢耳朵的地獄判官，則是他報復愛打小報告的教廷官員。欣賞完面對祭壇，自由行散客記得走左後方的出口離開。"
+        ]
       },
       {
         id: 11,
         num: "11",
-        title: "梵諦岡圖書館折返長廊、書店與郵局寄明信片",
-        it: "Salone Sistino & Poste Vaticane（圖書館長廊與梵諦岡郵局）",
+        title: "折返長廊、書店與郵局",
+        it: "Salone Sistino & Poste Vaticane",
         floor: "1 樓折返動線（步行約 10～15 分鐘）",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_%281%29.JPG/960px-0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_%281%29.JPG",
-        photoCaption: "實景對照：離開西斯汀禮拜堂後典雅明亮的梵諦岡圖書館折返長廊",
+        photoCaption: "離開西斯汀禮拜堂後典雅明亮的梵諦岡圖書館折返長廊",
         checkLandmark: "看到這畫面就對了：整排壁畫天花板與典雅展示櫃的折返長廊",
-        scene: "從西斯汀左後方出來，走上一條彩繪天花板綿延的典雅折返長廊（原梵諦岡圖書館展廊），沿途會經過洗手間與官方書店。",
-        deepStory: "這段折返路步行約 10～15 分鐘，正好讓看天花板看酸的脖子休息一下。\n\n推薦在官方書店（Bookshop）買張名畫明信片，快到出口中庭時找黃色標誌的「Poste Vaticane（梵諦岡郵局）」貼郵票寄出，就能蓋上全世界最小國家的專屬郵戳！",
+        scene: "從西斯汀左後方出來，會走進昔日梵諦岡宗座圖書館長廊（Salone Sistino）的展示空間，兩邊留著整排彩繪壁畫與典雅木櫃。這段折返長廊約需步行 10～15 分鐘讓看天花板看酸的脖子放鬆一下，沿途有洗手間；推薦在官方書店（Bookshop）買張名畫明信片，快到出口中庭時找黃色標誌的「Poste Vaticane（梵諦岡郵局）」貼郵票寄出，可蓋全世界最小國家的專屬郵戳。",
         signs: [
-          { it: "Uscita", zh: "往出口方向（順著指標折返）" },
-          { it: "Bookshop", zh: "官方紀念品書店（推薦買明信片）" },
-          { it: "Poste Vaticane", zh: "梵諦岡郵局（蓋專屬國家郵戳）" },
-          { it: "Bagni", zh: "出口沿線洗手間" }
+          { it: "Uscita", zh: "往出口方向" },
+          { it: "Bookshop", zh: "官方紀念品書店" },
+          { it: "Poste Vaticane", zh: "梵諦岡郵局（可寄明信片蓋郵戳）" },
+          { it: "Bagni", zh: "洗手間" }
         ],
         warningType: "",
         warning: "",
-        artworks: [],
-        speechText: "離開西斯汀禮拜堂後，這條典雅的折返長廊大約要走十到十五分鐘，剛好讓脖子放鬆一下。沿途有官方紀念品書店，很推薦在書店買張明信片，快到出口中庭時找黃色標誌的梵諦岡郵局貼郵票寄回家，就能蓋上全世界最小國家的獨特郵戳。"
+        artworks: []
       },
       {
         id: 12,
         num: "12",
-        title: "雙螺旋樓梯終點 ＆ 出館往聖彼得大教堂",
-        it: "Scala Elicoidale / Scala del Momo（雙螺旋樓梯出口）",
+        title: "雙螺旋樓梯出口",
+        it: "Scala Elicoidale / Scala del Momo",
         floor: "終點盤旋下樓 ➔ 回到北側城牆大門",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spiral_staircase_in_the_Vatican_Museums.jpg/960px-Spiral_staircase_in_the_Vatican_Museums.jpg",
-        photoCaption: "實景對照：建築大師朱塞佩・莫莫設計的《雙螺旋樓梯》，頂端向下俯拍就是經典黃金漩渦機位！",
+        photoCaption: "建築大師朱塞佩・莫莫設計的《雙螺旋樓梯》，頂端向下俯拍就是經典黃金漩渦機位！",
         checkLandmark: "看到這畫面就對了：像蝸牛殼與 DNA 雙螺旋交纏的金色雕花青銅階梯",
-        scene: "跟著「Uscita（出口）」走到終點，眼前出現 1932 年建築師莫莫設計的「雙螺旋樓梯」，陽光從玻璃穹頂灑落，兩條青銅雕花坡道如蝸牛殼般華麗盤旋向下。",
-        deepStory: "這座樓梯像 DNA 雙螺旋一樣，兩條坡道交纏卻永不相交，走起來非常平緩。頂端靠外側欄杆俯拍黃金漩渦，走到最底層中央記得仰拍玻璃圓頂！\n\n出大門前別忘了憑號碼牌去「Guardaroba」領回寄放背包；走出古典大拱門回到馬路後，面向馬路【往右轉】貼著城牆步行約 15 分鐘即達聖彼得廣場！",
+        scene: "跟著「Uscita（出口）」走到終點，就是 1932 年建築師莫莫（Giuseppe Momo）設計的「雙螺旋樓梯」，兩條青銅坡道像 DNA 一樣交纏盤旋卻永不相交，讓進館與出館人潮各自走一條不會相撞，搭配玻璃圓頂採光十分好拍。\n\n下到一樓準備出大門前，記得憑號碼牌去「Guardaroba」領回寄放的大背包或長傘。",
         signs: [
-          { it: "Uscita", zh: "博物館總出口（下雙螺旋樓梯）" },
-          { it: "Guardaroba", zh: "領取寄放行李處（出大門前別忘了！）" },
-          { it: "Piazza San Pietro", zh: "往聖彼得廣場（出大門面向馬路【右轉】沿城牆走 15 分鐘）" }
+          { it: "Uscita", zh: "博物館總出口" },
+          { it: "Guardaroba", zh: "領取寄放行李處（出大門前別忘了）" },
+          { it: "Piazza San Pietro", zh: "往聖彼得廣場（出大門面向馬路右轉走 15 分鐘）" }
         ],
         warningType: "warn",
         warning: "⛪ 往聖彼得大教堂方向：出博物館大門面向馬路後，請「往右轉」緊貼高大城牆步行約 15 分鐘即可抵達聖彼得廣場！",
         artworks: [
           {
             id: "art-spiral",
-            name: "莫莫《雙螺旋樓梯》（附底層仰拍玻璃圓頂）",
-            itName: "Scala Elicoidale（1932 年・出口終點）",
+            name: "出口終點 莫莫《雙螺旋樓梯》",
+            itName: "Scala Elicoidale",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spiral_staircase_in_the_Vatican_Museums.jpg/960px-Spiral_staircase_in_the_Vatican_Museums.jpg",
             extraPhotos: [
               {
@@ -3420,10 +3442,9 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "《雙螺旋樓梯》第 2 個經典打卡機位：走到最底層中央往正上方仰拍，金銅螺旋與圓形玻璃穹頂美得像萬花筒！"
               }
             ],
-            tip: "欄杆刻滿教宗徽章浮雕，頂端俯拍黃金漩渦、底層中央仰拍玻璃圓頂都是必拍經典機位！"
+            tip: "欄杆刻滿教宗徽章浮雕，頂端俯拍黃金漩渦、底層中央仰拍玻璃圓頂都是經典拍照角度。"
           }
-        ],
-        speechText: "恭喜來到終點站雙螺旋樓梯！兩條青銅雕花坡道像 DNA 一樣交纏卻不相交，頂端往下俯拍是經典黃金漩渦，走到最底層也別忘了抬頭仰拍玻璃圓頂。出大門前記得去領回寄放的大背包。走出古典大拱門回到馬路後，如果要去聖彼得大教堂，請面向馬路往右手邊轉，緊貼著梵諦岡城牆走大約十五分鐘就能抵達聖彼得廣場囉。"
+        ]
       }
     ];
 
@@ -3564,7 +3585,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           <text x="386" y="152" text-anchor="middle" fill="#ffe194" font-size="13" font-weight="900">③ 地圖廊</text>
           <text x="386" y="176" text-anchor="middle" fill="#fff" font-size="11">40 幅義大利古地圖</text>
           <rect x="14" y="12" width="452" height="28" rx="6" fill="#7c1c26"/>
-          <text x="240" y="31" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">06 二樓三連長廊：全程筆直往前走即可</text>
+          <text x="240" y="31" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">06 燭台廊、掛毯廊和地圖長廊：筆直往前走</text>
         </svg>`,
         7: `<svg viewBox="0 0 480 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <rect width="480" height="260" fill="#fff4f4"/>
@@ -3694,7 +3715,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       checkedArts: {},
       visitedStops: {},
       collapsedStops: {},
-      expandedTexts: {},
       visualMode: {},
       textScale: 1,
       readingMode: "compact",
@@ -3711,7 +3731,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         } else {
           STOPS_DATA.forEach(s => {
             state.collapsedStops[s.id] = s.id !== 1;
-            state.expandedTexts[s.id] = s.id === 1;
           });
         }
       } catch (e) {
@@ -3732,6 +3751,9 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
        ============================================================ */
     const audioState = {
       activeKey: null,
+      groupKey: null,
+      queue: [],
+      queueIdx: 0,
       isPaused: false,
       title: "",
       currentText: "",
@@ -3739,7 +3761,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       progressPct: 0,
       currentAudioEl: null,
       playToken: 0,
-      // ttsCache: {},
       offlineChunks: [],
       offlineChunkIdx: 0
     };
@@ -3747,16 +3768,25 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     // Strictly remove Latin/Italian words & emoji so only smooth natural Chinese is read aloud
     function sanitizePureChineseSpeech(raw) {
       if (!raw) return "";
+      const cnStep = ["", "第一，", "第二，", "第三，", "第四，", "第五，", "第六，"];
       return raw
+        .replace(/(?:^|\n)\s*([1-6])\.\s*/g, (_, n) => `。${cnStep[Number(n)] || ""}`)
         .replace(/iPhone/gi, "蘋果手機")
         .replace(/3D/gi, "立體")
         .replace(/DNA/gi, "基因")
         .replace(/AI/gi, "智慧")
+        .replace(/1F/gi, "一樓")
+        .replace(/2F/gi, "二樓")
+        .replace(/3F/gi, "三樓")
+        .replace(/4F/gi, "四樓")
         .replace(/[（(][^）)]*[A-Za-zÀ-ÿ][^）)]*[）)]/g, "")
-        .replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’\-–—\s\/\.]*[A-Za-zÀ-ÿ]/g, "")
+        .replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’\-–—\s\/\.·]*[A-Za-zÀ-ÿ]/g, "")
         .replace(/\b[A-Za-zÀ-ÿ]\b/g, "")
+        .replace(/[「『《（(]\s*[」』》）)]/g, "")
+        .replace(/・\s*[·\s]*[：:]\s*/g, "")
         .replace(/[⚠️🚨💡📸🚻📮✨👑⭐⚡★①②③④🚪🎨📷🗺️🔊🎙️📖🪧🧭✅❌⛔⬅➡⬆⬇⛪🎒📍✓○]/g, "")
         .replace(/\n+/g, "。")
+        .replace(/[：:]\s*。/g, "。")
         .replace(/[\s]{2,}/g, " ")
         .replace(/。{2,}/g, "。")
         .trim();
@@ -3897,50 +3927,95 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     }
 
     async function speakText(key, title, rawText) {
-  // 再點同一段的播放按鈕，就停止朗讀。
-  if (audioState.activeKey === key) {
-    stopAudio();
-    return;
-  }
+      // 再點同一段的播放按鈕，就停止朗讀。
+      if (audioState.activeKey === key) {
+        stopAudio();
+        return;
+      }
 
-  const pureText = sanitizePureChineseSpeech(rawText);
-  if (!pureText) return;
+      const pureText = sanitizePureChineseSpeech(rawText);
+      if (!pureText) return;
 
-  // 停止上一段，並取得這次播放的識別值。
-  stopEngines();
-  const myToken = audioState.playToken;
+      // 停止上一段，並清除接力播放佇列。
+      stopEngines();
+      const myToken = audioState.playToken;
 
-  audioState.activeKey = key;
-  audioState.isPaused = false;
-  audioState.title = title;
-  audioState.currentText = pureText;
+      audioState.groupKey = null;
+      audioState.queue = [];
+      audioState.queueIdx = 0;
+      audioState.activeKey = key;
+      audioState.isPaused = false;
+      audioState.title = title;
+      audioState.currentText = pureText;
 
-  const sentences = splitNaturalSentences(pureText);
-  audioState.currentSnippet =
-    sentences[0] || pureText.slice(0, 42);
+      const sentences = splitNaturalSentences(pureText);
+      audioState.currentSnippet = sentences[0] || pureText.slice(0, 42);
+      audioState.progressPct = 0;
 
-  audioState.progressPct = 0;
+      startOfflineChunkedSpeech(myToken, pureText);
+    }
 
-  // 不再呼叫 AI 語音服務，直接使用裝置朗讀。
-  startOfflineChunkedSpeech(myToken, pureText);
-}
+    function playQueueItem(idx) {
+      const item = audioState.queue[idx];
+      if (!item) {
+        stopAudio();
+        return;
+      }
+      stopEngines();
+      const myToken = audioState.playToken;
+      audioState.queueIdx = idx;
+      audioState.activeKey = item.key;
+      audioState.isPaused = false;
+      audioState.title = item.title;
+      audioState.currentText = item.pureText;
+      audioState.currentSnippet = item.chunks[0] || item.pureText.slice(0, 42);
+      startOfflineChunkedSpeech(myToken, item.pureText);
+    }
+
+    function nextQueueItem() {
+      if (!audioState.queue || audioState.queueIdx + 1 >= audioState.queue.length) {
+        stopAudio();
+        return;
+      }
+      playQueueItem(audioState.queueIdx + 1);
+    }
 
     function startOfflineChunkedSpeech(myToken, pureText) {
       if (!("speechSynthesis" in window)) {
         showToast("目前瀏覽器不支援語音播放功能。");
         audioState.activeKey = null;
+        audioState.groupKey = null;
+        audioState.queue = [];
+        audioState.queueIdx = 0;
         updateAudioUI(false);
         return;
       }
 
-      audioState.offlineChunks = splitNaturalSentences(pureText);
+      const inQueue = audioState.queue && audioState.queue.length > 0;
+      audioState.offlineChunks = inQueue ? audioState.queue[audioState.queueIdx].chunks : splitNaturalSentences(pureText);
       audioState.offlineChunkIdx = 0;
-      updateAudioUI(true, "📶 朗讀中");
+      const totalQueueChunks = inQueue
+        ? audioState.queue.reduce((sum, it) => sum + it.chunks.length, 0)
+        : audioState.offlineChunks.length;
+      const priorQueueChunks = inQueue
+        ? audioState.queue.slice(0, audioState.queueIdx).reduce((sum, it) => sum + it.chunks.length, 0)
+        : 0;
+
+      updateAudioUI(true, inQueue ? "🔊 全站導覽播放中" : "🔊 朗讀中");
 
       const speakNextChunk = () => {
         if (myToken !== audioState.playToken) return;
         if (audioState.offlineChunkIdx >= audioState.offlineChunks.length) {
+          if (inQueue && audioState.queueIdx + 1 < audioState.queue.length) {
+            setTimeout(() => {
+              if (myToken === audioState.playToken) playQueueItem(audioState.queueIdx + 1);
+            }, 300);
+            return;
+          }
           audioState.activeKey = null;
+          audioState.groupKey = null;
+          audioState.queue = [];
+          audioState.queueIdx = 0;
           audioState.isPaused = false;
           audioState.progressPct = 0;
           audioState.currentSnippet = "";
@@ -3950,7 +4025,8 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 
         const sentence = audioState.offlineChunks[audioState.offlineChunkIdx];
         audioState.currentSnippet = sentence;
-        audioState.progressPct = Math.round(((audioState.offlineChunkIdx + 1) / audioState.offlineChunks.length) * 100);
+        const doneChunks = priorQueueChunks + audioState.offlineChunkIdx + 1;
+        audioState.progressPct = Math.round((doneChunks / Math.max(1, totalQueueChunks)) * 100);
         updateLiveReadingBar();
 
         const utter = new SpeechSynthesisUtterance(sentence);
@@ -3968,6 +4044,9 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         utter.onerror = () => {
           if (myToken !== audioState.playToken) return;
           audioState.activeKey = null;
+          audioState.groupKey = null;
+          audioState.queue = [];
+          audioState.queueIdx = 0;
           audioState.isPaused = false;
           updateAudioUI(false);
         };
@@ -3988,36 +4067,67 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       if (event) event.stopPropagation();
       const stop = STOPS_DATA.find(s => s.id === stopId);
       if (!stop) return;
-      speakText(`stop-${stop.id}`, `第 ${stop.num} 站 ▸ 全站總覽導覽（${stop.title}）`, stop.speechText);
+      const groupKey = `stop-${stop.id}`;
+      if (audioState.groupKey === groupKey || audioState.activeKey === groupKey) {
+        stopAudio();
+        return;
+      }
+
+      if (state.collapsedStops[stop.id]) {
+        state.collapsedStops[stop.id] = false;
+        saveState();
+        renderStops();
+      }
+
+      // 依序接力播放：提醒 ➔ 現場重點 ➔ 必看名作（不含指標與深度攻略）
+      const rawItems = [];
+      if (stop.warning) {
+        rawItems.push({ key: `warn-${stop.id}`, label: "動線提醒", rawText: stop.warning });
+      }
+      if (stop.scene) {
+        rawItems.push({ key: `scene-${stop.id}`, label: "現場動線與畫面", rawText: stop.scene });
+      }
+      (stop.artworks || []).forEach(art => {
+        rawItems.push({
+          key: `art-${art.id}`,
+          label: art.name,
+          rawText: `${art.name}。${art.tip}`
+        });
+      });
+
+      const prepared = rawItems.map(it => {
+        const pureText = sanitizePureChineseSpeech(it.rawText);
+        return {
+          key: it.key,
+          label: it.label,
+          pureText,
+          chunks: pureText ? splitNaturalSentences(pureText) : []
+        };
+      }).filter(it => it.pureText && it.chunks.length > 0);
+
+      if (!prepared.length) return;
+      prepared.forEach((it, i) => {
+        it.title = `第 ${stop.num} 站（${i + 1}/${prepared.length}）▸ ${it.label}`;
+      });
+
+      audioState.groupKey = groupKey;
+      audioState.queue = prepared;
+      playQueueItem(0);
     }
 
-    function speakSection(event, stopId, sectionType, paraIdx) {
+    function speakSection(event, stopId, sectionType) {
       if (event) event.stopPropagation();
       const stop = STOPS_DATA.find(s => s.id === stopId);
       if (!stop) return;
 
-      if (sectionType === "visual") {
-        speakText(`visual-${stop.id}`, `第 ${stop.num} 站 ▸ 📷 走對確認圖重點`, `${stop.photoCaption}。${stop.checkLandmark}`);
-      } else if (sectionType === "warn" && stop.warning) {
-        speakText(`warn-${stop.id}`, `第 ${stop.num} 站 ▸ ⚠️ 動線重要提醒`, stop.warning);
+      if (sectionType === "warn" && stop.warning) {
+        speakText(`warn-${stop.id}`, `第 ${stop.num} 站 ▸ ⚠️ 動線提醒`, stop.warning);
       } else if (sectionType === "signs") {
         const signText = `第 ${stop.num} 站現場指標中文提醒。` +
           stop.signs.map((sg, idx) => `第 ${idx + 1} 個牌子代表，${sg.zh}`).join("。");
-        speakText(`signs-${stop.id}`, `第 ${stop.num} 站 ▸ 🪧 現場指標中文對照`, signText);
+        speakText(`signs-${stop.id}`, `第 ${stop.num} 站 ▸ 🪧 對應指標`, signText);
       } else if (sectionType === "scene") {
-        speakText(`scene-${stop.id}`, `第 ${stop.num} 站 ▸ 👀 走到這裡會看到的畫面`, stop.scene);
-      } else if (sectionType === "deep") {
-        if (state.readingMode !== "full" && !state.expandedTexts[stop.id]) {
-          state.expandedTexts[stop.id] = true;
-          saveState();
-          renderStops();
-        }
-        speakText(`deep-${stop.id}`, `第 ${stop.num} 站 ▸ 📖 深度攻略（完整全文）`, stop.deepStory);
-      } else if (sectionType === "deep-para") {
-        const paras = stop.deepStory.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
-        const text = paras[paraIdx];
-        if (!text) return;
-        speakText(`deep-${stop.id}-p${paraIdx}`, `第 ${stop.num} 站 ▸ 📖 深度攻略（第 ${paraIdx + 1} 段）`, text);
+        speakText(`scene-${stop.id}`, `第 ${stop.num} 站 ▸ 🧭 展區介紹`, stop.scene);
       }
     }
 
@@ -4027,16 +4137,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       if (!stop) return;
       const art = stop.artworks.find(a => a.id === artId);
       if (!art) return;
-      speakText(`art-${art.id}`, `第 ${stop.num} 站 ▸ 🎨 ${art.name}`, `名作導覽，${art.name}。${art.tip}`);
-    }
-
-    function speakFunFact(event, stopId, factId) {
-      if (event) event.stopPropagation();
-      const stop = STOPS_DATA.find(s => s.id === stopId);
-      if (!stop || !stop.funFacts) return;
-      const fact = stop.funFacts.find(f => f.id === factId);
-      if (!fact) return;
-      speakText(`fact-${fact.id}`, `第 ${stop.num} 站 ▸ 💡 ${fact.title}`, `${fact.title}。${fact.text}`);
+      speakText(`art-${art.id}`, `第 ${stop.num} 站 ▸ 🎨 ${art.name}`, `${art.name}。${art.tip}`);
     }
 
     function speakSignRef(event, signId) {
@@ -4073,7 +4174,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         // Stay on artwork gallery tab when already browsing artworks
       } else {
         switchTab("guide");
-        const match = audioState.activeKey.match(/^(?:stop|visual|warn|signs|scene|deep)-(\d+)/);
+        const match = audioState.activeKey.match(/^(?:stop|warn|signs|scene)-(\d+)/);
         if (match) {
           const sid = Number(match[1]);
           if (state.collapsedStops[sid]) {
@@ -4081,22 +4182,9 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
             saveState();
             renderStops();
           }
-          if (audioState.activeKey.includes("-p") && !state.expandedTexts[sid]) {
-            state.expandedTexts[sid] = true;
-            saveState();
-            renderStops();
-          }
         } else if (audioState.activeKey.startsWith("art-")) {
           const artId = audioState.activeKey.slice(4);
           const owner = STOPS_DATA.find(s => s.artworks.some(a => a.id === artId));
-          if (owner && state.collapsedStops[owner.id]) {
-            state.collapsedStops[owner.id] = false;
-            saveState();
-            renderStops();
-          }
-        } else if (audioState.activeKey.startsWith("fact-")) {
-          const factId = audioState.activeKey.slice(5);
-          const owner = STOPS_DATA.find(s => (s.funFacts || []).some(f => f.id === factId));
           if (owner && state.collapsedStops[owner.id]) {
             state.collapsedStops[owner.id] = false;
             saveState();
@@ -4140,9 +4228,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         target.classList.add("speaking-active");
         const badge = document.createElement("div");
         badge.className = `now-reading-badge ${audioState.isPaused ? "paused" : ""}`;
-        const label = audioState.activeKey.startsWith("stop-")
-          ? (audioState.isPaused ? "⏸ 已暫停朗讀本站總覽" : "目前正在念：本站總覽導覽")
-          : (audioState.isPaused ? "⏸ 已暫停朗讀這一段" : "目前正在念這一段");
+        const label = audioState.isPaused ? "⏸ 已暫停" : "🔊 播放中";
         badge.innerHTML = `<span class="reading-eq"><i></i><i></i><i></i></span><span>${label}</span>`;
 
         if (target.classList.contains("stop-card")) {
@@ -4193,6 +4279,9 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     function stopAudio() {
       stopEngines();
       audioState.activeKey = null;
+      audioState.groupKey = null;
+      audioState.queue = [];
+      audioState.queueIdx = 0;
       audioState.isPaused = false;
       audioState.progressPct = 0;
       audioState.currentSnippet = "";
@@ -4207,6 +4296,8 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       showToast(`語音速度已調整為 ${state.speechRate}x`);
       if (audioState.currentAudioEl) {
         audioState.currentAudioEl.playbackRate = state.speechRate;
+      } else if (audioState.queue && audioState.queue.length > 0 && audioState.groupKey) {
+        playQueueItem(audioState.queueIdx);
       } else if (audioState.activeKey && audioState.currentText) {
         const k = audioState.activeKey;
         const t = audioState.title;
@@ -4216,14 +4307,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       }
     }
 
-    // function setVoiceMode(mode) {
-    //   state.voiceMode = mode;
-    //   document.getElementById("voice-ai").classList.toggle("active", mode === "ai");
-    //   document.getElementById("voice-offline").classList.toggle("active", mode === "offline");
-    //   saveState();
-    //   showToast(mode === "ai" ? "✨ 已切為自然真人感中文導覽" : "📶 已切為純離線本機中文導覽");
-    // }
-
     function updateAudioUI(isVisible, customStatus) {
       const bar = document.getElementById("audio-bar");
       bar.classList.toggle("visible", isVisible);
@@ -4232,15 +4315,20 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 		  customStatus || (
 		    audioState.isPaused
 		      ? "⏸ 朗讀已暫停"
-		      : "🔊 朗讀中"
+		      : (audioState.groupKey ? "🔊 全站導覽播放中" : "🔊 朗讀中")
 		  );
       document.getElementById("btn-audio-pause").textContent = audioState.isPaused ? "▶ 繼續" : "⏸ 暫停";
       document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      const nextBtn = document.getElementById("btn-audio-next");
+      if (nextBtn) {
+        nextBtn.hidden = !(audioState.queue && audioState.queue.length > 1 && audioState.queueIdx < audioState.queue.length - 1);
+      }
       updateLiveReadingBar();
 
       document.querySelectorAll("[data-audio-key]").forEach(btn => {
-        const isThis = btn.getAttribute("data-audio-key") === audioState.activeKey;
-        btn.classList.toggle("speaking", isThis);
+        const k = btn.getAttribute("data-audio-key");
+        const isThis = k === audioState.activeKey || (audioState.groupKey && k === audioState.groupKey);
+        btn.classList.toggle("speaking", !!isThis);
         const defaultLabel = btn.getAttribute("data-default-label") || "🔊 聽這段";
         btn.textContent = isThis ? "⏹ 停止" : defaultLabel;
       });
@@ -4255,6 +4343,35 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     /* ============================================================
        6. Render Stop Cards, Signs & Interactions
        ============================================================ */
+    function formatTipHtml(raw) {
+      if (!raw) return "";
+      return raw.split(/\n{2,}/).map(p => p.trim()).filter(Boolean)
+        .map(p => `<div class="art-tip-para">${p.replace(/\n+/g, "<br>")}</div>`)
+        .join("");
+    }
+
+    function formatSceneHtml(raw) {
+      if (!raw) return "";
+      const blocks = raw.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+      return blocks.map(block => {
+        const lines = block.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        let html = "";
+        let inList = false;
+        lines.forEach(line => {
+          const m = line.match(/^\d+\.\s*(.+)$/);
+          if (m) {
+            if (!inList) { html += '<ol class="scene-list">'; inList = true; }
+            html += `<li>${m[1]}</li>`;
+          } else {
+            if (inList) { html += "</ol>"; inList = false; }
+            html += `<div class="scene-para">${line}</div>`;
+          }
+        });
+        if (inList) html += "</ol>";
+        return `<div class="scene-block">${html}</div>`;
+      }).join("");
+    }
+
     function renderStops() {
       const container = document.getElementById("panel-guide");
       container.innerHTML = STOPS_DATA.map(stop => {
@@ -4262,14 +4379,11 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         const isVisited = !!state.visitedStops[stop.id];
         const isCollapsed = !!state.collapsedStops[stop.id];
         const isActive = state.activeStop === stop.id;
-        const isStoryExpanded = state.readingMode === "full" || !!state.expandedTexts[stop.id];
         const useSvg = state.visualMode[stop.id] === "svg";
-        const isSpeakingStop = audioState.activeKey === `stop-${stop.id}`;
+        const isSpeakingStop = audioState.activeKey === `stop-${stop.id}` || audioState.groupKey === `stop-${stop.id}`;
         const isSpeakingWarn = audioState.activeKey === `warn-${stop.id}`;
         const isSpeakingSigns = audioState.activeKey === `signs-${stop.id}`;
         const isSpeakingScene = audioState.activeKey === `scene-${stop.id}`;
-        const isSpeakingDeep = audioState.activeKey === `deep-${stop.id}`;
-        const deepParas = stop.deepStory.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
         const nextStop = getNextRouteStop(stop.id);
         const stopAllSlides = buildStopArtworkSlides(stop);
 
@@ -4279,7 +4393,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
               <div class="stop-head-left">
 				  <div class="stop-num-col">
 					<div class="stop-num">${isVisited ? "✓" : stop.num}</div>
-					<button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})" title="點擊播放本站完整總覽導覽">
+					<button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})" title="依序播放提醒、現場動線與名作解說">
 					  ${isSpeakingStop ? "⏹ 停止" : "🔊 聽全站"}
 					</button>
 				  </div>
@@ -4301,7 +4415,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
               <!-- Visual Recognition Photo + Offline SVG Switcher (Pure Text Caption, No Voice Button) -->
               <div class="visual-box">
                 <div class="visual-topbar">
-                  <span>📷 走對確認圖</span>
+                  <span>📷 實景</span>
                   <div class="visual-toggle-group">
                     <button class="v-chip ${!useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'photo')">現場實景照</button>
                     <button class="v-chip ${useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'svg')">離線手繪辨識圖</button>
@@ -4336,92 +4450,21 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 </div>
               ` : ""}
 
-              <!-- Italian Signs + Chinese Translation -->
-              <div class="info-box" data-speech-block="signs-${stop.id}">
-                <div class="section-head-row">
-                  <div class="info-label">🪧 現場抬頭找這些指標（義大利文 ➔ 中文對照）</div>
-                  <button class="btn-art-speak ${isSpeakingSigns ? "speaking" : ""}" data-audio-key="signs-${stop.id}" data-default-label="🔊 聽指標" onclick="speakSection(event, ${stop.id}, 'signs')">
-                    ${isSpeakingSigns ? "⏹ 停止" : "🔊 聽指標"}
-                  </button>
-                </div>
-                <div class="sign-chips">
-                  ${stop.signs.map(sg => `
-                    <span class="sign-chip">
-                      <span class="sign-it">${sg.it}</span>
-                      <span class="sign-zh">➔ ${sg.zh}</span>
-                    </span>
-                  `).join("")}
-                </div>
-              </div>
-
-              <!-- What You Will See -->
+              <!-- Zone Overview & Routing -->
               <div class="info-box" data-speech-block="scene-${stop.id}">
                 <div class="section-head-row">
-                  <div class="info-label">👀 走到這裡會看到的畫面</div>
-                  <button class="btn-art-speak ${isSpeakingScene ? "speaking" : ""}" data-audio-key="scene-${stop.id}" data-default-label="🔊 聽這段" onclick="speakSection(event, ${stop.id}, 'scene')">
-                    ${isSpeakingScene ? "⏹ 停止" : "🔊 聽這段"}
+                  <div class="info-label">🧭 展區介紹</div>
+                  <button class="btn-art-speak ${isSpeakingScene ? "speaking" : ""}" data-audio-key="scene-${stop.id}" data-default-label="🔊 聽介紹" onclick="speakSection(event, ${stop.id}, 'scene')">
+                    ${isSpeakingScene ? "⏹ 停止" : "🔊 聽介紹"}
                   </button>
                 </div>
-                <div>${stop.scene}</div>
+                <div>${formatSceneHtml(stop.scene)}</div>
               </div>
-
-              <!-- Expandable Deep Story with Per-Paragraph Audio Buttons -->
-              <div class="deep-story-box" data-speech-block="deep-${stop.id}">
-                <div class="deep-story-head">
-                  <div class="info-label" style="margin:0;">📖 深度攻略與動線看門道（共 ${deepParas.length} 段）</div>
-                  <button class="btn-art-speak ${isSpeakingDeep ? "speaking" : ""}" data-audio-key="deep-${stop.id}" data-default-label="🔊 聽完整攻略" onclick="speakSection(event, ${stop.id}, 'deep')">
-                    ${isSpeakingDeep ? "⏹ 停止" : "🔊 聽完整攻略"}
-                  </button>
-                </div>
-                ${isStoryExpanded ? `
-                  <div class="deep-story-text">
-                    ${deepParas.map((para, pIdx) => {
-                      const pKey = `deep-${stop.id}-p${pIdx}`;
-                      const isSpeakingPara = audioState.activeKey === pKey;
-                      return `
-                        <div class="story-para" data-speech-block="${pKey}">
-                          <div class="story-para-head">
-                            <span>📌 第 ${pIdx + 1} 段（共 ${deepParas.length} 段）</span>
-                            <button class="btn-art-speak ${isSpeakingPara ? "speaking" : ""}" data-audio-key="${pKey}" data-default-label="🔊 聽第 ${pIdx + 1} 段" onclick="speakSection(event, ${stop.id}, 'deep-para', ${pIdx})">
-                              ${isSpeakingPara ? "⏹ 停止" : `🔊 聽第 ${pIdx + 1} 段`}
-                            </button>
-                          </div>
-                          <div>${para}</div>
-                        </div>
-                      `;
-                    }).join("")}
-                  </div>
-                ` : `
-                  <div class="deep-story-text clamped">${stop.deepStory.replace(/\n\n+/g, "<br><br>")}</div>
-                `}
-                ${state.readingMode !== "full" ? `
-                  <button class="btn-expand-text" onclick="toggleDeepText(${stop.id})">
-                    ${isStoryExpanded ? "▲ 收合長文摘要" : `▼ 展開全部 ${deepParas.length} 段（每段都可單獨點聽）`}
-                  </button>
-                ` : ""}
-              </div>
-
-              <!-- Must-See Artworks Checklist -->
-              ${(stop.funFacts && stop.funFacts.length > 0) ? stop.funFacts.map(fact => {
-                const fKey = `fact-${fact.id}`;
-                const isFactSpeak = audioState.activeKey === fKey;
-                return `
-                  <div class="fun-fact-box" data-speech-block="${fKey}">
-                    <div class="section-head-row">
-                      <div class="info-label">${fact.title}</div>
-                      <button class="btn-art-speak ${isFactSpeak ? "speaking" : ""}" data-audio-key="${fKey}" data-default-label="🔊 聽冷知識" onclick="speakFunFact(event, ${stop.id}, '${fact.id}')">
-                        ${isFactSpeak ? "⏹ 停止" : "🔊 聽冷知識"}
-                      </button>
-                    </div>
-                    <div>${fact.text}</div>
-                  </div>
-                `;
-              }).join("") : ""}
 
               ${stop.artworks.length > 0 ? `
                 <div>
                   <div class="art-section-title">
-                    <span>🎨 本區必看名作與多圖快覽（點任一小圖放大・可左右滑動／按箭頭看下一張）</span>
+                    <span>🎨 名作導覽</span>
                     <span style="font-size:12px;color:var(--ink-muted);">共 ${stop.artworks.length} 件名作・${stopAllSlides.length} 張實圖</span>
                   </div>
                   <div class="art-strip-wrap" aria-label="本區名作與細節縮圖滑動列">
@@ -4466,7 +4509,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                               </button>
                             </div>
                             <div class="art-meta">🇮🇹 ${art.itName}</div>
-                            <div class="art-tip">${art.tip}</div>
+                            <div class="art-tip">${formatTipHtml(art.tip)}</div>
                             ${extras.length > 0 ? `
                               <div class="art-subthumbs">
                                 <span class="art-subthumbs-label">🖼️ 附圖點看：</span>
@@ -4486,6 +4529,24 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 </div>
               ` : ""}
 
+              <!-- Italian Signs + Chinese Translation -->
+              <div class="info-box" data-speech-block="signs-${stop.id}">
+                <div class="section-head-row">
+                  <div class="info-label">🪧 對應指標（義大利文 ➔ 中文）</div>
+                  <button class="btn-art-speak ${isSpeakingSigns ? "speaking" : ""}" data-audio-key="signs-${stop.id}" data-default-label="🔊 聽指標" onclick="speakSection(event, ${stop.id}, 'signs')">
+                    ${isSpeakingSigns ? "⏹ 停止" : "🔊 聽指標"}
+                  </button>
+                </div>
+                <div class="sign-chips">
+                  ${stop.signs.map(sg => `
+                    <span class="sign-chip">
+                      <span class="sign-it">${sg.it}</span>
+                      <span class="sign-zh">➔ ${sg.zh}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+
               <!-- Card Footer -->
               <div class="stop-footer">
                 <button class="btn-visited ${isVisited ? "done" : ""}" onclick="toggleVisited(${stop.id})">
@@ -4493,7 +4554,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 </button>
                 ${nextStop ? `
                   <button class="btn-next-stop" onclick="selectStop(${nextStop.id})">
-                    前往下一站：${nextStop.num}. ${nextStop.title.length > 12 ? nextStop.title.slice(0, 12) + "…" : nextStop.title} ➔
+                    前往下一站：${nextStop.num}. ${nextStop.title} ➔
                   </button>
                 ` : `<span style="font-size:13px;font-weight:800;color:var(--forest);">🎉 已抵達最終出口！</span>`}
               </div>
@@ -4539,7 +4600,8 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       const slides = [];
       stop.artworks.forEach(art => {
         const cleanShort = art.name
-          .replace(/^圓形大廳眾神[①-⑧]：|^希臘十字廳[①-③]：|^第[1-4]室/g, "")
+          .replace(/^圓形大廳眾神[①-⑧]：|^希臘十字廳[①-④]：/g, "")
+          .replace(/^(?:第\d+室\s*(?:康斯坦丁大廳|伊利奧多羅廳|簽字廳|博爾戈火災廳)?\s*|八角庭院\s*|繆斯廳穹頂\s*|繆斯廳\s*|中庭中央\s*|北端壁龕\s*|長廊中段\s*|白雕像長廊\s*|新翼展廳\s*|掛毯廊\s*|地圖長廊\s*|波吉亞公寓\s*|現代宗教藝術館\s*|禮拜堂天頂\s*|祭壇巨牆\s*|禮拜堂左右側牆\s*|出口終點\s*)/g, "")
           .replace(/\([^)]*\)|（[^）]*）/g, "")
           .replace(/[《》〈〉]/g, "")
           .trim();
@@ -4547,7 +4609,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           url: art.photoUrl,
           shortLabel: cleanShort,
           title: `🎨 ${art.name}（第 ${stop.num} 站）`,
-          caption: `📷 照片說明：${art.name}（${art.itName}）— ${art.tip}`,
+          caption: `${art.name}（${art.itName}）— ${art.tip.replace(/\n+/g, " ")}`,
           artId: art.id,
           subOffset: 0
         });
@@ -4556,7 +4618,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
             url: ep.url,
             shortLabel: ep.shortLabel || `${cleanShort}・圖${idx + 2}`,
             title: `🖼️ ${ep.shortLabel || art.name}（第 ${stop.num} 站・附圖 ${idx + 2}）`,
-            caption: `📷 照片說明：${ep.caption}`,
+            caption: `${ep.caption}`,
             artId: art.id,
             subOffset: idx + 1
           });
@@ -4594,12 +4656,10 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 
       const prevBtn = document.getElementById("lightbox-prev");
       const nextBtn = document.getElementById("lightbox-next");
-      const hintEl = document.getElementById("lightbox-swipe-hint");
       const stripEl = document.getElementById("lightbox-filmstrip");
 
       prevBtn.classList.toggle("hidden-nav", total <= 1);
       nextBtn.classList.toggle("hidden-nav", total <= 1);
-      hintEl.style.display = total > 1 ? "block" : "none";
 
       if (total > 1) {
         stripEl.classList.remove("hidden-strip");
@@ -4635,8 +4695,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       const slides = STOPS_DATA.map(s => ({
         url: s.photoUrl,
         title: `${s.num}. ${s.title}`,
-        // caption: `📷 照片說明：${s.photoCaption}｜✓ ${s.checkLandmark}`
-		caption: `${s.photoCaption}`
+        caption: `${s.photoCaption}`
       }));
       const startIdx = STOPS_DATA.findIndex(s => s.id === stopId);
       openLightboxWithSlides(slides, startIdx >= 0 ? startIdx : 0);
@@ -4702,12 +4761,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       renderStops();
     }
 
-    function toggleDeepText(stopId) {
-      state.expandedTexts[stopId] = !state.expandedTexts[stopId];
-      saveState();
-      renderStops();
-    }
-
     function toggleArtwork(artId) {
       state.checkedArts[artId] = !state.checkedArts[artId];
       saveState();
@@ -4759,7 +4812,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       }
       saveState();
       renderStops();
-      const names = { full: "完整經典路線（含繪畫館）", classic: "標準精華路線", fast: "趕時間直奔西斯汀路線" };
+      const names = { full: "完整經典路線", classic: "標準精華路線", fast: "節省時間路線" };
       showToast(`已切換為：${names[routeKey]}`);
     }
 
@@ -4779,13 +4832,11 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       if (mode === "full") {
         STOPS_DATA.forEach(s => {
           state.collapsedStops[s.id] = false;
-          state.expandedTexts[s.id] = true;
         });
-        showToast("📖 已全部攤開 12 站與每段語音卡片");
+        showToast("📖 已全部展開 12 站");
       } else {
         STOPS_DATA.forEach(s => {
           state.collapsedStops[s.id] = s.id !== state.activeStop;
-          state.expandedTexts[s.id] = s.id === state.activeStop;
         });
         showToast("📖 已切換為精簡折疊模式（點擊站點即可展開）");
       }
@@ -4874,7 +4925,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                       <div class="art-meta">🇮🇹 ${art.itName}</div>
                     </div>
                   </div>
-                  <div class="art-tip">${art.tip}</div>
+                  <div class="art-tip">${formatTipHtml(art.tip)}</div>
                   <div class="gallery-card-footer">
                     <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽故事" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
                       ${isSpeaking ? "⏹ 停止" : "🔊 聽故事"}
@@ -4894,9 +4945,12 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         const sid = Number(node.getAttribute("data-stop"));
         const stopObj = STOPS_DATA.find(s => s.id === sid);
         const inRoute = stopObj && stopObj.routes.includes(state.route);
+        const isDone = !!state.visitedStops[sid];
         node.classList.toggle("active-node", sid === state.activeStop);
-        node.classList.toggle("visited-node", !!state.visitedStops[sid]);
+        node.classList.toggle("visited-node", isDone);
         node.classList.toggle("inactive-route", !inRoute);
+        const numText = node.querySelector && node.querySelector("text");
+        if (numText && stopObj) numText.textContent = isDone ? "✓" : stopObj.num;
       });
       const jump = document.getElementById("quick-jump");
       if (jump) jump.value = String(state.activeStop);
@@ -4909,7 +4963,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       document.getElementById("progress-badge").textContent = `🎨 名作打卡進度：${checkedCount} / ${totalArts}`;
       document.getElementById("visited-badge").textContent = `📍 已走完站點：${visitedCount} / ${STOPS_DATA.length}`;
       const tabArt = document.getElementById("tab-artworks");
-      if (tabArt) tabArt.textContent = `🎨 ${totalArts} 大名作實圖圖鑑`;
+      if (tabArt) tabArt.textContent = "🎨 名作實圖";
     }
 
     function renderSigns() {
