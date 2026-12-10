@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>梵諦岡博物館</title>
+  <title>梵諦岡博物館2026</title>
   <style>
     /* ============================================================
        Design Tokens & Vatican Parchment Aesthetic
@@ -2279,12 +2279,21 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   .btn-expand-text { min-height: 40px; font-size: 14px; }
   .btn-next-stop { min-height: 46px; font-size: 15px; width: 100%; justify-content: center; }
 
-  /* Must-see items: checkbox sits on the photo, text gets the room */
-  .art-item { position: relative; gap: 11px; padding: 10px; }
+  /* Must-see items: checkbox sits on the photo, header beside photo, description spans full width below photo */
+  .art-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 11px;
+    row-gap: 9px;
+    align-items: start;
+    padding: 11px;
+  }
+  .art-content { display: contents; }
   .art-item .art-checkbox {
     position: absolute;
-    top: 14px;
-    left: 14px;
+    top: 15px;
+    left: 15px;
     z-index: 2;
     width: 24px;
     height: 24px;
@@ -2293,14 +2302,17 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     border-radius: 6px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
   }
-  .art-thumb-wrap { width: 104px; height: 104px; }
+  .art-thumb-wrap { grid-column: 1; grid-row: 1; width: 92px; height: 92px; }
+  .art-head-group { grid-column: 2; grid-row: 1; min-width: 0; align-self: center; }
   .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
-  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; }
-  .art-meta { font-size: calc(12.5px * var(--text-scale)); }
-  .art-tip { font-size: calc(14px * var(--text-scale)); }
+  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; text-wrap: pretty; }
+  .art-meta { font-size: calc(12.5px * var(--text-scale)); margin-top: 4px; }
+  .art-item .art-tip { grid-column: 1 / -1; font-size: calc(14px * var(--text-scale)); margin-top: 0; }
+  .art-item .art-subthumbs { grid-column: 1 / -1; margin-top: 2px; }
+  .scene-para, .scene-list li, .art-tip-para, .visual-caption, .warn-box, .danger-box { text-wrap: pretty; }
 
-  /* Name gets the full line; its speak button sits under it (as on the Vatican page) */
-  .art-content .art-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* Name gets the full line beside thumbnail; its speak button sits under it */
+  .art-head-group .art-top { flex-direction: column; align-items: flex-start; gap: 6px; }
   .art-strip-label { font-size: 12px; }
   .art-section-title span[style],
   .art-subthumbs-label,
@@ -2567,7 +2579,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         <div class="view-tabs" role="tablist">
           <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 12 站實景</button>
           <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🎨 名作實圖</button>
-          <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 義中指標速查表</button>
+          <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 指標速查</button>
           <button class="tab-btn" id="tab-tips" style="display: none;" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button>
         </div>
 
@@ -2747,16 +2759,16 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vatican_Museums_entrance.jpg/960px-Vatican_Museums_entrance.jpg",
         photoCaption: "北側城牆入口外觀（認明門楣米開朗基羅與拉斐爾雕像；別誤走右手邊出口大拱門）",
         checkLandmark: "看到這畫面就對了：城牆磚壁＋現代大門＋雙雕塑門楣",
-        scene: "沿北側城牆走，最先看到的古典大拱門其實是「出口（Uscita）」別排錯，真正的入口在它左手邊幾十公尺處（門楣有米開朗基羅與拉斐爾雕像）。進場動線：\n1. 提前 15 分鐘走「Online Reservations」預約通道過安檢，搭手扶梯上到挑高玻璃圓頂的現代售票大廳\n2. 過閘門後若不去繪畫館，就直接往左前方上樓前往松果中庭",
+        scene: "沿北側城牆走，最先見到的古典大拱門其實是「出口（Uscita）」別排錯，真正入口在它左手邊幾十公尺處（門楣有米開朗基羅與拉斐爾雕像）。進場動線：\n1. 提前 15 分鐘走「Online Reservations」預約通道安檢，搭扶梯上玻璃圓頂售票大廳\n2. 過閘門後若不去繪畫館，直接往左前方上樓前往松果中庭",
         signs: [
-          { it: "Ingresso", zh: "入口（走這裡）" },
-          { it: "Online Reservations", zh: "線上預約專用通道" },
-          { it: "Uscita", zh: "出口（古典大拱門，別排錯）" },
-          { it: "Guardaroba", zh: "免費寄物處（大背包、長傘、自拍棒）" },
-          { it: "Bagni / Toilette", zh: "洗手間（大廳右側，建議先上）" }
+          { it: "Ingresso", zh: "入口" },
+          { it: "Online Reservations", zh: "線上預約通道" },
+          { it: "Uscita", zh: "出口" },
+          { it: "Guardaroba", zh: "免費寄物處" },
+          { it: "Bagni / Toilette", zh: "洗手間" }
         ],
         warningType: "warn",
-        warning: "進閘門前的決定：建議先在大廳右側免費寄物、上廁所再刷卡過閘門；過閘門後想去「繪畫館（Pinacoteca）」看達文西與卡拉瓦喬，要立刻往右先去！",
+        warning: "進閘門前的決定：請先在大廳右側免費寄物、上廁所再刷卡；過閘門後若想去「繪畫館」看達文西與卡拉瓦喬，要立刻往右先去！",
         artworks: []
       },
       {
@@ -2772,31 +2784,31 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         scene: "過閘門往右穿過小花園，眼前這棟米黃色建築就是繪畫館。這裡依年代從中世紀展到 19 世紀宗教畫，獨立於主館之外、跟團旅客多半略過，是全館最安靜冷氣又涼的一區。按年代分為第 1 室（Sala I）到第 18 室（Sala XVIII）；時間有限鎖定第 8、9、12 室即可，逛完原路出來往左就能接回松果中庭。",
         signs: [
           { it: "Pinacoteca", zh: "梵諦岡繪畫館" },
-          { it: "Sala VIII", zh: "第 8 展室（拉斐爾）" },
-          { it: "Sala IX", zh: "第 9 展室（達文西真跡）" },
-          { it: "Sala XII", zh: "第 12 展室（卡拉瓦喬）" }
+          { it: "Sala VIII", zh: "第 8 室：拉斐爾" },
+          { it: "Sala IX", zh: "第 9 室：達文西" },
+          { it: "Sala XII", zh: "第 12 室：卡拉瓦喬" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-transfiguration",
-            name: "第8室 拉斐爾《耶穌顯聖容》",
-            itName: "La Trasfigurazione",
+            name: "第8室《耶穌顯聖容》",
+            itName: "La Trasfigurazione - Raffaello",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Transfiguration_Raphael.jpg/960px-Transfiguration_Raphael.jpg",
             tip: "拉斐爾 37 歲過世前最後一幅畫，葬禮時就擺在他棺木旁邊。\n\n畫面上下分成兩個同時發生的聖經故事：上半部是耶穌帶著三位門徒登上他泊山，突然全身發光並與摩西、以利亞一同顯聖；下半部則是留在山腳的其他門徒，面對一位被惡靈附身的男孩束手無策，一邊神聖寧靜、一邊混亂焦急，對比非常強烈。"
           },
           {
             id: "art-jerome",
-            name: "第9室 達文西《荒野中的聖傑羅姆》",
-            itName: "San Girolamo",
+            name: "第9室 達文西《聖傑羅姆》",
+            itName: "San Girolamo - Leonardo da Vinci",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Leonardo%2C_san_girolamo_2.jpg/960px-Leonardo%2C_san_girolamo_2.jpg",
-            tip: "全館唯一的達文西真跡。這幅畫他只打了棕色底稿就沒繼續畫完，但聖傑羅姆瘦削的頸部筋絡和腳邊溫馴的獅子依然傳神（傳說聖傑羅姆曾幫獅子拔掉腳掌刺而成為好友）。\n\n這幅木板畫曾失傳並遭裁切拆散，19 世紀初才由拿破崙的舅舅費什樞機主教重新收齊拼回——相傳他先在羅馬舊貨店發現畫作主體，後來又找回被當成板材使用的頭部木塊（一說出自鞋匠店，屬流傳軼聞）。"
+            tip: "全館唯一的達文西真跡。這幅畫他只打了棕色底稿就沒繼續畫完，但聖傑羅姆瘦削的頸部筋絡和腳邊溫馴的獅子依然傳神（傳說聖傑羅姆曾幫獅子拔掉腳掌刺而成為好友）。\n\n木板畫曾失傳並遭裁切拆散，19 世紀初才由費什樞機主教收齊拼回——相傳他先在舊貨店發現主體，後來又找回被當板材用的頭部木塊（一說出自鞋匠店，屬流傳軼聞）。"
           },
           {
             id: "art-entombment",
-            name: "第12室 卡拉瓦喬《基督下葬》",
-            itName: "Deposizione",
+            name: "第12室《基督下葬》",
+            itName: "Deposizione - Caravaggio",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Caravaggio_-_Entombment_of_Christ.jpg/960px-Caravaggio_-_Entombment_of_Christ.jpg",
             tip: "卡拉瓦喬招牌的強烈明暗對比，把人物從全黑背景裡像打舞台光一樣照出來。\n\n留意左下角那塊斜斜伸出畫框的石板——它原本擺在教堂祭壇正上方，過去神父在底下舉起聖體時，信徒一抬頭看畫，就像抱著耶穌的聖約翰等人正把遺體往下送到自己眼前。"
           }
@@ -2815,17 +2827,18 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         scene: "踏進陽光開闊的長方形戶外庭院，這裡也是休息與使用洗手間的補給站。廣場中央與北端高台分別擺著本區兩件戶外雕塑，看完後從左側進入庇奧雕塑主館。",
         signs: [
           { it: "Cortile della Pigna", zh: "松果中庭" },
-          { it: "Museo Pio-Clementino", zh: "庇奧－克萊門蒂諾雕塑館（往左進主館）" },
-          { it: "Museo Gregoriano Egizio", zh: "古埃及館（右側支線）" },
-          { it: "Caffetteria / Bagni", zh: "中庭咖啡廳與洗手間" }
+          { it: "Museo Pio-Clementino", zh: "庇奧雕塑館" },
+          { it: "Museo Gregoriano Egizio", zh: "古埃及館" },
+          { it: "Caffetteria / Bagni", zh: "咖啡廳與洗手間" }
         ],
         artworks: [
           {
             id: "art-sphere",
-            name: "中庭中央 波莫多羅《球中之球》",
+            name: "中庭 波莫多羅《球中之球》",
             itName: "Sfera con Sfera",
+            imgPos: "18% 60%",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cortile_della_Pigna%2C_Vatican_Museums.jpg/960px-Cortile_della_Pigna%2C_Vatican_Museums.jpg",
-            tip: "義大利雕塑家波莫多羅 1990 年打造的雙層青銅裂開球體，露出內部複雜的齒輪般結構，一般常解讀為外球象徵宏觀世界或基督教宇宙、內球象徵脆弱的地球，風大或推動時可緩慢轉動。\n\n照片後方新古典主義柱廊是「新翼展廳」外牆，門楣拉丁碑文（PIVS · VII · P · M · FECIT · AN · XXII）整句意思是「最高教宗庇護七世於在位第 22 年（1822 年）建造」，逐字含意：\n・PIVS VII：教宗庇護七世（古典拉丁碑文沒有字母 U，都刻成 V）\n・P · M：最高教宗（Pontifex Maximus，源於古羅馬大祭司頭銜縮寫）\n・FECIT：建造、興建完成\n・AN · XXII：在位第 22 年（Anno XXII），他於 1800 年即位，第 22 年即西元 1822 年落成"
+            tip: "義大利雕塑家波莫多羅 1990 年打造的雙層青銅裂開球體，露出內部複雜的齒輪般結構，常解讀為外球象徵宏觀宇宙、內球象徵脆弱的地球，風大或推動時可緩慢轉動。\n\n後方新古典主義柱廊是「新翼展廳」外牆，門楣拉丁碑文（PIVS · VII · P · M · FECIT · AN · XXII）整句意思是「最高教宗庇護七世於在位第 22 年（1822 年）建造」，逐字含意：\n・PIVS VII：教宗庇護七世（拉丁碑文將字母 U 刻為 V）\n・P · M：最高教宗（Pontifex Maximus，源於古羅馬大祭司頭銜縮寫）\n・FECIT：建造、興建完成\n・AN · XXII：在位第 22 年（Anno XXII），他於 1800 年即位，第 22 年即 1822 年落成"
           },
           {
             id: "art-pigna",
@@ -2846,49 +2859,49 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg/960px-Museo_Chiaramonti_-_Vatican_Museums_-_DSC00667.jpg",
         photoCaption: "挑高白色拱頂與左右兩側密密麻麻排滿上千尊古羅馬大理石人像的筆直長廊",
         checkLandmark: "看到這畫面就對了：純白長廊＋左右牆壁層層疊疊的古羅馬人頭與雕像",
-        scene: "筆直潔白的拱頂長廊，兩側牆面從地面到高處整齊排滿超過一千尊古羅馬半身胸像與殘件——主廊像古羅馬人的寫實肖像檔案庫，連禿頭、皺紋與法令紋都照實刻出來；想看大尊完整名作，重點是廊中兩尊神像以及相連的「新翼展廳（Braccio Nuovo）」，時間緊則快步走過接下一站。\n\n走過去會發現許多男神雕像的重要部位都貼著「無花果葉」——自 16 世紀反宗教改革起，歷任教宗陸續認為宮殿展示裸體過於暴露，直到 18、19 世紀（包含教宗庇護九世時期）仍持續替裸體雕像加上石膏或金屬葉片遮掩，成了博物館獨特的歷史印記。",
+        scene: "筆直潔白的拱頂長廊，兩側牆面從地面到高處整齊排滿超過一千尊古羅馬半身胸像與殘件——主廊像古羅馬人的寫實肖像檔案庫，連禿頭、皺紋與法令紋都照實刻出來；想看大尊完整名作，重點是廊中兩尊神像以及相連的「新翼展廳（Braccio Nuovo）」，時間緊則快步走過接下一站。\n\n走過去會發現許多男神雕像重要部位都貼著「無花果葉」——自 16 世紀反宗教改革起，歷任教宗認為展示裸體過於暴露，直到 19 世紀仍持續替雕像加上石膏或金屬葉片遮掩，成為獨特的歷史印記。",
         signs: [
-          { it: "Museo Chiaramonti", zh: "奇亞拉蒙蒂白雕像長廊" },
-          { it: "Braccio Nuovo", zh: "新翼展廳（奧古斯都、尼羅河河神、雅典娜）" },
-          { it: "Museo Pio-Clementino", zh: "往庇奧雕塑主館（直走接下一站）" }
+          { it: "Museo Chiaramonti", zh: "白雕像長廊" },
+          { it: "Braccio Nuovo", zh: "新翼展廳" },
+          { it: "Museo Pio-Clementino", zh: "庇奧雕塑館" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-hercules-telephus",
-            name: "長廊中段《海力克斯與其嬰兒》",
+            name: "長廊《海力克斯與嬰兒》",
             itName: "Eracle e Telefo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_%28Vatican%29.JPG/960px-0_Hercule_et_T%C3%A9l%C3%A8phe_-_Museo_Chiaramonti_%28Vatican%29.JPG",
             tip: "披著獅皮、力大無窮的大力神海力克斯，左手卻小心翼翼抱著小嬰兒忒勒福斯。\n\n小孩出生後曾被遺棄在深山，靠母鹿餵奶才活下來，海力克斯後來循線找回這個親生兒子，父子相認時才露出這麼溫柔的表情。身上也貼著一片後來補上的無花果葉。"
           },
           {
             id: "art-ganymede",
-            name: "白雕像長廊《蓋尼米德與宙斯之鷹》",
+            name: "長廊《蓋尼米德與宙斯之鷹》",
             itName: "Ganimede e l'aquila",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Ganymede_eagle_Chiaramonti_Inv1376.jpg/960px-Ganymede_eagle_Chiaramonti_Inv1376.jpg",
-            tip: "俊美的特洛伊王子蓋尼米德戴著弗里吉亞尖帽、手持酒杯，身旁站著化身成巨鷹的天神宙斯——神話裡宙斯愛慕他的美貌，化作老鷹將他帶上奧林帕斯山替眾神斟酒。\n\n有趣的是，他在眾多男神雕像之中只披短斗篷、雙腿微交叉斜靠，也幸運避開了後世大規模貼上無花果葉。"
+            tip: "俊美的特洛伊王子蓋尼米德戴著弗里吉亞尖帽、手持酒杯，身旁站著化身成巨鷹的天神宙斯——神話裡宙斯愛慕他的美貌，化作老鷹將他帶上奧林帕斯山替眾神斟酒。\n\n他在眾多男神雕像中只披短斗篷、雙腿微交叉斜靠，也幸運避開了後世大規模貼上的無花果葉。"
           },
           {
             id: "art-augustus",
-            name: "新翼展廳《第一門的奧古斯都》",
+            name: "新翼廳《第一門的奧古斯都》",
             itName: "Augusto di Prima Porta",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Statue-Augustus.jpg/960px-Statue-Augustus.jpg",
-            tip: "羅馬開國皇帝奧古斯都（屋大維）最著名的雕像，胸甲上精細刻著帕提亞人歸還羅馬軍團戰旗的外交功績。\n\n腳邊有個騎著海豚的小愛神邱比特——因為奧古斯都家族自稱是愛神維納斯的後代，邱比特與海豚正是用來宣告「皇帝擁有神明血統」。"
+            tip: "羅馬開國皇帝奧古斯都（屋大維）最著名的雕像，胸甲刻著帕提亞人歸還羅馬戰旗的外交功績。\n\n腳邊有個騎著海豚的小愛神邱比特——因為奧古斯都家族自稱是愛神維納斯的後代，邱比特與海豚正是用來宣告「皇帝擁有神明血統」。"
           },
           {
             id: "art-nile",
-            name: "新翼展廳《尼羅河河神》",
+            name: "新翼廳《尼羅河河神》",
             itName: "Statua del Nilo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/VaticanMuseums_Statue_of_River_Nile.jpg/960px-VaticanMuseums_Statue_of_River_Nile.jpg",
             tip: "慈祥的尼羅河河神斜躺著，手肘靠著獅身人面像，身上爬滿 16 個活潑的小嬰兒。\n\n古羅馬人相信尼羅河每年定期氾濫時，水位只要剛好上升「16 腕尺」左右，埃及就會迎來大豐收（太少鬧飢荒、太多成水災），這 16 個嬰兒就是用來象徵豐收的水位高度。"
           },
           {
             id: "art-athena-giustiniani",
-            name: "新翼展廳《朱斯蒂尼亞尼的雅典娜》",
+            name: "新翼廳《智慧女神雅典娜》",
             itName: "Athena Giustiniani",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Athena_Giustiniani_-_Braccio_Nuovo%2C_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00910.jpg/960px-Athena_Giustiniani_-_Braccio_Nuovo%2C_Museo_Chiaramonti_-_Vatican_Museums_-_DSC00910.jpg",
-            tip: "古羅馬仿自希臘古典時代的雅典娜立像，頭戴高聳科林斯頭盔、右手握長矛，胸前穿著鑲有梅杜莎頭像的魚鱗「神盾胸甲」。\n\n注意她右腳邊盤繞而上的大蛇——那是雅典衛城的守護聖蛇，象徵智慧、重生與雅典城邦的守護力量。"
+            tip: "又稱「朱斯蒂尼亞尼的雅典娜」，頭戴高聳科林斯頭盔、右手握長矛，胸前穿著鑲有梅杜莎頭像的魚鱗「神盾胸甲」。\n\n注意右腳邊盤繞的大蛇——那是雅典衛城的守護聖蛇，象徵智慧、重生與城邦守護力量。"
           }
         ]
       },
@@ -2900,15 +2913,15 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         floor: "1 樓核心展區 ➔ 希臘十字廳後走白色階梯上 2 樓",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Laocoon_Vatican.jpg/500px-Laocoon_Vatican.jpg",
-        photoCaption: "露天八角庭院鎮館藏品《拉奧孔與兒子們》（本區依序串聯八角庭院 ➔ 繆斯廳 ➔ 圓形大廳 ➔ 希臘十字廳）",
+        photoCaption: "露天八角庭院鎮館藏品《拉奧孔與兒子們》（依序串聯八角庭院、繆斯廳、圓形大廳與希臘十字廳）",
         checkLandmark: "看到這畫面就對了：露天八角庭院五神作 ➔ 繆斯彩繪穹頂 ➔ 圓形大廳紫紅巨盆 ➔ 希臘十字廳皇室石棺",
-        scene: "這裡是梵諦岡博物館 1506 年最早起家的核心展區，18 世紀擴建成雕塑館群，動線依序串聯四大展廳：\n1. 露天「八角庭院」\n2. 「繆斯廳」\n3. 1779 年仿照萬神殿蓋出採光圓頂的「圓形大廳」\n4. 壓軸的「希臘十字廳」，逛完順著白色階梯上 2 樓\n\n圓形大廳頭頂的白色藻井圓頂是 1779 年建築師西蒙內蒂直接仿照羅馬萬神殿打造的，頂端天窗會灑下自然光；廳中央直徑 4.7 公尺的埃及紫紅斑岩巨盆，相傳曾擺在以殘暴聞名的羅馬第五位皇帝「暴君尼祿」極盡奢華的黃金宮裡。",
+        scene: "梵諦岡博物館 1506 年起家的核心區，18 世紀擴建成雕塑館群，依序串聯四大展廳：\n1. 八角庭院\n2. 繆斯廳\n3. 圓形大廳\n4. 希臘十字廳\n\n圓形大廳頭頂的白色藻井圓頂是 1779 年建築師西蒙內蒂仿照羅馬萬神殿打造的，頂端天窗灑下自然光；中央直徑 4.7 公尺的紫紅斑岩巨盆相傳與暴君尼祿黃金宮有關，逛完壓軸的希臘十字廳後順白色階梯上 2 樓。",
         signs: [
           { it: "Cortile Ottagono", zh: "八角庭院" },
           { it: "Sala delle Muse", zh: "繆斯廳" },
           { it: "Sala Rotonda", zh: "圓形大廳" },
           { it: "Sala a Croce Greca", zh: "希臘十字廳" },
-          { it: "Gallerie Superiori", zh: "往 2 樓長廊（順白色階梯上樓）" }
+          { it: "Gallerie Superiori", zh: "往 2 樓長廊" }
         ],
         warningType: "",
         warning: "",
@@ -2950,24 +2963,24 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           },
           {
             id: "art-perseus",
-            name: "八角庭院 卡諾瓦《凱旋的柏修斯》",
+            name: "八角庭院《凱旋的柏修斯》",
             itName: "Perseo trionfante - Antonio Canova",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Perseus_Canova_Pio-Clementino_Inv969.jpg/960px-Perseus_Canova_Pio-Clementino_Inv969.jpg",
             tip: "希臘英雄柏修斯靠雅典娜借他的青銅鏡盾避免直視梅杜莎而石化，順利砍下蛇髮女妖的頭顱。\n\n這座 1800 年代初的新古典主義雕塑之所以放在這裡，是因為當年拿破崙把隔壁的《阿波羅》搶去了巴黎，教宗為了填補空位，便買下當時名氣最響的卡諾瓦作品擺上原本的台座。"
           },
           {
             id: "art-torso",
-            name: "繆斯廳《貝爾維德雷的軀幹像》",
+            name: "繆斯廳《貝爾維德雷軀幹像》",
             itName: "Torso del Belvedere",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Belvedere_Torso-Vatican_Museums.jpg/960px-Belvedere_Torso-Vatican_Museums.jpg",
-            tip: "這尊沒頭沒手腳的殘像為何這麼有名？據說教宗曾想請米開朗基羅幫它補齊頭跟四肢，被他一口婉拒，認為它現在的肌肉張力已經太完美、動一刀都是破壞。\n\n後來米開朗基羅在西斯汀禮拜堂畫出眾多壯碩男體（特別是《最後的審判》），背肌與身體扭轉的線條很多靈感都來自這座殘軀。"
+            tip: "這尊沒頭沒手腳的殘像為何有名？據說教宗曾想請米開朗基羅補齊頭與四肢，被他一口婉拒，認為現在的肌肉張力已臻完美、動一刀都是破壞。\n\n後來米開朗基羅在西斯汀禮拜堂畫出眾多壯碩男體（特別是《最後的審判》），背肌與身體扭轉的線條很多靈感都來自這座殘軀。"
           },
           {
             id: "art-muses-ceiling",
-            name: "繆斯廳穹頂《阿波羅與九位繆斯》",
+            name: "繆斯廳《阿波羅與九繆斯》",
             itName: "Volta della Sala delle Muse - Tommaso Conca",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca%2C_Tommaso.jpg/960px-Museo_Pio-Clementino_%E2%80%94_Sala_delle_Muse_%E2%80%94_Ceiling_with_fresco_by_Conca%2C_Tommaso.jpg",
-            tip: "畫家康卡於 1782 年繪製，描繪太陽神阿波羅在帕納索斯山上指揮九位繆斯與古希臘詩人。"
+            tip: "繆斯廳穹頂壁畫，畫家康卡於 1782 年繪製，描繪太陽神阿波羅在帕納索斯山上指揮九位繆斯與古希臘詩人。"
           },
           {
             id: "art-basin",
@@ -2993,7 +3006,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
             name: "圓形大廳眾神①：鍍金青銅《海力克斯》",
             itName: "Ercole Mastai Righetti",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Heracles_Herakles_Hercules.jpg/960px-Heracles_Herakles_Hercules.jpg",
-            tip: "3.83 公尺高的鍍金青銅巨像，1864 年在羅馬出土時被封存在一塊刻著代表「天雷擊中」字樣的石板底下。\n\n古羅馬人相信遭閃電劈中的物體屬於天神，因此替它舉行「雷擊葬禮」就地埋入地下，意外避開戰亂與熔毀，兩千年後依然金光如新。"
+            tip: "高 3.83 公尺的鍍金青銅巨像，1864 年出土時被封存在刻著代表「天雷擊中」字樣的石板下。\n\n古羅馬人相信遭閃電劈中的物體屬於天神，因此替它舉行「雷擊葬禮」就地埋入地下，意外避開戰亂與熔毀，兩千年後依然金光如新。"
           },
           {
             id: "art-rotonda-hera",
@@ -3014,14 +3027,14 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
             name: "圓形大廳眾神④：《安提諾烏斯化身酒神》",
             itName: "Antinoo Braschi",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Braschi_Antinous.jpg/960px-The_Braschi_Antinous.jpg",
-            tip: "安提諾烏斯原本是羅馬皇帝哈德良極為寵愛的美少年伴侶，西元 130 年兩人同遊埃及時他在尼羅河意外溺斃（死因成謎，一說是他自願投河為皇帝祈福）。\n\n哈德良悲痛之餘下令把他封神，這尊 3.3 公尺巨像把酒神的常春藤花冠和埃及神祇頭飾融在一起。"
+            tip: "安提諾烏斯是羅馬皇帝哈德良寵愛的美少年伴侶，西元 130 年同遊埃及時在尼羅河溺斃（死因成謎，一說自願投河為皇帝祈福）。\n\n哈德良悲痛之餘下令把他封神，這尊 3.3 公尺巨像把酒神的常春藤花冠和埃及神祇頭飾融在一起。"
           },
           {
             id: "art-rotonda-demeter",
             name: "圓形大廳眾神⑤：《豐收女神得墨忒耳》",
             itName: "Demetra / Cerere",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Museo_Pio-Clementino_Ceres_Demeter.jpg/960px-Museo_Pio-Clementino_Ceres_Demeter.jpg",
-            tip: "奧林帕斯十二主神之一、掌管農業與穀物豐收的女神得墨忒耳（羅馬稱刻瑞斯），傳說四季交替就源自她對女兒春神被冥王搶走的思念與重逢。雕像的手持麥穗為後世修復補上，衣裙垂墜的線條非常柔和。"
+            tip: "奧林帕斯十二主神之一、掌管穀物豐收的女神得墨忒耳（羅馬稱刻瑞斯），四季交替神話便源自她對女兒春神被冥王搶走的思念與重逢。手持麥穗為後世修復補上，衣裙垂墜線條十分柔和。"
           },
           {
             id: "art-rotonda-claudius",
@@ -3059,21 +3072,21 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "《普羅提娜皇后巨型半身像（Plotina）》：圖拉真皇帝的賢德皇后，頭戴高聳的羅馬帝國時期扇形頭冠髮髻，氣質端莊威嚴。"
               }
             ],
-            tip: "經 18 世紀修復師補刻復原為加爾巴皇帝的古羅馬坐像（仿奧林匹亞宙斯坐姿），以及壁龕間圓柱上的哈德良皇帝、大福斯蒂娜與普羅提娜皇后巨型半身像。\n\n哈德良帶起了羅馬皇帝蓄鬍的風潮，兩位皇后則各自留著當時流行的高聳盤髮，點附圖就能放大細看。"
+            tip: "經 18 世紀修復師補刻復原為加爾巴皇帝的坐像（仿奧林匹亞宙斯坐姿），以及壁龕間圓柱上的哈德良皇帝、大福斯蒂娜與普羅提娜皇后巨型半身像。\n\n哈德良帶起羅馬皇帝蓄鬍風潮，兩位皇后則留著當時流行的高聳盤髮，點附圖即可放大細看。"
           },
           {
             id: "art-croce-panorama",
             name: "希臘十字廳全景",
             itName: "Sala a Croce Greca",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Early_morning_in_the_Vatican_Museums_%286%29_%2848759316727%29.jpg/960px-Early_morning_in_the_Vatican_Museums_%286%29_%2848759316727%29.jpg",
-            tip: "庇奧雕塑館最後的壓軸大廳，四邊等長呈現希臘十字形平面。\n\n照片左右兩側就是君士坦丁大帝母親與女兒的紫紅斑岩石棺，中央木欄杆圍住的是地板雅典娜馬賽克，正前方拱門後就是通往 2 樓的西蒙內蒂白色階梯。"
+            tip: "庇奧雕塑館最後的壓軸大廳，四邊等長呈現希臘十字形平面。\n\n左右兩側是君士坦丁大帝母親與女兒的紫紅斑岩石棺，中央木欄杆圍住地板雅典娜馬賽克，正前方拱門後即通往 2 樓的白色階梯。"
           },
           {
             id: "art-croce-helena",
             name: "希臘十字廳①：《聖海倫娜紫紅斑岩石棺》",
             itName: "Sarcofago di Sant'Elena",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Sarcophagus_of_Helena_in_Vatikan.jpg/960px-Sarcophagus_of_Helena_in_Vatikan.jpg",
-            tip: "這座石棺用的「紫紅斑岩」只產在埃及沙漠，古羅馬時期只有皇帝皇室能用。\n\n棺身是君士坦丁大帝的母親聖海倫娜，但上頭刻的卻是羅馬騎兵征戰俘虜蠻族的戰爭浮雕，學者猜測這口石棺最初原本是為男性皇室或皇帝本人打造的。"
+            tip: "這座石棺用的「紫紅斑岩」只產在埃及沙漠，古羅馬時期只有皇帝皇室能用。\n\n棺主雖是君士坦丁大帝母親聖海倫娜，上頭卻刻著羅馬騎兵征戰俘虜蠻族的浮雕，學者推測這口石棺最初可能是為男性皇室打造的。"
           },
           {
             id: "art-croce-constantina",
@@ -3108,35 +3121,35 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0_Galleria_delle_carte_geografiche_%281%29.JPG/960px-0_Galleria_delle_carte_geografiche_%281%29.JPG",
         photoCaption: "全長 120 公尺的《地圖長廊》，頭頂滿是結合壁畫、鍍金與裝飾框架的拱頂與 40 幅古義大利地圖",
         checkLandmark: "看到這畫面就對了：金光閃閃拱形天花板＋兩側深藍色海洋古地圖",
-        scene: "上 2 樓後筆直連走三段長廊、全長近三百公尺完全沒有岔路，依序經過：\n1. 陳列古典燭台與石雕的「燭台廊」\n2. 掛著 16 世紀比利時織錦的「掛毯廊」\n3. 1580 年代繪製、長達 120 公尺的「地圖長廊」（左牆畫義大利西岸、右牆畫東岸）",
+        scene: "上 2 樓後筆直連走三段長廊、全長近三百公尺完全沒有岔路，依序經過：\n1. 陳列古典燭台與石雕的燭台廊\n2. 掛著 16 世紀比利時織錦的掛毯廊\n3. 1580 年代繪製、長 120 公尺的地圖長廊（左牆義大利西岸、右牆東岸）",
         signs: [
-          { it: "Galleria dei Candelabri", zh: "第 1 段：燭台廊" },
-          { it: "Galleria degli Arazzi", zh: "第 2 段：掛毯廊" },
-          { it: "Galleria delle Carte Geografiche", zh: "第 3 段：地圖長廊" }
+          { it: "Galleria dei Candelabri", zh: "燭台廊" },
+          { it: "Galleria degli Arazzi", zh: "掛毯廊" },
+          { it: "Galleria delle Carte Geografiche", zh: "地圖長廊" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-tapestry",
-            name: "掛毯廊《耶穌復活》視覺追蹤掛毯",
+            name: "掛毯廊《耶穌復活》",
             itName: "Resurrezione di Cristo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/La_Resurrezione%2C_workshop_of_Pieter_van_Aelst%2C_1525_-_1531.jpg/960px-La_Resurrezione%2C_workshop_of_Pieter_van_Aelst%2C_1525_-_1531.jpg",
             tip: "邊從左往右走邊盯著耶穌眼睛和石棺看！\n\n這是 16 世紀比利時布魯塞爾工坊依拉斐爾畫派底稿織成的作品，藉由耶穌正面凝視的構圖與石棺斜角明暗透視，不管走到哪一側看，都會產生眼神和石棺方向跟著你轉過來的視覺錯覺。"
           },
           {
             id: "art-maps",
-            name: "地圖長廊《40 幅古義大利地圖與天頂》",
+            name: "地圖長廊《古義大利地圖》",
             itName: "Galleria delle Carte Geografiche",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/0_Galleria_delle_carte_geografiche_%281%29.JPG/960px-0_Galleria_delle_carte_geografiche_%281%29.JPG",
-            tip: "1580 年代教宗國當時還沒有統一義大利，卻請地理學家兼修士依亞平寧山脈為中線，把亞得里亞海與第勒尼安海兩岸的 40 個地區畫在左右兩牆上。\n\n抬頭也能欣賞結合壁畫、鍍金與灰泥裝飾的天花板。"
+            tip: "1580 年代教宗國當時還沒有統一義大利，卻請地理學家兼修士依亞平寧山脈為中線，把亞得里亞海與第勒尼安海兩岸的 40 個地區畫在左右兩牆上。\n\n抬頭也能欣賞結合壁畫、鍍金與灰泥雕塑的天頂。"
           },
           {
             id: "art-maps-venice",
-            name: "地圖長廊《威尼斯古地圖特寫》",
+            name: "地圖長廊《威尼斯古地圖》",
             itName: "Mappa di Venezia",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg/960px-Citt%C3%A0_di_Venezia_-_Galleria_delle_carte_geografiche_-_Musei_vaticani_-_Roma_%28ph_Luca_Giarelli%29.jpg",
-            tip: "地圖長廊牆面實拍特寫，專畫 16 世紀的威尼斯水都。\n\n連 S 形大運河彎道、聖馬可廣場，以及潟湖海面上的小帆船與島嶼都描繪得相當細膩，可看出五百年前的製圖功力。"
+            tip: "地圖長廊牆面實拍，專畫 16 世紀的威尼斯水都。\n\n連 S 形大運河彎道、聖馬可廣場，以及潟湖海面上的小帆船與島嶼都描繪得相當細膩，可看出五百年前的製圖功力。"
           }
         ]
       },
@@ -3152,12 +3165,12 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         checkLandmark: "看到這畫面就對了：整面牆巨大的波蘭國王騎馬戰爭油畫",
         scene: "這間展廳以波蘭畫家揚・馬泰伊科於 1883 年繪製的巨幅油畫《維也納之戰》命名。1683 年鄂圖曼帝國大軍包圍維也納、歐洲情勢危急之際，波蘭國王揚三世・索比斯基率領著名的「翼騎兵」跨國援救並擊潰圍城軍隊；兩百週年時波蘭將此畫獻給教宗良十三世，象徵守住歐洲大門的歷史戰役。\n\n畫中描繪騎在白馬上的索比斯基將捷報交給身旁修士轉呈教宗，後方披著白色羽翼的騎兵與滿地戰利品細節豐富，是館內少見的近代歷史巨作。",
         signs: [
-          { it: "Stanze di Raffaello", zh: "拉斐爾畫室（看雅典學院）" },
-          { it: "Percorso Breve", zh: "捷徑往西斯汀禮拜堂（會錯過拉斐爾畫室）" },
+          { it: "Stanze di Raffaello", zh: "拉斐爾畫室" },
+          { it: "Percorso Breve", zh: "捷徑往西斯汀禮拜堂" },
           { it: "Sala Sobieski", zh: "索比斯基廳" }
         ],
         warningType: "danger",
-        warning: "走出地圖長廊看到整面巨幅戰爭油畫後，沿著「Stanze di Raffaello（拉斐爾畫室）」指標走過去。別誤走「Percorso Breve（快速捷徑）」下樓！",
+        warning: "走出地圖長廊看到巨幅戰爭油畫後，沿著「Stanze di Raffaello（拉斐爾畫室）」走過去。別誤走「Percorso Breve（快速捷徑）」下樓！",
         artworks: []
       },
       {
@@ -3170,11 +3183,11 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg/960px-The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino_in_Vatican.jpg",
         photoCaption: "第 3 間簽字廳（Stanza della Segnatura）正牆上的不朽神作《雅典學院》（本區共含 4 大展室與 7 幅重點壁畫）",
         checkLandmark: "看到這畫面就對了：依序走過康斯坦丁大廳 ➔ 伊利奧多羅廳 ➔ 簽字廳《雅典學院》 ➔ 博爾戈火災廳",
-        scene: "四間相通的教宗私人居室，牆面與天花板鋪滿文藝復興濕壁畫，依序走過：\n1. 面積最大、由拉斐爾設計並交給學生完成的「康斯坦丁大廳」\n2. 彰顯教宗神蹟的「伊利奧多羅廳」\n3. 代表真善美、藏有《雅典學院》的「簽字廳」\n4. 原教廷最高法院會議室「博爾戈火災廳」\n\n第 3 間簽字廳《雅典學院》中央兩人拿的書其實也是辨識線索——柏拉圖拿的是《蒂邁歐篇》，亞里斯多德拿的是《倫理學》，不必只靠紅袍、藍袍或手勢就能認出他們。",
+        scene: "四間相通的教宗私人居室，牆面與天花板鋪滿文藝復興濕壁畫，依序走過：\n1. 拉斐爾設計、學生完成的康斯坦丁大廳\n2. 彰顯教宗神蹟的伊利奧多羅廳\n3. 藏有《雅典學院》的簽字廳\n4. 原教廷最高法院博爾戈火災廳\n\n第 3 間簽字廳《雅典學院》中央兩人拿的書其實也是辨識線索——柏拉圖拿的是《蒂邁歐篇》，亞里斯多德拿的是《倫理學》，不必只靠紅袍、藍袍或手勢就能認出他們。",
         signs: [
           { it: "Sala di Costantino", zh: "第 1 室：康斯坦丁大廳" },
           { it: "Stanza di Eliodoro", zh: "第 2 室：伊利奧多羅廳" },
-          { it: "Stanza della Segnatura", zh: "第 3 室：簽字廳（《雅典學院》）" },
+          { it: "Stanza della Segnatura", zh: "第 3 室：簽字廳" },
           { it: "Stanza dell'Incendio del Borgo", zh: "第 4 室：博爾戈火災廳" }
         ],
         warningType: "",
@@ -3268,7 +3281,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 caption: "《雅典學院》右下方放大截圖：彎腰用圓規在石板上示範幾何學的歐幾里得（常被認為借用了建築師布拉曼特的容貌）。"
               }
             ],
-            tip: "拉斐爾把不同時代的古希臘哲學家與科學家全聚在同一座殿堂裡。中央紅袍指天的是柏拉圖（普遍認為借用了達文西的容貌，主張追求精神理念）、藍袍掌心向下的是學生亞里斯多德（注重現實觀察）。\n\n另外可找右邊戴黑帽看向觀眾的拉斐爾自畫像、左下寫書的畢達哥拉斯、右下拿圓規的歐幾里得，以及前排穿大靴子倚著石塊沉思、一般認為以米開朗基羅為原型補畫的赫拉克利特。"
+            tip: "拉斐爾將不同時代的古希臘學者聚在同一座殿堂。中央紅袍指天的是柏拉圖（普遍認為借用達文西容貌，主張精神理念）、藍袍掌心向下的是學生亞里斯多德（注重現實觀察）。\n\n另外可找右邊戴黑帽看向觀眾的拉斐爾自畫像、左下寫書的畢達哥拉斯、右下拿圓規的歐幾里得，以及前排穿大靴子倚著石塊沉思、一般認為以米開朗基羅為原型補畫的赫拉克利特。"
           },
           {
             id: "art-borgo-fire",
@@ -3289,46 +3302,46 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Appartamento_borgia%2C_05.JPG/960px-Appartamento_borgia%2C_05.JPG",
         photoCaption: "金藍配色、繁複華麗的波吉亞公寓彩繪拱頂（走出去會突然變成現代美術館）",
         checkLandmark: "看到這畫面就對了：濃烈金藍色拱頂房間 ➔ 接著瞬間變身純白現代畫廊",
-        scene: "離開第 4 間拉斐爾畫室下樓後，依序會經過兩區風格反差極大的空間：\n1. 15 世紀末教宗亞歷山大六世住過的「波吉亞公寓」，由畫家賓圖里基奧領銜在拱頂與牆面鋪滿金箔浮雕與濃烈藍金濕壁畫\n2. 1973 年由教宗保祿六世創立的「現代宗教藝術館」，一口氣收藏梵谷、羅丹、高更、馬諦斯與達利等近現代名家作品，走完就準備進入西斯汀禮拜堂",
+        scene: "離開第 4 間拉斐爾畫室下樓後，依序經過兩區風格反差極大的空間，走完即進入西斯汀禮拜堂：\n1. 15 世紀末教宗亞歷山大六世住過的波吉亞公寓，拱頂與牆面鋪滿金箔浮雕與藍金濕壁畫\n2. 1973 年創立的現代宗教藝術館，收藏梵谷、羅丹、高更、馬諦斯與達利等近現代名作",
         signs: [
           { it: "Appartamento Borgia", zh: "波吉亞公寓" },
-          { it: "Collezione d'Arte Contemporanea", zh: "現代宗教藝術館（梵谷、羅丹、高更）" },
-          { it: "Cappella Sistina", zh: "往西斯汀禮拜堂" }
+          { it: "Collezione d'Arte Contemporanea", zh: "現代宗教藝術館" },
+          { it: "Cappella Sistina", zh: "西斯汀禮拜堂" }
         ],
         warningType: "",
         warning: "",
         artworks: [
           {
             id: "art-borgia-catherine",
-            name: "波吉亞公寓 賓圖里基奧《聖凱薩琳的爭辯》",
+            name: "波吉亞公寓《聖凱薩琳的爭辯》",
             itName: "Disputa di Santa Caterina - Pinturicchio",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Pinturicchio_-_St_Catherine%27s_Disputation_-_WGA17820.jpg/960px-Pinturicchio_-_St_Catherine%27s_Disputation_-_WGA17820.jpg",
-            tip: "波吉亞公寓「諸聖廳」最華麗的主牆壁畫，背景畫著貼有立體金箔裝飾的君士坦丁凱旋門，描繪亞歷山卓的聖凱薩琳在羅馬皇帝面前與五十位學者辯論信仰。\n\n畫面中央的金髮少女聖凱薩琳，民間傳說常猜測是以教宗亞歷山大六世著名的女兒「盧克雷齊亞・波吉亞」為模特兒（不過藝術史學界對此並無定論）。"
+            tip: "「諸聖廳」最華麗的主牆壁畫，背景為貼有立體金箔的君士坦丁凱旋門，描繪聖凱薩琳在羅馬皇帝面前與五十位學者辯論信仰。\n\n中央的金髮少女聖凱薩琳，民間傳說常猜測是以教宗亞歷山大六世的女兒「盧克雷齊亞・波吉亞」為模特兒（不過學界並無定論）。"
           },
           {
             id: "art-borgia-resurrection",
-            name: "波吉亞公寓 賓圖里基奧《耶穌復活與教宗亞歷山大六世》",
+            name: "波吉亞公寓《耶穌復活與教宗像》",
             itName: "Resurrezione - Pinturicchio",
             photoUrl: "https://upload.wikimedia.org/wikipedia/commons/5/53/Pinturicchio_-_The_Resurrection_-_WGA17810.jpg",
             tip: "位於波吉亞公寓「奧秘廳」，基督在鑲滿金色立體灰泥圓點的聖光中升起。\n\n最值得細看的是左下角披著華麗金錦斗篷、脫下教宗三重冕跪地合十的老者，正是這座公寓的主人——出身波吉亞家族、歷史上評價兩極的教宗亞歷山大六世本人寫實側面像。"
           },
           {
             id: "art-vangogh",
-            name: "現代宗教藝術館 梵谷《聖母憐子圖》",
+            name: "現代館 梵谷《聖母憐子圖》",
             itName: "Pietà - Vincent van Gogh",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Vincent_van_gogh%2C_piet%C3%A0_%28da_delacroix%29%2C_1889_circa_%28musei_vaticani%29_02.jpg/960px-Vincent_van_gogh%2C_piet%C3%A0_%28da_delacroix%29%2C_1889_circa_%28musei_vaticani%29_02.jpg",
             tip: "很多人不知道梵諦岡也藏有梵谷真跡。\n\n這是 1889 年他在法國聖雷米療養院休養時，看著德拉克洛瓦的版畫臨摹重繪的小幅《聖母憐子圖》，用他招牌的藍黃色調與激動筆觸描繪耶穌受難後躺在聖母懷裡的瞬間。"
           },
           {
             id: "art-rodin-thinker",
-            name: "現代宗教藝術館 羅丹《沉思者》",
+            name: "現代館 羅丹《沉思者》",
             itName: "Il Pensatore - Auguste Rodin",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Auguste_rodin%2C_il_pensatore%2C_1880_ca.jpg/960px-Auguste_rodin%2C_il_pensatore%2C_1880_ca.jpg",
             tip: "現代宗教藝術館裡也看得到法國雕塑大師羅丹代表作《沉思者》的石膏上色版。\n\n這尊托腮俯視的男子最初是羅丹為巨型浮雕門《地獄之門》（取材自但丁《神曲》）頂端設計的人物，凝視人間苦難與命運陷入深思，剛好和下一站西斯汀禮拜堂的《最後的審判》相互呼應。"
           },
           {
             id: "art-gauguin",
-            name: "現代宗教藝術館 高更《清心的人有福了》",
+            name: "現代館 高更《清心的人有福了》",
             itName: "Beati i puri di cuore - Paul Gauguin",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Paul_gauguin%2C_matteo_5-8_beati_i_puri_di_cuore%2C_1892_ca..JPG/960px-Paul_gauguin%2C_matteo_5-8_beati_i_puri_di_cuore%2C_1892_ca..JPG",
             tip: "與梵谷同時期的後印象派大師高更罕見的木板浮雕彩繪，右下角刻著馬太福音五章八節「MAT 5-8（清心的人有福了）」。\n\n左上角為十字架上的受難基督，右側一排披著深色斗篷低頭祈禱的人物，保留了天然木紋與質樸粗獷的雕刻刀痕。"
@@ -3345,27 +3358,27 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/CAPPELLA_SISTINA_Ceiling.jpg/960px-CAPPELLA_SISTINA_Ceiling.jpg",
         photoCaption: "官方檔案對照：米開朗基羅耗時四年繪製的天頂《創世紀》（現場嚴禁舉起手機或相機拍照！）",
         checkLandmark: "進門前先看圖背重點：頭頂 9 幅《創世紀》＋祭壇巨牆《最後的審判》",
-        scene: "穿過小木門踏進建於 15 世紀末、挑高約 20 公尺的「西斯汀禮拜堂」，這裡不僅是教宗的私人禮拜堂，更是歷代樞機主教舉行秘密會議（Conclave）選出新教宗的神聖殿堂。\n\n禮拜堂由天頂《創世紀》、祭壇大牆《最後的審判》與兩側壁畫組成，建議找兩側長石凳坐下慢慢仰望。",
+        scene: "穿過小木門踏進建於 15 世紀末、挑高約 20 公尺的「西斯汀禮拜堂」，這裡不僅是教宗的私人禮拜堂，更是歷代樞機主教舉行秘密會議（Conclave）選出新教宗的神聖殿堂。\n\n全廳由天頂《創世紀》、祭壇牆《最後的審判》與兩側壁畫組成，可找兩側石凳坐下仰望。",
         signs: [
-          { it: "SILENZIO", zh: "保持絕對安靜" },
-          { it: "VIETATO FOTOGRAFARE", zh: "嚴禁拍照、錄影" },
-          { it: "Uscita（左後方）", zh: "一般散客出口（往圖書館折返）" },
-          { it: "Gruppi Autorizzati（右後方）", zh: "官方授權導覽團專用道（散客勿進）" }
+          { it: "SILENZIO", zh: "保持安靜" },
+          { it: "VIETATO FOTOGRAFARE", zh: "嚴禁拍照錄影" },
+          { it: "Uscita", zh: "左後方散客出口" },
+          { it: "Gruppi Autorizzati", zh: "右後方導覽團專用道" }
         ],
         warningType: "danger",
         warning: "🚫 裡面嚴禁拍照錄影與交談，請先在門外聽完語音導覽並收起手機！離開時面對祭壇，自由行散客請走【左後方】出口（右後方通道僅限官方導覽團直通聖彼得大教堂，散客會被請回）。",
         artworks: [
           {
             id: "art-adam",
-            name: "禮拜堂天頂 米開朗基羅《創造亞當》",
+            name: "天頂 米開朗基羅《創造亞當》",
             itName: "La Creazione di Adamo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Creation_of_Adam_Michelangelo.jpg/960px-Creation_of_Adam_Michelangelo.jpg",
             tip: "1508 年起米開朗基羅站在高空鷹架上苦畫四年，完成天頂《創世紀》。正中央的《創造亞當》刻意讓上帝與亞當的指尖保留一點點空隙，抓住生命火花即將傳過去的那一瞬間。\n\n近代也有醫學與藝術研究者提出假說，認為上帝背後飄揚的暗紅披風輪廓酷似人類大腦橫切面，可能暗喻賦予人類理性與智慧；而他左手臂下攬著的女子，學者多半解讀為尚未誕生的夏娃（也有神聖智慧或聖母瑪利亞等不同說法）。"
           },
           {
             id: "art-judgment",
-            name: "祭壇巨牆 米開朗基羅《最後的審判》",
-            itName: "Il Giudizio Universale",
+            name: "祭壇牆《最後的審判》",
+            itName: "Il Giudizio Universale - Michelangelo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Last_Judgement_%28Michelangelo%29.jpg/960px-Last_Judgement_%28Michelangelo%29.jpg",
             extraPhotos: [
               {
@@ -3383,7 +3396,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
           },
           {
             id: "art-botticelli",
-            name: "禮拜堂左右側牆 波提切利等大師壁畫",
+            name: "兩側牆 波提切利等大師壁畫",
             itName: "Storie di Mosè e di Cristo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg/960px-Life_of_Moses_-_Botticelli_-_Sistine_Chapel.jpg",
             tip: "在米開朗基羅動筆畫天花板之前，教宗其實先找了波提切利、佩魯吉諾、基蘭達奧等佛羅倫斯大師，把禮拜堂左右兩面牆畫滿摩西與耶穌生平的故事——大家常只顧著仰望頭頂，別忘了這兩排牆壁也都是文藝復興初期的一流名作。"
@@ -3398,13 +3411,13 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         floor: "1 樓折返動線（步行約 10～15 分鐘）",
         routes: ["full", "classic", "fast"],
         photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_%281%29.JPG/960px-0_Salone_Sistine_-_Biblioteca_apostolica_Vaticana_%281%29.JPG",
-        photoCaption: "離開西斯汀禮拜堂後典雅明亮的梵諦岡圖書館折返長廊",
+        photoCaption: "離開西斯汀禮拜堂後典雅明亮的圖書館折返長廊",
         checkLandmark: "看到這畫面就對了：整排壁畫天花板與典雅展示櫃的折返長廊",
         scene: "從西斯汀左後方出來，會走進昔日梵諦岡宗座圖書館長廊（Salone Sistino）的展示空間，兩邊留著整排彩繪壁畫與典雅木櫃。這段折返長廊約需步行 10～15 分鐘讓看天花板看酸的脖子放鬆一下，沿途有洗手間；推薦在官方書店（Bookshop）買張名畫明信片，快到出口中庭時找黃色標誌的「Poste Vaticane（梵諦岡郵局）」貼郵票寄出，可蓋全世界最小國家的專屬郵戳。",
         signs: [
-          { it: "Uscita", zh: "往出口方向" },
-          { it: "Bookshop", zh: "官方紀念品書店" },
-          { it: "Poste Vaticane", zh: "梵諦岡郵局（可寄明信片蓋郵戳）" },
+          { it: "Uscita", zh: "出口" },
+          { it: "Bookshop", zh: "官方書店" },
+          { it: "Poste Vaticane", zh: "梵諦岡郵局" },
           { it: "Bagni", zh: "洗手間" }
         ],
         warningType: "",
@@ -3423,16 +3436,16 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         checkLandmark: "看到這畫面就對了：像蝸牛殼與 DNA 雙螺旋交纏的金色雕花青銅階梯",
         scene: "跟著「Uscita（出口）」走到終點，就是 1932 年建築師莫莫（Giuseppe Momo）設計的「雙螺旋樓梯」，兩條青銅坡道像 DNA 一樣交纏盤旋卻永不相交，讓進館與出館人潮各自走一條不會相撞，搭配玻璃圓頂採光十分好拍。\n\n下到一樓準備出大門前，記得憑號碼牌去「Guardaroba」領回寄放的大背包或長傘。",
         signs: [
-          { it: "Uscita", zh: "博物館總出口" },
-          { it: "Guardaroba", zh: "領取寄放行李處（出大門前別忘了）" },
-          { it: "Piazza San Pietro", zh: "往聖彼得廣場（出大門面向馬路右轉走 15 分鐘）" }
+          { it: "Uscita", zh: "總出口" },
+          { it: "Guardaroba", zh: "領取寄放物處" },
+          { it: "Piazza San Pietro", zh: "往聖彼得廣場" }
         ],
         warningType: "warn",
         warning: "⛪ 往聖彼得大教堂方向：出博物館大門面向馬路後，請「往右轉」緊貼高大城牆步行約 15 分鐘即可抵達聖彼得廣場！",
         artworks: [
           {
             id: "art-spiral",
-            name: "出口終點 莫莫《雙螺旋樓梯》",
+            name: "出口 莫莫《雙螺旋樓梯》",
             itName: "Scala Elicoidale",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Spiral_staircase_in_the_Vatican_Museums.jpg/960px-Spiral_staircase_in_the_Vatican_Museums.jpg",
             extraPhotos: [
@@ -4494,6 +4507,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                             <img
                               src="${art.photoUrl}"
                               alt="${art.name}"
+                              ${art.imgPos ? `style="object-position:${art.imgPos};"` : ""}
                               loading="lazy"
                               referrerpolicy="no-referrer"
                               onerror="handleArtImgError(this)"
@@ -4502,13 +4516,15 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                             <span class="art-zoom-badge">${extras.length > 0 ? `🔍 ${extras.length + 1}張` : "🔍 放大"}</span>
                           </div>
                           <div class="art-content">
-                            <div class="art-top">
-                              <div class="art-name">${art.name}</div>
-                              <button class="btn-art-speak ${isArtSpeak ? "speaking" : ""}" data-audio-key="art-${art.id}" data-default-label="🔊 聽故事" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
-                                ${isArtSpeak ? "⏹ 停止" : "🔊 聽故事"}
-                              </button>
+                            <div class="art-head-group">
+                              <div class="art-top">
+                                <div class="art-name">${art.name}</div>
+                                <button class="btn-art-speak ${isArtSpeak ? "speaking" : ""}" data-audio-key="art-${art.id}" data-default-label="🔊 聽故事" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                                  ${isArtSpeak ? "⏹ 停止" : "🔊 聽故事"}
+                                </button>
+                              </div>
+                              <div class="art-meta">🇮🇹 ${art.itName}</div>
                             </div>
-                            <div class="art-meta">🇮🇹 ${art.itName}</div>
                             <div class="art-tip">${formatTipHtml(art.tip)}</div>
                             ${extras.length > 0 ? `
                               <div class="art-subthumbs">
@@ -4601,7 +4617,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       stop.artworks.forEach(art => {
         const cleanShort = art.name
           .replace(/^圓形大廳眾神[①-⑧]：|^希臘十字廳[①-④]：/g, "")
-          .replace(/^(?:第\d+室\s*(?:康斯坦丁大廳|伊利奧多羅廳|簽字廳|博爾戈火災廳)?\s*|八角庭院\s*|繆斯廳穹頂\s*|繆斯廳\s*|中庭中央\s*|北端壁龕\s*|長廊中段\s*|白雕像長廊\s*|新翼展廳\s*|掛毯廊\s*|地圖長廊\s*|波吉亞公寓\s*|現代宗教藝術館\s*|禮拜堂天頂\s*|祭壇巨牆\s*|禮拜堂左右側牆\s*|出口終點\s*)/g, "")
+          .replace(/^(?:第\d+室\s*(?:康斯坦丁大廳|伊利奧多羅廳|簽字廳|博爾戈火災廳)?\s*|八角庭院\s*|繆斯廳穹頂\s*|繆斯廳\s*|中庭中央\s*|中庭\s*|北端壁龕\s*|長廊中段\s*|白雕像長廊\s*|長廊\s*|新翼展廳\s*|新翼廳\s*|掛毯廊\s*|地圖長廊\s*|波吉亞公寓\s*|現代宗教藝術館\s*|現代館\s*|禮拜堂天頂\s*|天頂\s*|祭壇巨牆\s*|祭壇牆\s*|禮拜堂左右側牆\s*|兩側牆\s*|出口終點\s*|出口\s*)/g, "")
           .replace(/\([^)]*\)|（[^）]*）/g, "")
           .replace(/[《》〈〉]/g, "")
           .trim();
