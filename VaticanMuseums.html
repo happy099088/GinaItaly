@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Gina梵諦岡博物館</title>
+  <title>梵諦岡博物館2026</title>
   <style>
     /* ============================================================
        Design Tokens & Vatican Parchment Aesthetic
@@ -89,7 +89,7 @@
 
     .hero h1 {
       margin: 0 0 8px 0;
-      font-size: clamp(22px, 4.2vw, 31px);
+      font-size: calc(clamp(22px, 4.2vw, 30px) * var(--text-scale));
       line-height: 1.25;
       letter-spacing: 0.4px;
     }
@@ -240,7 +240,7 @@
     }
 
     .route-title {
-      font-size: 15px;
+      font-size: calc(15.5px * var(--text-scale));
       font-weight: 800;
       color: var(--crimson);
       margin-bottom: 3px;
@@ -251,7 +251,7 @@
     }
 
     .route-time {
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--text-scale));
       background: var(--gold-light);
       color: #744d0e;
       padding: 2px 8px;
@@ -260,7 +260,7 @@
     }
 
     .route-desc {
-      font-size: 12.5px;
+      font-size: calc(12.5px * var(--text-scale));
       color: var(--ink-muted);
       line-height: 1.45;
     }
@@ -308,7 +308,7 @@
 
     .map-head h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: calc(16px * var(--text-scale));
       color: var(--crimson);
     }
 
@@ -319,7 +319,7 @@
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: calc(13.5px * var(--text-scale));
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -505,7 +505,7 @@
     }
 
     .stop-title {
-      font-size: calc(16.5px * var(--text-scale));
+      font-size: calc(17.5px * var(--text-scale));
       font-weight: 900;
       color: var(--ink);
       line-height: 1.3;
@@ -525,7 +525,7 @@
       display: inline-block;
       background: var(--blue-light);
       color: var(--blue);
-      font-size: 11.5px;
+      font-size: calc(11.5px * var(--text-scale));
       font-weight: 800;
       padding: 1px 7px;
       border-radius: 6px;
@@ -534,7 +534,7 @@
     .route-skip-tag {
       background: #efe7da;
       color: #6b5a45;
-      font-size: 11px;
+      font-size: calc(11px * var(--text-scale));
       font-weight: 800;
       padding: 1px 7px;
       border-radius: 6px;
@@ -628,8 +628,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
+      font-size: calc(14px * var(--text-scale));
+      font-weight: 800;
     }
 
     .visual-toggle-group {
@@ -754,25 +754,28 @@
     }
 
     .info-label {
-      font-size: 12.5px;
+      font-size: calc(15.5px * var(--text-scale));
       font-weight: 900;
       color: var(--crimson);
       margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 6px;
+      line-height: 1.35;
     }
 
     .section-head-row {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-wrap: nowrap;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 7px;
     }
 
     .section-head-row .info-label {
+      flex: 1;
+      min-width: 0;
       margin-bottom: 0;
     }
 
@@ -973,12 +976,12 @@
 
     /* Artworks Checklist */
     .art-section-title {
-      font-size: 13.5px;
+      font-size: calc(16px * var(--text-scale));
       font-weight: 900;
       color: var(--crimson);
       margin-bottom: 8px;
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
@@ -1088,7 +1091,7 @@
     }
 
     .art-strip-label {
-      font-size: 11px;
+      font-size: calc(11.5px * var(--text-scale));
       font-weight: 800;
       color: var(--ink);
       padding: 4px 4px;
@@ -1192,7 +1195,7 @@
     }
 
     .art-subthumbs-label {
-      font-size: 11.5px;
+      font-size: calc(12px * var(--text-scale));
       font-weight: 800;
       color: var(--crimson);
       margin-right: 2px;
@@ -1207,7 +1210,7 @@
       border-radius: 8px;
       padding: 3px 7px 3px 3px;
       cursor: zoom-in;
-      font-size: 11.5px;
+      font-size: calc(12px * var(--text-scale));
       font-weight: 700;
       color: var(--ink);
       transition: all 0.15s;
@@ -1265,7 +1268,7 @@
     .art-name {
       flex: 1;
       min-width: 0;
-      font-size: calc(14.5px * var(--text-scale));
+      font-size: calc(15px * var(--text-scale));
       font-weight: 900;
       color: var(--ink);
       line-height: 1.35;
@@ -1536,7 +1539,7 @@
     }
 
     .sign-ref-it {
-      font-size: 15px;
+      font-size: calc(15.5px * var(--text-scale));
       font-weight: 900;
       color: var(--crimson-dark);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -2079,8 +2082,8 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   padding: 14px 16px 10px;
   border-bottom: 1px solid var(--border);
 }
-.gx-sheet-head strong { font-size: 17px; color: var(--crimson); }
-.gx-sheet-head span { font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+.gx-sheet-head strong { font-size: calc(17px * var(--text-scale)); color: var(--crimson); }
+.gx-sheet-head span { font-size: calc(13px * var(--text-scale)); color: var(--ink-muted); font-weight: 700; }
 .gx-sheet-close {
   min-width: 44px;
   min-height: 40px;
@@ -2132,7 +2135,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   justify-content: center;
 }
 .gx-sheet-item.is-visited .gx-sheet-num { background: var(--forest); }
-.gx-sheet-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; line-height: 1.35; }
+.gx-sheet-title { flex: 1; min-width: 0; font-size: calc(15px * var(--text-scale)); font-weight: 800; line-height: 1.35; }
 .gx-sheet-tag {
   flex-shrink: 0;
   font-size: 12px;
@@ -2154,7 +2157,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   /* Hero: two stat tiles side by side, buttons in a tidy grid */
   .hero { padding: 12px 14px 14px; }
   .hero h1 {
-    font-size: 21px;
+    font-size: calc(21px * var(--text-scale));
     line-height: 1.3;
   }
   .hero-actions {
@@ -2205,14 +2208,14 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   /* Route cards: comfortable tap size, readable text */
   .route-selector { gap: 8px; }
   .route-btn { padding: 11px 13px; }
-  .route-title { font-size: 15.5px; flex-wrap: wrap; }
-  .route-time { font-size: 12.5px; }
-  .route-desc { font-size: 13.5px; line-height: 1.5; }
+  .route-title { font-size: calc(15.5px * var(--text-scale)); flex-wrap: wrap; }
+  .route-time { font-size: calc(12.5px * var(--text-scale)); }
+  .route-desc { font-size: calc(13.5px * var(--text-scale)); line-height: 1.5; }
 
   /* Map card */
   .map-card { padding: 12px; }
-  .map-head h2 { font-size: 16px; }
-  .quick-jump { min-height: 44px; font-size: 15px; }
+  .map-head h2 { font-size: calc(16px * var(--text-scale)); }
+  .quick-jump { min-height: 44px; font-size: calc(15px * var(--text-scale)); }
 
   /* Tabs: one row, stays on screen while scrolling the stops */
   .view-tabs {
@@ -2248,10 +2251,10 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   }
   .stop-head-left { flex: 1 1 100%; align-items: flex-start; }
   .stop-num { width: 38px; height: 38px; font-size: 15px; }
-  .stop-title { font-size: calc(17px * var(--text-scale)); }
+  .stop-title { font-size: calc(18px * var(--text-scale)); }
   .stop-it-sub { font-size: calc(13px * var(--text-scale)); }
   .floor-badge,
-  .route-skip-tag { font-size: 12px; padding: 2px 7px; }
+  .route-skip-tag { font-size: calc(12px * var(--text-scale)); padding: 2px 7px; }
   .head-right-controls { margin-left: 48px; }
   /* Vatican page keeps the speak button under the number: move it under the title */
   .stop-head-left:has(.stop-num-col) {
@@ -2307,7 +2310,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   .art-thumb-wrap { grid-column: 1; grid-row: 1; width: 92px; height: 92px; }
   .art-head-group { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
   .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
-  .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; text-wrap: pretty; }
+  .art-name { font-size: calc(15.5px * var(--text-scale)); line-height: 1.35; text-wrap: pretty; }
   .art-meta { font-size: calc(12.5px * var(--text-scale)); margin-top: 5px; }
   .art-item .art-tip { grid-column: 1 / -1; font-size: calc(14px * var(--text-scale)); margin-top: 0; }
   .art-item .art-subthumbs { grid-column: 1 / -1; margin-top: 2px; }
@@ -2316,10 +2319,10 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
   /* Keep speak button pinned to top-right corner; long titles wrap cleanly on the left */
   .art-head-group .art-top { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 6px; }
   .art-head-group .btn-art-speak { min-height: 32px; padding: 4px 10px; font-size: 12.5px; }
-  .art-strip-label { font-size: 12px; }
+  .art-strip-label { font-size: calc(12px * var(--text-scale)); }
   .art-section-title span[style],
   .art-subthumbs-label,
-  .story-para-head span { font-size: 12.5px !important; }
+  .story-para-head span { font-size: calc(12.5px * var(--text-scale)) !important; }
   .art-zoom-badge,
   .gallery-stop-pill { font-size: 12px; }
 
@@ -2591,7 +2594,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 
         <!-- Panel 2: Must-See Artworks Visual Gallery -->
         <div id="panel-artworks" class="card-panel panel-hidden">
-          <h2 style="margin:0 0 6px 0;font-size:17px;color:var(--crimson);">🎨 梵諦岡博物館・名作實圖</h2>
+          <h2 style="margin:0 0 6px 0;font-size:calc(18px * var(--text-scale));color:var(--crimson);">🎨 梵諦岡博物館・名作實圖</h2>
           <div class="gallery-filter-bar">
             <button class="tool-chip active" id="art-filter-all" onclick="setArtFilter('all')">全部名作</button>
             <button class="tool-chip" id="art-filter-todo" onclick="setArtFilter('todo')">⬜ 還沒看過</button>
@@ -2602,8 +2605,8 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 
         <!-- Panel 3: Italian -> Chinese Signs Dictionary -->
         <div id="panel-signs" class="card-panel panel-hidden">
-          <h2 style="margin:0 0 8px 0;font-size:17px;color:var(--crimson);">🪧 現場抬頭指標・義大利文 ➔ 中文速查表</h2>
-          <p style="margin:0 0 10px 0;font-size:13px;color:var(--ink-muted);">在館內看到看不懂的義大利文牌子，直接輸入關鍵字查詢；每張卡片也都能點 <strong>🔊</strong> 用中文聽說明！</p>
+          <h2 style="margin:0 0 8px 0;font-size:calc(18px * var(--text-scale));color:var(--crimson);">🪧 現場抬頭指標・義大利文 ➔ 中文速查表</h2>
+          <p style="margin:0 0 10px 0;font-size:calc(13.5px * var(--text-scale));color:var(--ink-muted);">在館內看到看不懂的義大利文牌子，直接輸入關鍵字查詢；每張卡片也都能點 <strong>🔊</strong> 用中文聽說明！</p>
           <input type="text" id="sign-search" class="search-input" placeholder="🔍 搜尋義大利文或中文（例如：Raffaello、出口、廁所、捷徑、寄物）..." oninput="renderSigns()" />
           <div id="sign-grid" class="sign-grid"></div>
         </div>
@@ -4481,7 +4484,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
                 <div>
                   <div class="art-section-title">
                     <span>🎨 名作導覽</span>
-                    <span style="font-size:12px;color:var(--ink-muted);">共 ${stop.artworks.length} 件名作・${stopAllSlides.length} 張實圖</span>
+                    <span style="font-size:calc(12.5px * var(--text-scale));color:var(--ink-muted);">共 ${stop.artworks.length} 件名作・${stopAllSlides.length} 張實圖</span>
                   </div>
                   <div class="art-strip-wrap" aria-label="本區名作與細節縮圖滑動列">
                     <button class="art-strip-nav" onclick="scrollArtStrip(${stop.id}, -1)" aria-label="向左捲動縮圖">❮</button>
