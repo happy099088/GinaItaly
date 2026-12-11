@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>梵諦岡博物館2026</title>
+  <title>Gina梵諦岡博物館</title>
   <style>
     /* ============================================================
        Design Tokens & Vatican Parchment Aesthetic
@@ -1256,13 +1256,15 @@
 
     .art-top {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-wrap: nowrap;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
 
     .art-name {
+      flex: 1;
+      min-width: 0;
       font-size: calc(14.5px * var(--text-scale));
       font-weight: 900;
       color: var(--ink);
@@ -2303,16 +2305,17 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
   }
   .art-thumb-wrap { grid-column: 1; grid-row: 1; width: 92px; height: 92px; }
-  .art-head-group { grid-column: 2; grid-row: 1; min-width: 0; align-self: center; }
+  .art-head-group { grid-column: 2; grid-row: 1; min-width: 0; align-self: start; }
   .art-zoom-badge { font-size: 11px; padding: 2px 6px; }
   .art-name { font-size: calc(15px * var(--text-scale)); line-height: 1.35; text-wrap: pretty; }
-  .art-meta { font-size: calc(12.5px * var(--text-scale)); margin-top: 4px; }
+  .art-meta { font-size: calc(12.5px * var(--text-scale)); margin-top: 5px; }
   .art-item .art-tip { grid-column: 1 / -1; font-size: calc(14px * var(--text-scale)); margin-top: 0; }
   .art-item .art-subthumbs { grid-column: 1 / -1; margin-top: 2px; }
   .scene-para, .scene-list li, .art-tip-para, .visual-caption, .warn-box, .danger-box { text-wrap: pretty; }
 
-  /* Name gets the full line beside thumbnail; its speak button sits under it */
-  .art-head-group .art-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  /* Keep speak button pinned to top-right corner; long titles wrap cleanly on the left */
+  .art-head-group .art-top { flex-direction: row; flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .art-head-group .btn-art-speak { min-height: 32px; padding: 4px 10px; font-size: 12.5px; }
   .art-strip-label { font-size: 12px; }
   .art-section-title span[style],
   .art-subthumbs-label,
@@ -3373,7 +3376,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
             name: "天頂 米開朗基羅《創造亞當》",
             itName: "La Creazione di Adamo",
             photoUrl: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Creation_of_Adam_Michelangelo.jpg/960px-Creation_of_Adam_Michelangelo.jpg",
-            tip: "1508 年起米開朗基羅站在高空鷹架上苦畫四年，完成天頂《創世紀》。正中央的《創造亞當》刻意讓上帝與亞當的指尖保留一點點空隙，抓住生命火花即將傳過去的那一瞬間。\n\n近代也有醫學與藝術研究者提出假說，認為上帝背後飄揚的暗紅披風輪廓酷似人類大腦橫切面，可能暗喻賦予人類理性與智慧；而他左手臂下攬著的女子，學者多半解讀為尚未誕生的夏娃（也有神聖智慧或聖母瑪利亞等不同說法）。"
+            tip: "1508 年起米開朗基羅站在高空鷹架上苦畫四年，在整片天頂中央畫出 9 幅聖經《創世紀》連環故事；其中第 4 幅《創造亞當》最為著名，刻意讓上帝與亞當的指尖保留一點空隙，抓住生命火花即將傳遞的瞬間。\n\n近代也有醫學與藝術研究者提出假說，認為上帝背後飄揚的暗紅披風輪廓酷似人類大腦橫切面，可能暗喻賦予人類理性與智慧；而他左手臂下攬著的女子，學者多半解讀為尚未誕生的夏娃（也有神聖智慧或聖母瑪利亞等不同說法）。"
           },
           {
             id: "art-judgment",
