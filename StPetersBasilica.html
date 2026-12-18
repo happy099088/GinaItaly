@@ -3190,9 +3190,9 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
     /* ============================================================
        4. Persistent App State
        ============================================================ */
-    const STORAGE_KEY = "stpeters_offline_guide_2026_v2";
+    const STORAGE_KEY = "stpeters_offline_guide_2026_v3";
     let state = {
-      route: "classic",
+      route: "full",
       activeStop: 1,
       activeTab: "guide",
       checkedArts: {},
@@ -3211,6 +3211,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           state = { ...state, ...JSON.parse(saved) };
+          if (state.route !== "full" && state.route !== "fast") state.route = "full";
         } else {
           STOPS_DATA.forEach(s => {
             state.collapsedStops[s.id] = s.id !== 1;
@@ -4295,7 +4296,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       }
       saveState();
       renderStops();
-      const names = { full: "完整經典路線", classic: "標準精華路線", fast: "節省時間路線" };
+      const names = { full: "完整登頂路線", fast: "不登頂精華路線" };
       showToast(`已切換為：${names[routeKey]}`);
     }
 
