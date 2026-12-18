@@ -4422,9 +4422,6 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
               <div class="info-box" data-speech-block="signs-${stop.id}">
                 <div class="section-head-row">
                   <div class="info-label">🪧 對應指標（義大利文 ➔ 中文）</div>
-                  <button class="btn-art-speak ${isSpeakingSigns ? "speaking" : ""}" data-audio-key="signs-${stop.id}" data-default-label="🔊 聽指標" onclick="speakSection(event, ${stop.id}, 'signs')">
-                    ${isSpeakingSigns ? "⏹ 停止" : "🔊 聽指標"}
-                  </button>
                 </div>
                 <div class="sign-chips">
                   ${stop.signs.map(sg => `
