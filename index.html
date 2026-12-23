@@ -15,24 +15,24 @@
       --gold-light: #f8ecd2;
       --forest: #245c43;
       --border: #e3d6c2;
-      --shadow: 0 8px 24px rgba(45, 30, 18, 0.08);
+      --shadow: 0 6px 18px rgba(45, 30, 18, 0.08);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 0 0 48px 0;
+      padding: 0 0 40px 0;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     .hero {
       background: linear-gradient(135deg, #4b0f16 0%, #7c1c26 60%, #992935 100%);
       color: #fffaf0;
-      padding: 32px 20px 28px;
+      padding: 22px 16px 20px;
       border-bottom: 4px solid var(--gold);
       text-align: center;
     }
@@ -42,37 +42,30 @@
       background: rgba(255, 250, 240, 0.16);
       border: 1px solid rgba(246, 217, 146, 0.5);
       color: #ffefd0;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 4px 12px;
+      padding: 3px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
     .hero h1 {
-      margin: 0 0 8px 0;
-      font-size: clamp(22px, 5vw, 30px);
+      margin: 0;
+      font-size: clamp(20px, 4.5vw, 26px);
       letter-spacing: 0.5px;
     }
 
-    .hero p {
-      margin: 0 auto;
-      max-width: 580px;
-      font-size: 14px;
-      color: #f6e7cf;
-    }
-
     .container {
-      max-width: 820px;
-      margin: 22px auto 0;
+      max-width: 1080px;
+      margin: 18px auto 0;
       padding: 0 16px;
     }
 
     .section-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       color: var(--crimson);
-      margin: 0 0 12px 4px;
+      margin: 0 0 10px 2px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -81,8 +74,8 @@
     .city-tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin: 0 0 16px 0;
+      gap: 7px;
+      margin: 0 0 14px 0;
     }
 
     .city-tab {
@@ -91,9 +84,9 @@
       background: var(--surface);
       color: var(--ink-muted);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
-      padding: 8px 15px;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -108,86 +101,112 @@
       background: var(--crimson);
       border-color: var(--crimson);
       color: #fffaf0;
-      box-shadow: 0 4px 12px rgba(124, 28, 38, 0.22);
+      box-shadow: 0 3px 10px rgba(124, 28, 38, 0.22);
     }
 
     .empty-state {
       display: none;
       background: var(--surface);
       border: 1.5px dashed var(--border);
-      border-radius: 14px;
-      padding: 28px 18px;
+      border-radius: 12px;
+      padding: 24px 16px;
       text-align: center;
       color: var(--ink-muted);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
     }
 
+    /* Desktop: 4+ compact cards per row */
     .guide-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 12px;
     }
 
     .guide-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 13px;
+      padding: 12px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .guide-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--crimson);
-      box-shadow: 0 12px 28px rgba(124, 28, 38, 0.14);
+      box-shadow: 0 10px 22px rgba(124, 28, 38, 0.14);
     }
 
     .guide-card[hidden] {
       display: none;
     }
 
+    .card-photo {
+      margin: -12px -12px 10px;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      border-radius: 11px 11px 0 0;
+      background: var(--gold-light);
+    }
+
+    .card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 4px;
+      margin-bottom: 5px;
     }
 
     .city-pill {
       background: var(--gold-light);
       color: #6b4307;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 2px 7px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .status-pill {
       background: #e5f3ec;
       color: var(--forest);
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 6px;
       border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .status-pill.pending {
+      background: #fff1db;
+      color: #9a5400;
+      border: 1px solid #ecc68c;
     }
 
     .guide-card h2 {
-      margin: 0 0 6px 0;
-      font-size: 18px;
+      margin: 0 0 4px 0;
+      font-size: 15px;
+      line-height: 1.35;
       color: var(--ink);
     }
 
     .guide-card p {
-      margin: 0 0 14px 0;
-      font-size: 13.5px;
+      margin: 0 0 10px 0;
+      font-size: 12px;
+      line-height: 1.4;
       color: var(--ink-muted);
     }
 
@@ -197,66 +216,61 @@
       justify-content: center;
       background: var(--crimson);
       color: #fffaf0;
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 9px 14px;
-      border-radius: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
       text-align: center;
     }
 
     .tip-box {
-      margin-top: 22px;
+      margin-top: 20px;
       background: #fff9ec;
       border: 1.5px solid #e4cb9b;
       border-left: 5px solid var(--gold);
       border-radius: 12px;
-      padding: 15px 16px;
-      font-size: 13.5px;
+      padding: 13px 14px;
+      font-size: 13px;
       color: #563b10;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .tip-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--crimson);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .tip-item {
       background: rgba(255, 255, 255, 0.72);
       border: 1px solid #ead7b3;
-      border-radius: 9px;
-      padding: 10px 12px;
-      margin-top: 8px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 6px;
     }
 
-    .card-photo {
-      margin: -18px -18px 14px;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      border-radius: 14px 14px 0 0;
-      background: var(--gold-light);
-    }
-    .card-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .guide-card:active { transform: scale(0.99); }
+    .guide-card:active { transform: scale(0.98); }
 
+    /* Mobile: 2 compact cards per row */
     @media (max-width: 640px) {
-      .hero { padding: 24px 16px 22px; }
-      .hero h1 { font-size: 23px; }
-      .container { margin-top: 16px; padding: 0 12px; }
-      .city-tabs { gap: 6px; }
-      .city-tab { padding: 7px 13px; font-size: 13.5px; }
-      .guide-grid { gap: 12px; }
-      .guide-card h2 { font-size: 19px; }
-      .guide-card p { font-size: 14.5px; }
-      .card-cta { min-height: 46px; font-size: 15px; }
-      .tip-box { font-size: 14.5px; }
+      .hero { padding: 18px 12px 16px; }
+      .hero h1 { font-size: 20px; }
+      .container { margin-top: 12px; padding: 0 10px; }
+      .city-tabs { gap: 5px; margin-bottom: 12px; }
+      .city-tab { padding: 6px 11px; font-size: 13px; }
+      .guide-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .guide-card { padding: 9px; border-radius: 11px; }
+      .card-photo { margin: -9px -9px 8px; aspect-ratio: 4 / 3; border-radius: 9px 9px 0 0; }
+      .city-pill { font-size: 10.5px; padding: 1px 6px; }
+      .status-pill { font-size: 10px; padding: 1px 5px; }
+      .guide-card h2 { font-size: 14px; margin-bottom: 3px; }
+      .guide-card p { font-size: 11.5px; margin-bottom: 8px; }
+      .card-cta { padding: 6px 8px; font-size: 12px; border-radius: 7px; }
+      .tip-box { font-size: 12.5px; }
     }
   </style>
   <meta name="theme-color" content="#5c1a14" />
@@ -268,7 +282,7 @@
   </header>
 
   <main class="container">
-    <div class="section-title">📍 已上線導覽</div>
+    <div class="section-title">📍 導覽總覽</div>
 
     <div class="city-tabs" role="tablist" aria-label="城市分類篩選">
       <button type="button" class="city-tab active" data-city="all" onclick="filterCity('all')">全部</button>
@@ -279,65 +293,63 @@
     </div>
 
     <div class="guide-grid" id="guide-grid">
-      <a class="guide-card" data-city="rome" href="./VaticanMuseums.html" target="_blank" rel="noopener noreferrer">
-        <div class="card-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vatican_Museums_entrance.jpg/960px-Vatican_Museums_entrance.jpg" alt="梵諦岡博物館入口" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>
+      <!-- 米蘭 -->
+      <a class="guide-card" data-city="milan" href="./DuomoMilano.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/milan_duomo/duomo_milano_ext.jpg" alt="米蘭大教堂" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
         <div>
-          <div class="card-top">
-            <span class="city-pill">羅馬・梵諦岡</span>
-            <span class="status-pill">✅ 已完成上線</span>
-          </div>
-          <h2>梵諦岡博物館</h2>
-          <p>Vatican Museums</p>
+          <div class="card-top"><span class="city-pill">米蘭</span><span class="status-pill pending">🔍 待檢查</span></div>
+          <h2>米蘭大教堂</h2>
+          <p>登頂・內部參觀・夜間點燈</p>
         </div>
         <div class="card-cta">開啟導覽 ➔</div>
       </a>
 
-      <a class="guide-card" data-city="rome" href="./StPetersBasilica.html" target="_blank" rel="noopener noreferrer">
-        <div class="card-photo"><img src="./images/stpeters/wp_st__peter_s_basilica.jpg" alt="聖彼得大教堂" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
+      <a class="guide-card" data-city="milan" href="./MilanDay1.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/milan_day1/castello_sforzesco.jpg" alt="斯福爾扎古堡" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
         <div>
-          <div class="card-top">
-            <span class="city-pill">羅馬・梵諦岡</span>
-            <span class="status-pill">✅ 已完成上線</span>
-          </div>
-          <h2>聖彼得大教堂</h2>
-          <p>Basilica di San Pietro</p>
+          <div class="card-top"><span class="city-pill">米蘭</span><span class="status-pill pending">🔍 待檢查</span></div>
+          <h2>米蘭一日遊（古堡・最後的晚餐）</h2>
+          <p>MXP 機場・古堡・凱旋門・燉牛膝</p>
         </div>
         <div class="card-cta">開啟導覽 ➔</div>
       </a>
 
-      <a class="guide-card" data-city="rome" href="./Roma.html" target="_blank" rel="noopener noreferrer">
-        <div class="card-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg" alt="羅馬競技場" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>
+      <a class="guide-card" data-city="milan" href="./MilanDay2.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/milan_day2/galleria_milano.jpg" alt="艾曼紐二世迴廊" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
         <div>
-          <div class="card-top">
-            <span class="city-pill">羅馬</span>
-            <span class="status-pill">✅ 已完成上線</span>
-          </div>
-          <h2>羅馬競技場・古羅馬廣場・帕拉提諾山</h2>
-          <p>Colosseo</p>
+          <div class="card-top"><span class="city-pill">米蘭</span><span class="status-pill pending">🔍 待檢查</span></div>
+          <h2>米蘭一日遊（迴廊・布雷拉）</h2>
+          <p>星巴克・王宮・斯卡拉・植物園</p>
         </div>
         <div class="card-cta">開啟導覽 ➔</div>
       </a>
 
+      <a class="guide-card" data-city="milan" href="./LakeComo.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/como/bellagio_view.jpg" alt="科莫湖" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
+        <div>
+          <div class="card-top"><span class="city-pill">米蘭近郊</span><span class="status-pill pending">🔍 待檢查</span></div>
+          <h2>科莫湖一日遊</h2>
+          <p>Varenna ➔ Bellagio ➔ Como</p>
+        </div>
+        <div class="card-cta">開啟導覽 ➔</div>
+      </a>
+
+      <!-- 威尼斯 -->
       <a class="guide-card" data-city="venice" href="./PalazzoDucale.html" target="_blank" rel="noopener noreferrer">
         <div class="card-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Palazzo_Ducale%2C_Cortile.jpg/960px-Palazzo_Ducale%2C_Cortile.jpg" alt="威尼斯總督宮中庭" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>
         <div>
-          <div class="card-top">
-            <span class="city-pill">威尼斯</span>
-            <span class="status-pill">✅ 已完成上線</span>
-          </div>
+          <div class="card-top"><span class="city-pill">威尼斯</span><span class="status-pill">✅ 已確認</span></div>
           <h2>總督宮</h2>
           <p>Palazzo Ducale</p>
         </div>
         <div class="card-cta">開啟導覽 ➔</div>
       </a>
 
+      <!-- 佛羅倫斯與托斯卡尼 -->
       <a class="guide-card" data-city="florence" href="./DuomoFirenze.html" target="_blank" rel="noopener noreferrer">
         <div class="card-photo"><img src="./images/duomo/duomo_exterior.jpg" alt="聖母百花大教堂" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
         <div>
-          <div class="card-top">
-            <span class="city-pill">佛羅倫斯</span>
-            <span class="status-pill">✅ 已完成上線</span>
-          </div>
+          <div class="card-top"><span class="city-pill">佛羅倫斯</span><span class="status-pill">✅ 已確認</span></div>
           <h2>聖母百花大教堂與套票</h2>
           <p>Duomo &amp; Brunelleschi Pass</p>
         </div>
@@ -347,12 +359,60 @@
       <a class="guide-card" data-city="florence" href="./FlorenceWalk.html" target="_blank" rel="noopener noreferrer">
         <div class="card-photo"><img src="./images/florence/piazzale_michelangelo_view.jpg" alt="佛羅倫斯夕陽全景" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
         <div>
-          <div class="card-top">
-            <span class="city-pill">佛羅倫斯</span>
-            <span class="status-pill">✅ 已完成上線</span>
-          </div>
+          <div class="card-top"><span class="city-pill">佛羅倫斯</span><span class="status-pill">✅ 已確認</span></div>
           <h2>佛羅倫斯散步路線</h2>
           <p>領主廣場・聖十字・老橋・花園・夕陽</p>
+        </div>
+        <div class="card-cta">開啟導覽 ➔</div>
+      </a>
+
+      <a class="guide-card" data-city="florence" href="./PisaHalfDay.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/pisa/pisa_tower.jpg" alt="比薩斜塔" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
+        <div>
+          <div class="card-top"><span class="city-pill">佛羅倫斯近郊</span><span class="status-pill pending">🔍 待檢查</span></div>
+          <h2>比薩斜塔半日遊</h2>
+          <p>奇蹟廣場（預設不登頂／可切登頂）</p>
+        </div>
+        <div class="card-cta">開啟導覽 ➔</div>
+      </a>
+
+      <a class="guide-card" data-city="florence" href="./LuccaHalfDay.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/lucca/lucca_guinigi.jpg" alt="盧卡圭尼吉塔" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
+        <div>
+          <div class="card-top"><span class="city-pill">佛羅倫斯近郊</span><span class="status-pill pending">🔍 待檢查</span></div>
+          <h2>盧卡半日遊</h2>
+          <p>城牆單車・樹頂古塔・橢圓廣場</p>
+        </div>
+        <div class="card-cta">開啟導覽 ➔</div>
+      </a>
+
+      <!-- 羅馬與梵諦岡 -->
+      <a class="guide-card" data-city="rome" href="./VaticanMuseums.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vatican_Museums_entrance.jpg/960px-Vatican_Museums_entrance.jpg" alt="梵諦岡博物館入口" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>
+        <div>
+          <div class="card-top"><span class="city-pill">羅馬・梵諦岡</span><span class="status-pill">✅ 已確認</span></div>
+          <h2>梵諦岡博物館</h2>
+          <p>Vatican Museums</p>
+        </div>
+        <div class="card-cta">開啟導覽 ➔</div>
+      </a>
+
+      <a class="guide-card" data-city="rome" href="./StPetersBasilica.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="./images/stpeters/wp_st__peter_s_basilica.jpg" alt="聖彼得大教堂" loading="lazy" decoding="async" onerror="this.parentElement.remove()" /></div>
+        <div>
+          <div class="card-top"><span class="city-pill">羅馬・梵諦岡</span><span class="status-pill">✅ 已確認</span></div>
+          <h2>聖彼得大教堂</h2>
+          <p>Basilica di San Pietro</p>
+        </div>
+        <div class="card-cta">開啟導覽 ➔</div>
+      </a>
+
+      <a class="guide-card" data-city="rome" href="./Roma.html" target="_blank" rel="noopener noreferrer">
+        <div class="card-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg" alt="羅馬競技場" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" /></div>
+        <div>
+          <div class="card-top"><span class="city-pill">羅馬</span><span class="status-pill">✅ 已確認</span></div>
+          <h2>羅馬競技場・古羅馬廣場</h2>
+          <p>Colosseo &amp; Palatino</p>
         </div>
         <div class="card-cta">開啟導覽 ➔</div>
       </a>
@@ -363,12 +423,12 @@
     <div class="tip-box">
       <div class="tip-title">📴 如何離線閱讀？點進上方的導覽網頁後：</div>
       <div class="tip-item">
-        <strong>🤖 Android 手機（用 Chrome 瀏覽器）：</strong><br />
-        打開導覽網址後 ➔ 點右上角 <strong>⋮</strong> ➔ 按最上方那個向下的 <strong>⬇️（下載圖示）</strong>。（到現場沒訊號時，打開 Chrome 點右上角 <strong>⋮</strong> ➔ <strong>下載內容</strong>，就能直接開啟完整互動版！）
+        <strong>🤖 Android 手機（Chrome）：</strong>
+        打開導覽網址 ➔ 右上角 <strong>⋮</strong> ➔ 點 <strong>⬇️（下載）</strong>，無網路時從「下載內容」開啟。
       </div>
       <div class="tip-item">
-        <strong>🍎 iPhone（ Safari ）：</strong><br />
-        點下方中間的 <strong>分享按鈕 ↑</strong> ➔ 選 <strong>「加入閱讀列表」</strong>（記得去 iPhone <strong>設定 ➔ Safari</strong> 確認有開啟<strong>「自動離線儲存」</strong>）
+        <strong>🍎 iPhone（Safari）：</strong>
+        點下方 <strong>分享 ↑</strong> ➔ <strong>「加入閱讀列表」</strong>（確認設定已開啟「自動離線儲存」）。
       </div>
     </div>
   </main>
