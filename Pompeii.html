@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>龐貝古城自由行導覽・平面圖與必看作品位置</title>
+  <title>龐貝古城自由行導覽・實景圖鑑與三大入口指南</title>
   <style>
     /* ============================================================
-       Design Tokens: Pompeian Red & Parchment Aesthetic
+       Design Tokens: GinaItaly Parchment & Pompeian Red
        ============================================================ */
     :root {
       --bg: #f6f1e7;
@@ -14,18 +14,14 @@
       --surface-soft: #faf5eb;
       --ink: #241d18;
       --ink-muted: #5d5147;
-      --crimson: #8b261d;      /* 龐貝紅 Pompeian Red */
-      --crimson-dark: #5c1610;
+      --crimson: #7c1c26;
+      --crimson-dark: #581118;
       --gold: #c28e2e;
       --gold-light: #f8ecd2;
       --forest: #245c43;
       --forest-light: #e5f3ec;
       --blue: #234c78;
       --blue-light: #e7f0fa;
-      --terracotta: #b8532e;
-      --terracotta-light: #fbece6;
-      --purple: #633974;
-      --purple-light: #f4ecf7;
       --warn-bg: #fff3df;
       --warn-border: #d9822b;
       --border: #e3d6c2;
@@ -34,16 +30,12 @@
       --text-scale: 1;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      padding: 0 0 90px 0;
+      padding: 0 0 110px 0;
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
@@ -52,74 +44,48 @@
     }
 
     /* ============================================================
-       Header Hero
+       Hero
        ============================================================ */
     .hero {
-      background: linear-gradient(135deg, #4b120d 0%, #8b261d 58%, #a63428 100%);
+      background: linear-gradient(135deg, #4b0f16 0%, #7c1c26 55%, #992935 100%);
       color: #fffaf0;
       padding: 20px 18px 18px;
       border-bottom: 4px solid var(--gold);
     }
 
-    .hero-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-    }
-
-    .hero-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: #ffefd0;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      background: rgba(255, 250, 240, 0.14);
-      border: 1px solid rgba(246, 217, 146, 0.45);
-      padding: 5px 11px;
-      border-radius: 999px;
-    }
-
-    .back-link:hover { background: rgba(255, 250, 240, 0.24); }
+    .hero-inner { max-width: 1220px; margin: 0 auto; }
 
     .hero-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 10px;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 250, 240, 0.16);
       border: 1px solid rgba(246, 217, 146, 0.45);
       color: #ffefd0;
+      text-decoration: none;
     }
 
     .hero h1 {
       margin: 0 0 6px 0;
       font-size: calc(clamp(22px, 4.2vw, 30px) * var(--text-scale));
       line-height: 1.25;
-      letter-spacing: 0.4px;
     }
 
     .hero p {
       margin: 0;
-      font-size: calc(14px * var(--text-scale));
+      font-size: calc(14.5px * var(--text-scale));
       color: #f7e9d4;
       max-width: 880px;
     }
@@ -136,16 +102,10 @@
       background: rgba(25, 10, 12, 0.32);
       border: 1px solid rgba(246, 217, 146, 0.4);
       border-radius: 10px;
-      padding: 5px 11px;
-      font-size: 12.5px;
+      padding: 6px 12px;
+      font-size: 13px;
       font-weight: 700;
       color: #fff5df;
-    }
-
-    .scale-controls {
-      display: inline-flex;
-      gap: 4px;
-      margin-left: auto;
     }
 
     .scale-btn {
@@ -155,161 +115,96 @@
       color: #fffaf0;
       font-weight: 800;
       font-size: 12px;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 8px;
       cursor: pointer;
     }
 
-    .scale-btn:hover { background: rgba(255, 250, 240, 0.25); }
-
     /* ============================================================
-       Container & Entrance Selector Bar
+       Container & Entrance Selector (Replaces fixed route order)
        ============================================================ */
     .container {
-      max-width: 1260px;
+      max-width: 1220px;
       margin: 16px auto 0;
       padding: 0 14px;
     }
 
-    .entrance-bar {
+    .entrance-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .route-btn {
+      appearance: none;
+      text-align: left;
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
-    }
-
-    .entrance-bar-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .entrance-bar-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--crimson);
-    }
-
-    .entrance-bar-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      font-weight: 700;
-    }
-
-    .entrance-pills {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .gate-btn {
-      appearance: none;
-      text-align: left;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
+      padding: 12px 13px;
       cursor: pointer;
       font-family: inherit;
+      box-shadow: var(--shadow);
       transition: all 0.16s ease;
     }
 
-    .gate-btn:hover {
-      border-color: var(--crimson);
-      transform: translateY(-1px);
-    }
+    .route-btn:hover { border-color: var(--crimson); transform: translateY(-1px); }
 
-    .gate-btn.active {
+    .route-btn.active {
       background: #fdf1ef;
       border-color: var(--crimson);
-      box-shadow: 0 4px 12px rgba(139, 38, 29, 0.15);
+      box-shadow: 0 6px 18px rgba(124, 28, 38, 0.15);
     }
 
-    .gate-name {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--ink);
+    .route-title {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
     }
 
-    .gate-btn.active .gate-name { color: var(--crimson); }
+    .route-btn.active .route-title { color: var(--crimson); }
 
-    .gate-tag {
-      font-size: 10.5px;
+    .route-time {
+      font-size: 11px;
       font-weight: 800;
       background: var(--gold-light);
       color: #6b4307;
-      padding: 1px 6px;
-      border-radius: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
-    .gate-desc {
-      font-size: 11.5px;
+    .route-desc {
+      margin-top: 4px;
+      font-size: 12px;
       color: var(--ink-muted);
-      margin-top: 3px;
-      line-height: 1.35;
+      line-height: 1.45;
     }
 
-    .gate-hint-banner {
-      margin-top: 9px;
-      background: var(--gold-light);
-      border: 1px solid #e2c792;
-      border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 12.5px;
+    .gate-banner {
+      background: #fff9ec;
+      border: 1.5px solid #e4cb9b;
+      border-left: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
       color: #53380d;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     /* ============================================================
-       View Tabs
+       Main 2-Column Layout (Matching Roma.html)
        ============================================================ */
-    .view-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .tab-btn {
-      appearance: none;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 8px 15px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .tab-btn:hover { border-color: var(--crimson); color: var(--crimson); }
-
-    .tab-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fffaf0;
-      box-shadow: 0 4px 12px rgba(139, 38, 29, 0.22);
-    }
-
-    /* ============================================================
-       Main Plan Layout (Floor Plan + Selected Detail / Zone List)
-       ============================================================ */
-    .plan-layout {
+    .main-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.95fr);
-      gap: 16px;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
@@ -327,323 +222,349 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
       margin-bottom: 10px;
     }
 
     .map-head h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 900;
       color: var(--crimson);
     }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .quick-jump {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 10px;
     }
 
-    .filter-pill {
+    .map-photo-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #efe6d5;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .map-photo-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(36, 29, 24, 0.82);
+      color: #fffaf0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .map-mini-tip {
+      margin-top: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       View Tabs & Zone Filter
+       ============================================================ */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fffaf0;
+      box-shadow: 0 4px 12px rgba(124, 28, 38, 0.22);
+    }
+
+    .zone-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .zone-pill {
       appearance: none;
       border: 1px solid var(--border);
-      background: var(--surface-soft);
+      background: var(--surface);
       color: var(--ink-muted);
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    .filter-pill.active {
+    .zone-pill.active {
       background: var(--ink);
-      color: #fffaf0;
       border-color: var(--ink);
-    }
-
-    .svg-map-wrap {
-      background: #f3ead8;
-      border: 1.5px solid #d9c7a6;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .svg-map-wrap svg {
-      width: 100%;
-      height: auto;
-      display: block;
-      user-select: none;
-    }
-
-    .map-pin {
-      cursor: pointer;
-      transition: opacity 0.16s ease;
-    }
-
-    .map-pin:hover .pin-circle {
-      stroke-width: 3;
-      filter: brightness(1.08);
-    }
-
-    .map-pin.dimmed {
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .map-pin .pin-pulse {
-      display: none;
-    }
-
-    .map-pin.selected .pin-pulse {
-      display: block;
-      animation: pulseRing 1.6s infinite;
-    }
-
-    @keyframes pulseRing {
-      0% { r: 11; opacity: 0.85; }
-      100% { r: 22; opacity: 0; }
-    }
-
-    .gate-marker {
-      cursor: pointer;
-    }
-
-    .gate-marker.active-gate rect {
-      fill: #8b261d;
-      stroke: #f6d58b;
-      stroke-width: 2.5;
-    }
-
-    .gate-marker.active-gate text {
-      fill: #fffaf0;
-    }
-
-    .map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
+      color: #fffaf0;
     }
 
     /* ============================================================
-       Right Column: Search + Selected Spotlight + Site Cards
+       Stop Cards (Zone-based, NO stop numbers!)
        ============================================================ */
-    .side-col {
+    .stops-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stop-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      scroll-margin-top: 16px;
+    }
+
+    .stop-card.visited {
+      border-color: #9ecbb4;
+    }
+
+    .stop-head {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .stop-head:hover { background: var(--surface-soft); }
+
+    .stop-head-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .zone-badge-tag {
+      background: var(--crimson);
+      color: #fffaf0;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 9px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .stop-card.visited .zone-badge-tag {
+      background: var(--forest);
+    }
+
+    .stop-title {
+      margin: 0;
+      font-size: calc(16.5px * var(--text-scale));
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .stop-it-sub {
+      font-size: calc(12.5px * var(--text-scale));
+      color: var(--ink-muted);
+      margin-top: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .floor-badge {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .orig-badge {
+      background: var(--forest-light);
+      color: var(--forest);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    .toggle-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(124, 28, 38, 0.08);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      transition: transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .stop-card.collapsed .toggle-chevron { transform: rotate(-90deg); }
+    .stop-card.collapsed .stop-body { display: none; }
+
+    .stop-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .search-box {
-      background: var(--surface);
+    .visual-box {
+      background: #1d1714;
       border: 1.5px solid var(--border);
       border-radius: 12px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: var(--shadow);
+      overflow: hidden;
+      cursor: zoom-in;
+      position: relative;
     }
 
-    .search-box input {
-      border: none;
-      outline: none;
-      background: transparent;
+    .visual-box img {
       width: 100%;
-      font-family: inherit;
-      font-size: 14px;
+      max-height: 280px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .visual-caption {
+      background: rgba(29, 23, 20, 0.9);
+      color: #f6ead6;
+      font-size: 12px;
+      padding: 7px 11px;
+    }
+
+    .guide-text {
+      font-size: calc(14px * var(--text-scale));
       color: var(--ink);
+      line-height: 1.68;
     }
 
-    .spotlight-card {
-      background: var(--surface);
-      border: 2px solid var(--crimson);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: 0 10px 26px rgba(139, 38, 29, 0.12);
-    }
-
-    .spotlight-kicker {
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--crimson);
-      letter-spacing: 0.4px;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    .spotlight-title {
-      margin: 0 0 2px 0;
-      font-size: calc(18px * var(--text-scale));
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .spotlight-it {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .badge-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 9px;
-    }
-
-    .badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .badge-zone { background: var(--gold-light); color: #6b4307; }
-    .badge-insitu { background: var(--forest-light); color: var(--forest); }
-    .badge-replica { background: var(--blue-light); color: var(--blue); }
-    .badge-gate { background: var(--terracotta-light); color: var(--terracotta); }
-
-    .spotlight-body {
-      font-size: calc(13.5px * var(--text-scale));
-      color: var(--ink);
-      line-height: 1.6;
-    }
-
-    .spotlight-tip {
-      margin-top: 9px;
+    .tip-callout {
       background: var(--warn-bg);
       border-left: 4px solid var(--warn-border);
-      padding: 8px 10px;
       border-radius: 8px;
-      font-size: 12.5px;
+      padding: 9px 12px;
+      font-size: 13px;
       color: #5c3a0c;
     }
 
-    .visit-btn {
+    .must-see-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .must-see-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--crimson);
+      margin-bottom: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      padding: 4px 0;
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--forest);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .visit-toggle-btn {
       appearance: none;
       border: 1.5px solid var(--forest);
       background: var(--surface);
       color: var(--forest);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 8px;
+      padding: 6px 12px;
+      border-radius: 9px;
       cursor: pointer;
     }
 
-    .visit-btn.visited {
+    .visit-toggle-btn.visited {
       background: var(--forest);
       color: #fff;
     }
 
-    /* Zone-grouped Site List */
-    .zone-group {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      box-shadow: var(--shadow);
-    }
-
-    .zone-group-title {
-      font-size: 14px;
-      font-weight: 900;
-      color: var(--crimson);
-      margin: 0 0 8px 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .site-mini-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .site-row {
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      border-radius: 10px;
-      padding: 9px 11px;
-      cursor: pointer;
-      transition: all 0.14s ease;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .site-row:hover {
-      border-color: var(--crimson);
-      background: #fff9f5;
-    }
-
-    .site-row.active {
-      border-color: var(--crimson);
-      background: #fdf1ef;
-      box-shadow: 0 3px 10px rgba(139, 38, 29, 0.12);
-    }
-
-    .site-row.visited-row {
-      opacity: 0.72;
-    }
-
-    .site-row-title {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .site-row-sub {
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .site-row-code {
-      font-size: 11px;
-      font-weight: 900;
-      color: #fff;
-      padding: 2px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
     /* ============================================================
-       Tab 2: Artworks Gallery
+       Artworks Gallery & Practical Signs Tab
        ============================================================ */
     .art-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 14px;
     }
 
@@ -651,119 +572,155 @@
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
     }
 
-    .art-card h3 {
-      margin: 0 0 3px 0;
-      font-size: 16px;
-      color: var(--ink);
-    }
-
-    .art-loc {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--crimson);
-    }
-
-    .art-desc {
-      font-size: 13px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-      margin: 6px 0 0 0;
-    }
-
-    .jump-map-btn {
-      appearance: none;
+    .art-card img {
       width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .art-card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .art-card h3 { margin: 0; font-size: 15.5px; color: var(--ink); }
+    .art-loc { font-size: 12px; font-weight: 800; color: var(--crimson); }
+    .art-desc { font-size: 13px; color: var(--ink-muted); margin: 0; line-height: 1.55; }
+
+    .jump-btn {
+      margin-top: auto;
+      appearance: none;
       border: none;
       background: var(--crimson);
       color: #fffaf0;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
-      padding: 8px 12px;
-      border-radius: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .jump-map-btn:hover { background: var(--crimson-dark); }
-
-    /* ============================================================
-       Tab 3: Practical Info & Entrances
-       ============================================================ */
-    .info-grid {
+    .signs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 14px;
     }
 
-    .info-card {
+    .sign-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px;
+      padding: 14px;
       box-shadow: var(--shadow);
     }
 
-    .info-card h3 {
-      margin: 0 0 8px 0;
-      font-size: 16px;
-      color: var(--crimson);
+    .sign-card h3 { margin: 0 0 8px 0; font-size: 15.5px; color: var(--crimson); }
+    .sign-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; }
+    .sign-card li + li { margin-top: 5px; }
+
+    /* ============================================================
+       Lightbox & Sticky Bottom Bar
+       ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 8, 0.92);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox[hidden] { display: none; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 82vh;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #fff;
+    }
+
+    .lightbox-cap {
+      color: #f7ead7;
+      font-size: 13.5px;
+      margin-top: 10px;
+      text-align: center;
+      max-width: 720px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--border);
+      padding: 10px 16px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 100;
     }
 
-    .info-card ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: var(--ink);
-      line-height: 1.65;
-    }
-
-    .info-card li + li { margin-top: 6px; }
+    .progress-wrap { flex: 1; max-width: 480px; }
+    .progress-label { font-size: 12px; font-weight: 800; color: var(--ink-muted); margin-bottom: 4px; }
+    .progress-track { height: 8px; background: #e8dcc8; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--forest); width: 0%; transition: width 0.25s ease; }
 
     [hidden] { display: none !important; }
 
-    /* ============================================================
-       Mobile Responsive
-       ============================================================ */
-    @media (max-width: 920px) {
-      .plan-layout {
-        grid-template-columns: 1fr;
-      }
-      .map-card {
-        position: static;
-      }
-      .entrance-pills {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 900px) {
+      .entrance-selector { grid-template-columns: 1fr; }
+      .main-grid { grid-template-columns: 1fr; }
+      .map-card { position: static; }
     }
   </style>
 </head>
 <body>
   <header class="hero">
     <div class="hero-inner">
-      <div class="hero-top-row">
-        <a class="back-link" href="./index.html">⬅ 回導覽總目錄</a>
-        <div class="hero-badges">
-          <span class="pill">🌋 龐貝古城遺址 Parco Archeologico di Pompei</span>
-          <span class="pill">🗺️ 平面圖空間導覽（無固定站序）</span>
-        </div>
+      <div class="hero-badges">
+        <a class="pill" href="./index.html">⬅ 回導覽總目錄</a>
+        <span class="pill">🌋 龐貝古城遺址 Parco Archeologico di Pompei</span>
+        <span class="pill">🚪 三大入口自由探索・不排第幾站</span>
       </div>
-      <h1>龐貝古城・平面圖與作品位置導覽</h1>
-      <p>龐貝有三個主要入口與棋盤狀古羅馬街道，這份導覽不排「第 1 站、第 2 站」，直接用<strong>古城平面圖</strong>對照每個遺址、壁畫、馬賽克與石膏鑄像的實際位置，從哪個門進都能自由開逛。</p>
+      <h1>龐貝古城・實景導覽與作品圖鑑</h1>
+      <p>龐貝有三個主要入口與棋盤狀古羅馬街道，這份導覽不強制「第 1 站、第 2 站」順序，你可以先選你進場的入口，對照官方古城平面圖與實景照片自由逛。</p>
       <div class="hero-actions">
-        <div class="hero-stat" id="progress-stat">📍 已造訪：0 / 19 處</div>
+        <div class="hero-stat" id="hero-visited-stat">📍 已造訪：0 / 11 區</div>
         <div class="hero-stat">🚰 園區內有免費飲水機（Fontanella）</div>
-        <div class="scale-controls" aria-label="字體大小調整">
+        <div style="margin-left:auto; display:flex; gap:5px;">
           <button type="button" class="scale-btn" onclick="setScale(0.92)">A-</button>
           <button type="button" class="scale-btn" onclick="setScale(1)">標準</button>
           <button type="button" class="scale-btn" onclick="setScale(1.12)">A+</button>
@@ -774,777 +731,474 @@
 
   <main class="container">
     <!-- Entrance Selector -->
-    <section class="entrance-bar" aria-label="選擇你的入口">
-      <div class="entrance-bar-head">
-        <div class="entrance-bar-title">🚪 你從哪個入口進入？（點選後平面圖會標亮該入口與周邊建議）</div>
-        <div class="entrance-bar-sub">不限順序・隨時可切換</div>
-      </div>
-      <div class="entrance-pills">
-        <button type="button" class="gate-btn active" data-gate="marina" onclick="selectGate('marina')">
-          <div class="gate-name"><span>1. 海門入口 Porta Marina</span><span class="gate-tag">西側・最常見</span></div>
-          <div class="gate-desc">近 Circumvesuviana 私鐵「Pompei Scavi」站。進門即達大廣場與神殿區。</div>
-        </button>
-        <button type="button" class="gate-btn" data-gate="anfiteatro" onclick="selectGate('anfiteatro')">
-          <div class="gate-name"><span>2. 圓形劇場入口 Anfiteatro</span><span class="gate-tag">東南側・人較少</span></div>
-          <div class="gate-desc">近國鐵 Trenitalia「Pompei」站。進門就是圓形劇場，由東往西逆向逛最避人潮。</div>
-        </button>
-        <button type="button" class="gate-btn" data-gate="esedra" onclick="selectGate('esedra')">
-          <div class="gate-name"><span>3. 埃塞德拉入口 Piazza Esedra</span><span class="gate-tag">西南側・近劇院</span></div>
-          <div class="gate-desc">大巴與計程車常在此上下車。一進來就是角鬥士營房、大劇院與大廣場南側。</div>
-        </button>
-      </div>
-      <div class="gate-hint-banner" id="gate-hint-banner"></div>
+    <section class="entrance-selector" aria-label="選擇你的入口">
+      <button type="button" class="route-btn active" data-gate="marina" onclick="selectGate('marina')">
+        <div class="route-title"><span>🚪 海門入口 Porta Marina</span><span class="route-time">西側主入口</span></div>
+        <div class="route-desc">近 Circumvesuviana「Pompei Scavi」站。進門就是巴西利卡與大廣場。</div>
+      </button>
+      <button type="button" class="route-btn" data-gate="anfiteatro" onclick="selectGate('anfiteatro')">
+        <div class="route-title"><span>🚪 圓形劇場入口 Anfiteatro</span><span class="route-time">東南側・人少</span></div>
+        <div class="route-desc">近國鐵 Trenitalia「Pompei」站。進門直達圓形劇場與逃亡者花園。</div>
+      </button>
+      <button type="button" class="route-btn" data-gate="esedra" onclick="selectGate('esedra')">
+        <div class="route-title"><span>🚪 埃塞德拉入口 Piazza Esedra</span><span class="route-time">西南側</span></div>
+        <div class="route-desc">大巴與計程車主要下車點。進門即見角鬥士營房與雙劇院。</div>
+      </button>
     </section>
 
-    <!-- View Tabs -->
-    <div class="view-tabs" role="tablist">
-      <button type="button" class="tab-btn active" id="tab-plan" onclick="switchTab('plan')">🗺️ 平面圖與遺址位置</button>
-      <button type="button" class="tab-btn" id="tab-art" onclick="switchTab('art')">🎨 必看壁畫・馬賽克・石膏像</button>
-      <button type="button" class="tab-btn" id="tab-info" onclick="switchTab('info')">🚪 入口交通・設施・避雷</button>
-    </div>
+    <div class="gate-banner" id="gate-banner"></div>
 
-    <!-- TAB 1: Interactive Floor Plan -->
-    <section id="panel-plan" class="plan-layout">
-      <!-- LEFT: Pompeii Site Plan SVG -->
-      <div class="map-card">
+    <div class="main-grid">
+      <!-- LEFT: Real Archaeological Map Image + Quick Jump -->
+      <aside class="map-card">
         <div class="map-head">
-          <h2>🗺️ 龐貝古城平面圖（上北下南・點圖標看位置）</h2>
-          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">城牆內東西長約 1.2 公里</span>
+          <h2>🗺️ 龐貝古城平面圖（點圖放大）</h2>
+          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">官方分區圖</span>
         </div>
 
-        <div class="filter-pills" aria-label="篩選地圖圖層">
-          <button type="button" class="filter-pill active" data-cat="all" onclick="filterCategory('all')">全部顯示</button>
-          <button type="button" class="filter-pill" data-cat="forum" onclick="filterCategory('forum')">🏛️ 廣場神殿</button>
-          <button type="button" class="filter-pill" data-cat="house" onclick="filterCategory('house')">🏠 豪宅壁畫</button>
-          <button type="button" class="filter-pill" data-cat="life" onclick="filterCategory('life')">♨️ 浴場市井</button>
-          <button type="button" class="filter-pill" data-cat="theatre" onclick="filterCategory('theatre')">🎭 劇院競技場</button>
-          <button type="button" class="filter-pill" data-cat="casts" onclick="filterCategory('casts')">🕯️ 石膏鑄像</button>
+        <select id="quick-jump" class="quick-jump" onchange="jumpToSpot(this.value)" aria-label="依區域快速跳轉">
+          <option value="">🔎 依區域快速跳轉遺址…</option>
+          <option value="forum">西區｜龐貝大廣場 &amp; 朱比特神殿</option>
+          <option value="basilica">西區｜巴西利卡法院 &amp; 阿波羅神殿</option>
+          <option value="misteri">西北城外｜神秘別墅（酒神秘儀壁畫）</option>
+          <option value="poeta">西北區 Regio VI｜悲劇詩人之家（小心惡犬）</option>
+          <option value="fauno">西北區 Regio VI｜牧神之家（亞歷山大馬賽克）</option>
+          <option value="vettii">西北區 Regio VI｜維提之家（丘比特壁畫）</option>
+          <option value="lupanare">中區｜龐貝妓院（Lupanare）</option>
+          <option value="baths">中區｜斯塔比亞浴場 &amp; 廣場浴場</option>
+          <option value="thermopolium">中區・豐饒大道｜熱食外帶店 &amp; 古代麵包店</option>
+          <option value="theatre">南區｜大劇院・小劇院・角鬥士營房</option>
+          <option value="casts">東區｜逃亡者花園（13 具石膏鑄像）</option>
+          <option value="amphitheatre">東南區｜龐貝圓形劇場 &amp; 大運動場</option>
+        </select>
+
+        <div class="map-photo-wrap" onclick="openLightbox('./images/pompeii/pompeii_map.png', '龐貝古城官方分區平面圖（Regiones I–IX），點擊右上角 ✕ 關閉放大')">
+          <img src="./images/pompeii/pompeii_map.png" alt="龐貝古城平面圖" loading="lazy" />
+          <span class="zoom-badge">🔍 點擊放大看全圖</span>
         </div>
 
-        <div class="svg-map-wrap">
-          <svg viewBox="0 0 740 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="龐貝古城平面圖">
-            <defs>
-              <pattern id="gridPat" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e5d8bf" stroke-width="0.6"/>
-              </pattern>
-            </defs>
+        <div class="map-mini-tip">
+          <strong>🧭 看懂龐貝路牌的秘訣：</strong><br>
+          龐貝門牌通常寫成 <code>VI, 8, 3</code>（代表 <strong>第 6 區 Regio VI、第 8 街區、第 3 號</strong>）。東西主幹道叫 <strong>Via dell'Abbondanza（豐饒大道）</strong>，南北主幹道叫 <strong>Via Stabiana</strong>。
+        </div>
+      </aside>
 
-            <!-- Background -->
-            <rect width="740" height="460" fill="#efe4cf"/>
-            <rect width="740" height="460" fill="url(#gridPat)"/>
-
-            <!-- Compass & Vesuvius Direction -->
-            <g transform="translate(684, 34)">
-              <circle cx="0" cy="0" r="20" fill="#fffdf9" stroke="#c9b491" stroke-width="1.2"/>
-              <polygon points="0,-14 4,-2 0,-5 -4,-2" fill="#8b261d"/>
-              <polygon points="0,14 4,2 0,5 -4,2" fill="#9a8b7a"/>
-              <text x="0" y="-17" text-anchor="middle" font-size="8" font-weight="900" fill="#8b261d">N</text>
-            </g>
-            <text x="370" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7c5633">▲ 北方遠景：維蘇威火山（Vesuvio）方向</text>
-
-            <!-- Outer NW Road to Villa of the Mysteries -->
-            <path d="M 135 128 L 80 86 L 54 68" stroke="#c9b28c" stroke-width="7" stroke-linecap="round" fill="none"/>
-            <text x="86" y="114" font-size="9" font-weight="800" fill="#6e5638" transform="rotate(-35 86 114)">墓道街 Via dei Sepolcri</text>
-
-            <!-- Pompeii Ancient City Walls Polygon -->
-            <polygon points="105,235 135,130 220,76 340,64 510,82 650,148 672,248 638,348 520,382 325,408 165,375 110,305"
-                     fill="#f7efe0" stroke="#7d6245" stroke-width="4" stroke-linejoin="round"/>
-
-            <!-- District Zones (Subtle Regions) -->
-            <!-- West: Forum -->
-            <rect x="138" y="175" width="98" height="120" rx="8" fill="#efe0d6" stroke="#d5b8a8" stroke-width="1"/>
-            <text x="187" y="168" text-anchor="middle" font-size="9.5" font-weight="900" fill="#8b261d">西區・大廣場中心</text>
-
-            <!-- NW: Regio VI -->
-            <rect x="190" y="88" width="142" height="78" rx="8" fill="#f2e9d2" stroke="#d6c59c" stroke-width="1"/>
-            <text x="261" y="82" text-anchor="middle" font-size="9.5" font-weight="900" fill="#6e4b12">西北區・豪宅群 (Regio VI)</text>
-
-            <!-- Central: Baths / Lupanare / Thermopolia -->
-            <rect x="255" y="182" width="185" height="92" rx="8" fill="#e8efe9" stroke="#b7ceb9" stroke-width="1"/>
-            <text x="348" y="290" text-anchor="middle" font-size="9.5" font-weight="900" fill="#245c43">中區・浴場・麵包店・熱食店</text>
-
-            <!-- South: Theatre District -->
-            <rect x="265" y="316" width="110" height="84" rx="8" fill="#e7eef6" stroke="#b3c7de" stroke-width="1"/>
-            <text x="320" y="422" text-anchor="middle" font-size="9.5" font-weight="900" fill="#234c78">南區・雙劇院與營房</text>
-
-            <!-- SE: Amphitheatre & Palestra -->
-            <rect x="525" y="255" width="122" height="92" rx="8" fill="#f5e6e4" stroke="#d9b2ad" stroke-width="1"/>
-            <text x="586" y="248" text-anchor="middle" font-size="9.5" font-weight="900" fill="#8b261d">東南區・圓形劇場</text>
-
-            <!-- Major Roman Streets -->
-            <!-- Via dell'Abbondanza -->
-            <path d="M 195 256 L 664 242" stroke="#d2b68a" stroke-width="6.5" fill="none"/>
-            <text x="475" y="236" text-anchor="middle" font-size="9.5" font-weight="900" fill="#6e4b12">豐饒大道 Via dell'Abbondanza（東西主幹道）</text>
-
-            <!-- Via della Fortuna / Via di Nola -->
-            <path d="M 185 162 L 620 148" stroke="#dcc6a2" stroke-width="5" fill="none"/>
-            <text x="460" y="142" text-anchor="middle" font-size="9" font-weight="800" fill="#7c6343">幸運街 / 諾拉街 Via di Nola</text>
-
-            <!-- Via Stabiana -->
-            <path d="M 342 72 L 386 392" stroke="#d2b68a" stroke-width="5.5" fill="none"/>
-            <text x="372" y="198" font-size="9" font-weight="800" fill="#6e4b12" transform="rotate(83 372 198)">斯塔比亞街 Via Stabiana</text>
-
-            <!-- Via di Mercurio -->
-            <path d="M 208 86 L 208 215" stroke="#dcc6a2" stroke-width="4.5" fill="none"/>
-
-            <!-- Forum Piazza Rectangle -->
-            <rect x="172" y="205" width="32" height="68" rx="2" fill="#e5d5be" stroke="#b39a76" stroke-width="1.2"/>
-            <!-- Amphitheatre Oval -->
-            <ellipse cx="612" cy="296" rx="26" ry="18" fill="#e4c3bc" stroke="#8b261d" stroke-width="1.4"/>
-            <!-- Large Theatre Semicircle -->
-            <path d="M 294 348 A 20 20 0 0 1 334 348 Z" fill="#c7d8ea" stroke="#234c78" stroke-width="1.2"/>
-
-            <!-- 3 Main Entrances -->
-            <g class="gate-marker active-gate" id="gate-svg-marina" onclick="selectGate('marina')">
-              <rect x="14" y="246" width="96" height="28" rx="14" fill="#fffdf9" stroke="#8b261d" stroke-width="2"/>
-              <text x="62" y="264" text-anchor="middle" font-size="10.5" font-weight="900" fill="#8b261d">🚪 海門入口</text>
-            </g>
-
-            <g class="gate-marker" id="gate-svg-anfiteatro" onclick="selectGate('anfiteatro')">
-              <rect x="614" y="346" width="114" height="28" rx="14" fill="#fffdf9" stroke="#8b261d" stroke-width="2"/>
-              <text x="671" y="364" text-anchor="middle" font-size="10.5" font-weight="900" fill="#8b261d">🚪 圓形劇場入口</text>
-            </g>
-
-            <g class="gate-marker" id="gate-svg-esedra" onclick="selectGate('esedra')">
-              <rect x="96" y="384" width="116" height="28" rx="14" fill="#fffdf9" stroke="#8b261d" stroke-width="2"/>
-              <text x="154" y="402" text-anchor="middle" font-size="10.5" font-weight="900" fill="#8b261d">🚪 埃塞德拉入口</text>
-            </g>
-
-            <!-- Water & WC Utility Badges -->
-            <g title="飲水機 Fontanella">
-              <circle cx="132" cy="260" r="8" fill="#234c78" stroke="#fff" stroke-width="1.5"/>
-              <text x="132" y="263" text-anchor="middle" font-size="8" fill="#fff">💧</text>
-              <circle cx="330" cy="272" r="8" fill="#234c78" stroke="#fff" stroke-width="1.5"/>
-              <text x="330" y="275" text-anchor="middle" font-size="8" fill="#fff">💧</text>
-              <circle cx="582" cy="332" r="8" fill="#234c78" stroke="#fff" stroke-width="1.5"/>
-              <text x="582" y="335" text-anchor="middle" font-size="8" fill="#fff">💧</text>
-            </g>
-
-            <!-- Pins Layer (rendered by JS) -->
-            <g id="pins-layer"></g>
-          </svg>
+      <!-- RIGHT: Tabs + Photo Cards -->
+      <section>
+        <div class="view-tabs" role="tablist">
+          <button type="button" class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🏛️ 區域實景導覽</button>
+          <button type="button" class="tab-btn" id="tab-art" onclick="switchTab('art')">🎨 必看壁畫與文物圖鑑</button>
+          <button type="button" class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 入口・飲水・指標速查</button>
         </div>
 
-        <div class="map-legend">
-          <span class="legend-item"><span class="dot" style="background:#8b261d"></span>廣場與神殿</span>
-          <span class="legend-item"><span class="dot" style="background:#c28e2e"></span>豪宅與壁畫</span>
-          <span class="legend-item"><span class="dot" style="background:#245c43"></span>浴場與市井</span>
-          <span class="legend-item"><span class="dot" style="background:#234c78"></span>劇院與競技場</span>
-          <span class="legend-item"><span class="dot" style="background:#633974"></span>石膏鑄像點</span>
-          <span class="legend-item">💧 免費飲水機</span>
-        </div>
-      </div>
-
-      <!-- RIGHT: Search + Spotlight + Zone List -->
-      <div class="side-col">
-        <div class="search-box">
-          <span>🔍</span>
-          <input type="text" id="site-search" placeholder="搜尋遺址、壁畫或義大利文（如：惡犬、牧神、Fauno、妓院）" oninput="renderList()" />
+        <!-- Panel 1: Zone-filtered Photo Cards -->
+        <div id="panel-guide">
+          <div class="zone-filters" aria-label="依區域篩選">
+            <button type="button" class="zone-pill active" data-zone="all" onclick="filterZone('all')">全部區域</button>
+            <button type="button" class="zone-pill" data-zone="west" onclick="filterZone('west')">西區・大廣場</button>
+            <button type="button" class="zone-pill" data-zone="nw" onclick="filterZone('nw')">西北區・豪宅與別墅</button>
+            <button type="button" class="zone-pill" data-zone="center" onclick="filterZone('center')">中區・浴場與市井</button>
+            <button type="button" class="zone-pill" data-zone="south" onclick="filterZone('south')">南區・劇院區</button>
+            <button type="button" class="zone-pill" data-zone="east" onclick="filterZone('east')">東區・競技場與石膏像</button>
+          </div>
+          <div class="stops-list" id="stops-list"></div>
         </div>
 
-        <!-- Spotlight Detail Card -->
-        <div class="spotlight-card" id="spotlight-card"></div>
-
-        <!-- Zone-grouped List -->
-        <div id="zone-list"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: Artworks & Highlights Gallery -->
-    <section id="panel-art" hidden>
-      <div class="art-grid" id="art-grid"></div>
-    </section>
-
-    <!-- TAB 3: Entrances & Practical Info -->
-    <section id="panel-info" hidden>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>🚆 三大入口怎麼選？</h3>
-          <ul>
-            <li><strong>海門入口（Porta Marina，西側）：</strong>搭拿坡里私鐵 <code>Circumvesuviana</code> 到 <strong>Pompei Scavi - Villa dei Misteri</strong> 站，出站過馬路即達。離大廣場、豪宅區、神秘別墅最近，但人潮最多。</li>
-            <li><strong>圓形劇場入口（Piazza Anfiteatro，東南側）：</strong>搭國鐵 <code>Trenitalia</code> 到 <strong>Pompei</strong> 站，步行約 8–10 分鐘。人少排隊快，一進門就是圓形劇場，由東向西逛剛剛好。</li>
-            <li><strong>埃塞德拉入口（Piazza Esedra，西南側）：</strong>遊覽車與計程車主要下車點，進門直通角鬥士營房與雙劇院，往北 3 分鐘到大廣場。</li>
-          </ul>
+        <!-- Panel 2: Artworks Gallery -->
+        <div id="panel-art" hidden>
+          <div class="art-grid" id="art-grid"></div>
         </div>
-        <div class="info-card">
-          <h3>🎫 門票與博物館真跡提醒</h3>
-          <ul>
-            <li><strong>實名制門票：</strong>建議官網提前買票（需填寫與護照一致的英文姓名），現場可刷 QR Code 進場。</li>
-            <li><strong>神秘別墅（Villa dei Misteri）：</strong>需購買含 <code>Pompeii+</code>（Villa 版）的門票或現場確認票種是否涵蓋城外別墅。</li>
-            <li><strong>真跡 vs. 複製品：</strong>龐貝許多最有名的馬賽克與青銅雕像（如《亞歷山大馬賽克》、跳舞牧神像）真跡已移至<strong>拿坡里國立考古博物館（MANN）</strong>，現場為原位高精複製品；而<strong>神秘別墅壁畫、維提之家壁畫、小心惡犬馬賽克、石膏鑄像</strong>則多為現場真跡！</li>
-          </ul>
+
+        <!-- Panel 3: Signs & Practical Info -->
+        <div id="panel-signs" hidden>
+          <div class="signs-grid">
+            <div class="sign-card">
+              <h3>🚆 三大入口交通對照</h3>
+              <ul>
+                <li><strong>Porta Marina（海門，西側）：</strong>搭私鐵 Circumvesuviana 到 <code>Pompei Scavi - Villa dei Misteri</code> 站，出站過馬路即達。</li>
+                <li><strong>Piazza Anfiteatro（圓形劇場，東南側）：</strong>搭國鐵 Trenitalia 到 <code>Pompei</code> 站，步行約 8–10 分鐘，排隊人最少。</li>
+                <li><strong>Piazza Esedra（埃塞德拉，西南側）：</strong>包車／巴士／計程車主要下車點。</li>
+              </ul>
+            </div>
+            <div class="sign-card">
+              <h3>🎫 真跡 vs. 複製品速查</h3>
+              <ul>
+                <li><strong>現場真跡：</strong>神秘別墅壁畫、維提之家壁畫、小心惡犬馬賽克、妓院壁畫、熱食店彩繪櫃檯、逃亡者花園石膏像。</li>
+                <li><strong>現場複製品（真跡在拿坡里 MANN 博物館）：</strong>《亞歷山大馬賽克》、跳舞牧神青銅像、阿波羅神殿青銅像、角鬥士華麗頭盔。</li>
+              </ul>
+            </div>
+            <div class="sign-card">
+              <h3>☀️ 園區生存裝備與設施</h3>
+              <ul>
+                <li><strong>飲水機（Fontanella）：</strong>大廣場旁、斯塔比亞浴場旁、圓形劇場旁皆有免費冷水可裝。</li>
+                <li><strong>鞋子：</strong>古羅馬火山岩路面凹凸不平，務必穿抓地力好的運動鞋。</li>
+                <li><strong>廁所與寄物：</strong>三大入口皆有免費廁所與大型行李寄物處；大背包不可帶入遺址。</li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div class="info-card">
-          <h3>☀️ 園區生存指南（防曬・鞋子・飲水）</h3>
-          <ul>
-            <li><strong>鞋子必穿好走防滑款：</strong>龐貝全是兩千年前的大塊火山岩鋪路與高高的人行道石階，絕對不要穿拖鞋或細跟鞋。</li>
-            <li><strong>免費飲水機（Fontanella）：</strong>大廣場旁、斯塔比亞浴場旁、圓形劇場旁都有藍色水龍頭（地圖標記 💧），帶空水瓶即可裝冰涼山泉水。</li>
-            <li><strong>幾乎無遮蔭：</strong>除了部分屋頂修復的豪宅內，大部分街道毫無遮蔽，務必帶帽子、太陽眼鏡與防曬乳。</li>
-            <li><strong>廁所與寄物：</strong>三大入口處都有免費廁所與寄物處（大背包/行李箱不可帶入遺址）；園區內在大廣場北側與大運動場旁也有洗手間。</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" aria-label="關閉放大圖片">✕</button>
+    <img id="lightbox-img" alt="放大實景圖" onclick="event.stopPropagation()" />
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
+
+  <!-- Bottom Progress Bar -->
+  <div class="bottom-bar">
+    <div class="progress-wrap">
+      <div class="progress-label" id="bottom-progress-label">龐貝探索進度：0 / 12 處</div>
+      <div class="progress-track"><div class="progress-fill" id="bottom-progress-fill"></div></div>
+    </div>
+    <button type="button" class="zone-pill" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ 回到頂部</button>
+  </div>
+
   <script>
-    /* ============================================================
-       Pompeii Data (No linear stop numbers — Pure Spatial Plan!)
-       ============================================================ */
     const GATES = {
-      marina: {
-        name: "海門入口 Porta Marina",
-        hint: "📍 <strong>從「海門」出發建議：</strong>進門往右先上坡就是 <strong>巴西利卡法院</strong> 與 <strong>龐貝大廣場</strong>；想先避開人潮，也可以直接沿城外或西北方向先衝 <strong>神秘別墅</strong>，再折返進城逛豪宅區（牧神之家、維提之家）。"
-      },
-      anfiteatro: {
-        name: "圓形劇場入口 Piazza Anfiteatro",
-        hint: "📍 <strong>從「圓形劇場入口」出發建議：</strong>人最少！進門右手邊就是 <strong>龐貝圓形劇場</strong> 與 <strong>大運動場</strong>，接著往西走看 <strong>逃亡者花園（13 具石膏像）</strong>，再一路沿著 <strong>豐饒大道</strong> 往西逛熱食店、梅南德之家、斯塔比亞浴場與大廣場。"
-      },
-      esedra: {
-        name: "埃塞德拉入口 Piazza Esedra",
-        hint: "📍 <strong>從「埃塞德拉入口」出發建議：</strong>進門左轉是 <strong>角鬥士營房與雙劇院</strong>，往北直走 3 分鐘就是 <strong>大廣場</strong>。可以先逛完南區劇院，再往北接豐饒大道與豪宅區。"
-      }
+      marina: "📍 <strong>從「海門入口 Porta Marina」出發：</strong>進門上坡即達 <strong>巴西利卡法院</strong> 與 <strong>龐貝大廣場</strong>；若想避開人潮，建議早上先衝城外西北方的 <strong>神秘別墅</strong>，再折返逛豪宅群。",
+      anfiteatro: "📍 <strong>從「圓形劇場入口 Anfiteatro」出發：</strong>人潮最少！進門就是 <strong>龐貝圓形劇場</strong>，接著往西看 <strong>逃亡者花園（13 具石膏像）</strong>，再沿豐饒大道一路向西逛熱食店、浴場與大廣場。",
+      esedra: "📍 <strong>從「埃塞德拉入口 Piazza Esedra」出發：</strong>進門左轉是 <strong>角鬥士營房與雙劇院</strong>，往北直走 3 分鐘就是 <strong>大廣場</strong>。"
     };
 
-    const CAT_COLORS = {
-      forum: "#8b261d",
-      house: "#c28e2e",
-      life: "#245c43",
-      theatre: "#234c78",
-      casts: "#633974"
-    };
-
-    const SITES = [
-      // 西北城外
-      {
-        id: "misteri",
-        code: "別墅",
-        cat: "house",
-        zone: "西北城外（墓道街盡頭）",
-        title: "神秘別墅（酒神秘儀壁畫）",
-        it: "Villa dei Misteri",
-        x: 54, y: 68,
-        nearGate: "海門入口步行約 15–18 分（經墓道街）",
-        status: "現場真跡",
-        isOriginal: true,
-        summary: "龐貝最震撼的壁畫聖殿！第 5 廳三面環繞著與真人等高的《酒神戴奧尼索斯秘儀》連續壁畫，鮮豔的「龐貝紅」歷經兩千年依然飽和。",
-        tip: "需確認門票包含郊區別墅（Pompeii+）。建議早上剛開門或下午 4 點後前往，光線與人潮都最舒服。"
-      },
-      // 西區・大廣場中心
-      {
-        id: "basilica",
-        code: "法院",
-        cat: "forum",
-        zone: "西區・大廣場中心",
-        title: "巴西利卡法院 & 阿波羅神殿",
-        it: "Basilica & Tempio di Apollo",
-        x: 158, y: 268,
-        nearGate: "海門入口進門 2 分鐘即達",
-        status: "神殿青銅像為複製品（原件在 MANN）",
-        isOriginal: false,
-        summary: "巴西利卡是古羅馬的司法與商業大廳，雙排巨大磚柱至今矗立；隔壁阿波羅神殿中庭有拉弓的阿波羅青銅像，背景襯著大廣場十分好拍。",
-        tip: "法院牆面上還保留了兩千年前古羅馬人刻的塗鴉（包含情話與抱怨）。"
-      },
+    const SPOTS = [
       {
         id: "forum",
-        code: "廣場",
-        cat: "forum",
-        zone: "西區・大廣場中心",
+        zone: "west",
+        zoneLabel: "西區・大廣場",
         title: "龐貝大廣場 & 朱比特神殿",
         it: "Foro & Tempio di Giove",
-        x: 188, y: 224,
-        nearGate: "海門入口步行 3 分鐘",
-        status: "露天遺址主軸",
-        isOriginal: true,
-        summary: "龐貝的政治、宗教與商業心臟！站在廣場南端往北望，朱比特神殿的殘柱後方正好對準維蘇威火山，是龐貝最經典的明信片構圖。",
-        tip: "廣場周邊禁止車輛進入，兩千年前的石柱底座與凱旋門拱門都還看得到。"
+        near: "距海門入口步行 3 分鐘",
+        orig: "✅ 露天遺址主軸",
+        photo: "./images/pompeii/forum.jpg",
+        caption: "從大廣場南端往北望向朱比特神殿與維蘇威火山，是龐貝最經典的明信片視角。",
+        desc: "龐貝的政治、宗教與商業心臟。廣場四周原為兩層樓列柱廊，北側高台上的朱比特神殿正對著遠方的維蘇威火山。",
+        tip: "廣場西側的「糧倉（Granai del Foro）」展區內有大量雙耳陶罐與數具火山罹難者石膏鑄像，經過必看。",
+        checks: ["拍到朱比特神殿＋維蘇威火山同框照", "順道看廣場西側糧倉的陶罐與石膏像"]
       },
       {
-        id: "granai",
-        code: "糧倉",
-        cat: "casts",
-        zone: "西區・大廣場中心",
-        title: "廣場糧倉（文物與石膏像展區）",
-        it: "Granai del Foro",
-        x: 158, y: 212,
-        nearGate: "大廣場西側柱廊內",
-        status: "現場真跡（出土文物與石膏像）",
-        isOriginal: true,
-        summary: "原本用來儲存穀物的長廊，現在是大型開放式展櫃，整齊陳列著兩千年前的雙耳陶罐、大理石桌，以及幾具姿態清晰的火山罹難者石膏鑄像（包含一隻蜷曲的狗）。",
-        tip: "如果沒有走到東區的逃亡者花園，這裡就能近距離看到石膏鑄像與日常器物。"
+        id: "basilica",
+        zone: "west",
+        zoneLabel: "西區・大廣場",
+        title: "巴西利卡法院 & 阿波羅神殿",
+        it: "Basilica & Tempio di Apollo",
+        near: "海門入口進門 2 分鐘即達",
+        orig: "ℹ️ 青銅像為複製品（原件在 MANN）",
+        photo: "./images/pompeii/basilica.jpg",
+        caption: "巴西利卡法院的紅磚巨柱與大廣場入口。",
+        desc: "巴西利卡是龐貝最古老的公共建築之一，作為商業交易與審判法庭使用；隔壁阿波羅神殿中庭立著拉弓的阿波羅青銅雕像。",
+        tip: "仔細看法院牆壁的灰泥上，還留著兩千年前古羅馬人刻下的塗鴉。",
+        checks: ["看巴西利卡雙排磚柱與審判台", "找阿波羅神殿中庭的拉弓青銅像"]
       },
       {
-        id: "macellum",
-        code: "市場",
-        cat: "forum",
-        zone: "西區・大廣場中心",
-        title: "大廣場肉魚市場",
-        it: "Macellum",
-        x: 218, y: 214,
-        nearGate: "大廣場東北角",
-        status: "現場壁畫與石膏像展櫃",
-        isOriginal: true,
-        summary: "古龐貝的生鮮市場，中央有圓形魚池遺跡，四周攤位壁畫描繪了魚類、家禽與神話故事，右側展櫃內也保存了兩具玻璃罩內的罹難者石膏像。",
-        tip: "注意看牆上的靜物畫，能看出古羅馬人當時吃什麼海鮮與水果。"
+        id: "misteri",
+        zone: "nw",
+        zoneLabel: "西北城外",
+        title: "神秘別墅（酒神秘儀壁畫）",
+        it: "Villa dei Misteri",
+        near: "經赫庫蘭尼姆門外「墓道街」步行約 15 分",
+        orig: "✅ 現場真跡壁畫",
+        photo: "./images/pompeii/misteri.jpg",
+        caption: "第 5 廳三面環繞的《酒神戴奧尼索斯秘儀》紅色連續壁畫，現場真跡色彩極度鮮豔。",
+        desc: "龐貝保存最完整、藝術價值最高的壁畫聖殿！與真人等高的人物描繪了女性參與酒神秘教儀式的過程，背景是極具代表性的「龐貝紅」。",
+        tip: "需確認門票包含郊區別墅（Pompeii+）。建議剛開門或下午 4 點後前往人最少。",
+        checks: ["欣賞第 5 廳三面環繞的紅色《酒神秘儀》真跡壁畫", "順道逛城外「墓道街」兩側的古羅馬家族墓碑"]
       },
-      {
-        id: "forum_baths",
-        code: "浴場",
-        cat: "life",
-        zone: "西區・大廣場中心",
-        title: "廣場浴場",
-        it: "Terme del Foro",
-        x: 182, y: 182,
-        nearGate: "大廣場北側後方",
-        status: "現場真跡（拱頂浮雕極完整）",
-        isOriginal: true,
-        summary: "雖然比斯塔比亞浴場小，但保存狀態極佳！溫水室（Tepidarium）的桶狀拱頂上保留了精美的白色灰泥浮雕與大力士托頂雕像，還有當年燒炭取暖的青銅火盆。",
-        tip: "天花板有個圓形天窗與溝槽設計，用來收集凝結水滴以免滴到客人頭上。"
-      },
-      // 西北區・Regio VI 豪宅群
       {
         id: "poeta",
-        code: "惡犬",
-        cat: "house",
-        zone: "西北區・豪宅群 (Regio VI)",
+        zone: "nw",
+        zoneLabel: "西北區 Regio VI",
         title: "悲劇詩人之家《小心惡犬》",
         it: "Casa del Poeta Tragico",
-        x: 196, y: 148,
-        nearGate: "大廣場往北步行 3 分鐘",
-        status: "現場真跡馬賽克",
-        isOriginal: true,
-        summary: "玄關地面上有全龐貝最著名的黑白馬賽克——一隻齜牙咧嘴的看門犬，下方寫著拉丁文「CAVE CANEM（小心惡犬）」，是兩千年前的幽默門牌。",
-        tip: "馬賽克就在入口玄關地面，有時會有欄杆圍起來，從門口就能清楚拍到。"
+        near: "大廣場往北步行 3 分鐘",
+        orig: "✅ 現場真跡馬賽克",
+        photo: "./images/pompeii/cave_canem.jpg",
+        caption: "玄關地板上著名的黑白馬賽克《CAVE CANEM（小心惡犬）》。",
+        desc: "雖然屋宅不大，但門口玄關地面的黑白馬賽克卻是全龐貝最紅的打卡點——一隻齜牙咧嘴的看門犬與拉丁文警語「CAVE CANEM（小心惡犬）」。",
+        tip: "馬賽克就在門口入口處地上，站在門外欄杆旁即可清楚拍到。",
+        checks: ["在門口地板找到《CAVE CANEM 小心惡犬》馬賽克"]
       },
       {
         id: "fauno",
-        code: "牧神",
-        cat: "house",
-        zone: "西北區・豪宅群 (Regio VI)",
+        zone: "nw",
+        zoneLabel: "西北區 Regio VI",
         title: "牧神之家《亞歷山大馬賽克》",
         it: "Casa del Fauno",
-        x: 248, y: 134,
-        nearGate: "幸運街上（海門進來約 8 分鐘）",
-        status: "現場為複製品（兩者真跡皆在 MANN）",
-        isOriginal: false,
-        summary: "佔地近 3000 平方公尺的超級豪宅！前庭水池中央有「跳舞的牧神」青銅小像，中庭後方地面則是宏偉的《亞歷山大戰波斯王大流士》馬賽克。",
-        tip: "雖然現場是複製品，但能完整體驗這兩件國寶當年在豪宅裡的空間尺度與採光。"
+        near: "幸運街上（距海門約 8 分鐘）",
+        orig: "ℹ️ 現場為複製品（真跡在拿坡里 MANN）",
+        photo: "./images/pompeii/faun_mosaic.jpg",
+        caption: "《亞歷山大戰波斯王大流士》馬賽克（真跡藏於拿坡里考古博物館，現場為原位複製品）。",
+        desc: "龐貝規模最大的豪宅之一！前庭水池中央有「跳舞的牧神」青銅小像，中庭後方地面則是氣勢磅礴的《亞歷山大馬賽克》。",
+        tip: "雖然兩件國寶真跡已移至拿坡里博物館，但在這裡能完整感受豪宅雙中庭與花園的宏偉格局。",
+        checks: ["看前庭水池中的跳舞牧神像", "看中庭後方地面的亞歷山大馬賽克"]
       },
       {
         id: "vettii",
-        code: "維提",
-        cat: "house",
-        zone: "西北區・豪宅群 (Regio VI)",
+        zone: "nw",
+        zoneLabel: "西北區 Regio VI",
         title: "維提之家（龐貝壁畫天花板）",
         it: "Casa dei Vettii",
-        x: 294, y: 124,
-        nearGate: "水星街東側（距牧神之家 2 分鐘）",
-        status: "現場真跡（重修開放）",
-        isOriginal: true,
-        summary: "由兩位致富的獲釋奴隸兄弟擁有，壁畫保存得極為華麗！門口有著名的生殖神「普里阿普斯秤重」壁畫，中庭花園與《丘比特與賽姬》紅色客廳更是必看。",
-        tip: "這裡是龐貝最熱門的豪宅之一，有時會有進場人數管制，若看到排隊不長建議立刻進去。"
-      },
-      {
-        id: "amorini",
-        code: "金箔",
-        cat: "house",
-        zone: "西北區・豪宅群 (Regio VI)",
-        title: "鍍金丘比特之家",
-        it: "Casa degli Amorini Dorati",
-        x: 322, y: 98,
-        nearGate: "維提之家北側步行 2 分鐘",
-        status: "現場真跡",
-        isOriginal: true,
-        summary: "中庭列柱花園非常優雅，還原了當時的戲劇面具大理石掛飾與花園池塘；屋內臥室牆上嵌有玻璃與金箔製成的小丘比特圓盤，因此得名。",
-        tip: "人潮比維提之家少很多，很適合在列柱迴廊下稍微乘涼休息。"
-      },
-      // 中區・浴場、麵包店、熱食店、妓院
-      {
-        id: "forno",
-        code: "麵包",
-        cat: "life",
-        zone: "中區・市井生活",
-        title: "古代麵包店（磨坊與烤爐）",
-        it: "Panificio di Popidio Prisco / Modesto",
-        x: 288, y: 194,
-        nearGate: "大廣場往東步行 4 分鐘",
-        status: "現場真跡（碳化麵包藏於 MANN）",
-        isOriginal: true,
-        summary: "龐貝共有三十多家麵包店，這裡可以清楚看到四座沙漏型的火山岩磨穀機（當年靠驢子拉動）以及大型磚造烤爐。西元 79 年火山爆發時，烤爐裡還留著 81 個來不及拿出的圓麵包。",
-        tip: "注意磨坊石臼中間的方形孔洞，就是用來插木桿讓驢子推磨的。"
+        near: "水星街東側（距牧神之家 2 分鐘）",
+        orig: "✅ 現場真跡壁畫",
+        photo: "./images/pompeii/vettii.jpg",
+        caption: "維提之家內部極為華麗的紅色底《丘比特與賽姬》等神話壁畫。",
+        desc: "由兩位致富的獲釋奴隸兄弟擁有，經過多年整修重新開放。門口有著名的生殖神「普里阿普斯秤重」壁畫，中庭花園與紅色客廳壁畫更是美得驚人。",
+        tip: "極熱門且空間較窄，若剛好沒什麼人排隊建議優先進去！",
+        checks: ["門口找「普里阿普斯秤重」壁畫", "看中庭花園與紅色《丘比特》客廳壁畫"]
       },
       {
         id: "lupanare",
-        code: "妓院",
-        cat: "life",
-        zone: "中區・市井生活",
+        zone: "center",
+        zoneLabel: "中區・市井生活",
         title: "龐貝妓院",
         it: "Lupanare",
-        x: 274, y: 242,
-        nearGate: "豐饒大道北側小巷內",
-        status: "現場真跡壁畫",
-        isOriginal: true,
-        summary: "龐貝唯一明確為專業用途建造的兩層樓妓院。一樓狹窄的走廊兩側是石造單人床小隔間，門楣上方繪有一系列「服務項目指南」的春宮壁畫，牆上還有客人留下的塗鴉。",
-        tip: "巷弄與內部空間很窄，旺季常需單向排隊通過，拍照請留意腳步。"
+        near: "豐饒大道北側小巷內",
+        orig: "✅ 現場真跡壁畫",
+        photo: "./images/pompeii/baths.jpg",
+        caption: "位於中區市井街巷內的龐貝生活遺跡區。",
+        desc: "龐貝唯一明確為專業用途建造的兩層樓妓院。一樓走廊兩側是石造單人床小隔間，門楣上方繪有一系列「服務指南」情色壁畫。",
+        tip: "內部走廊非常狹窄，旺季常需排隊單向通行。",
+        checks: ["抬頭看石床隔間門楣上的情色壁畫"]
       },
       {
-        id: "stabian_baths",
-        code: "斯浴",
-        cat: "life",
-        zone: "中區・市井生活",
-        title: "斯塔比亞浴場",
-        it: "Terme Stabiane",
-        x: 334, y: 248,
-        nearGate: "豐饒大道與斯塔比亞街口",
-        status: "現場真跡（含多具石膏像）",
-        isOriginal: true,
-        summary: "龐貝最古老且規模最大的公共浴場！擁有寬闊的運動中庭（Palaestra）、男/女分區的更衣室置物壁龕、冷水池與地暖系統（地面下架空讓熱氣流通）。",
-        tip: "出口旁有免費飲水機 💧，且浴場內有一處展間也能看到罹難者石膏像。"
+        id: "baths",
+        zone: "center",
+        zoneLabel: "中區・市井生活",
+        title: "斯塔比亞浴場 & 廣場浴場",
+        it: "Terme Stabiane & Terme del Foro",
+        near: "豐饒大道與斯塔比亞街口",
+        orig: "✅ 現場真跡（含多具石膏像）",
+        photo: "./images/pompeii/baths.jpg",
+        caption: "斯塔比亞浴場的寬闊運動中庭與列柱迴廊。",
+        desc: "龐貝最古老、規模最大的公共浴場。可見男/女分區更衣室壁龕、冷水池與地面架空的地暖系統；出口旁還有免費飲水機 💧。",
+        tip: "斯塔比亞浴場內有一處展室保存了幾具姿態清晰的罹難者石膏像。",
+        checks: ["看更衣室壁龕與拱頂灰泥裝飾", "在浴場旁飲水機裝水休息"]
       },
       {
         id: "thermopolium",
-        code: "熱食",
-        cat: "life",
-        zone: "中區・市井生活",
-        title: "龐貝熱食外帶店（古羅馬速食攤）",
-        it: "Termopolio",
-        x: 416, y: 222,
-        nearGate: "豐饒大道中段 / 諾拉街",
-        status: "現場真跡彩繪櫃檯",
-        isOriginal: true,
-        summary: "古龐貝人很少在家開伙，多半在街角買外帶！L 型大理石櫃檯上嵌著多個大陶甕，用來保溫燉菜、葡萄酒與熱湯，部分熱食店櫃檯上還繪有鮮豔的鴨子、公雞與「小心惡犬」壁畫。",
-        tip: "沿著豐饒大道一路向東走，路邊其實能看到好幾家不同規模的熱食店！"
-      },
-      // 南區・劇院與營房
-      {
-        id: "theatres",
-        code: "劇院",
-        cat: "theatre",
-        zone: "南區・雙劇院與營房",
-        title: "大劇院 & 小劇院（音樂廳）",
-        it: "Teatro Grande & Teatro Piccolo (Odeion)",
-        x: 314, y: 344,
-        nearGate: "埃塞德拉入口步行 3 分鐘",
-        status: "露天劇場遺跡",
-        isOriginal: true,
-        summary: "大劇院依山坡而建，可容納約 5000 人演出悲劇與喜劇；緊鄰的小劇院（Odeion）當年是有木屋頂的室內音樂廳，音響效果極佳。",
-        tip: "走上大劇院最上層看台，可以俯瞰整個南區柱廊與遠方的山景。"
+        zone: "center",
+        zoneLabel: "中區・豐饒大道",
+        title: "熱食外帶店 & 古代麵包店",
+        it: "Termopolio & Panificio",
+        near: "豐饒大道沿線（街角隨處可見）",
+        orig: "✅ 現場真跡彩繪櫃檯與磨坊",
+        photo: "./images/pompeii/thermopolium.jpg",
+        caption: "龐貝街角常見的古羅馬速食店（Termopolio），大理石櫃檯內嵌著保溫大陶甕。",
+        desc: "古龐貝人多半外食，街角 L 型大理石櫃檯嵌著大陶甕用來保溫熱湯與燉菜；旁邊的古代麵包店則留有火山岩磨穀機與磚造烤爐。",
+        tip: "沿著豐饒大道一路向東走，路邊能看到好幾家熱食店與「過街跳石」（古人用來避免踩到街上積水與馬糞的高石塊）。",
+        checks: ["看熱食店嵌入陶甕的大理石櫃檯", "找古代麵包店的火山岩磨坊與烤爐"]
       },
       {
-        id: "quadriportico",
-        code: "營房",
-        cat: "theatre",
-        zone: "南區・雙劇院與營房",
-        title: "角鬥士營房（四柱廊）",
-        it: "Quadriportico dei Teatri",
-        x: 314, y: 386,
-        nearGate: "緊鄰埃塞德拉入口",
-        status: "露天柱廊（出土盔甲藏於 MANN）",
-        isOriginal: true,
-        summary: "最初是給劇院觀眾中場休息或躲雨用的大柱廊，後來改建為角鬥士的訓練與居住營房。考古學家在這裡挖出大量華麗的角鬥士頭盔與護脛。",
-        tip: "大片草地與柱廊非常開闊，從埃塞德拉入口進來第一眼就會看到。"
-      },
-      // 東區・豐饒大道與逃亡者花園
-      {
-        id: "menandro",
-        code: "梅南",
-        cat: "house",
-        zone: "東區・豐饒大道沿線",
-        title: "梅南德之家",
-        it: "Casa del Menandro",
-        x: 432, y: 292,
-        nearGate: "豐饒大道南側巷內（兩大入口中間）",
-        status: "現場真跡壁畫",
-        isOriginal: true,
-        summary: "龐貝東部最豪華的宅邸之一，面積廣大且自帶私人浴場！以中庭壁龕內繪有希臘喜劇詩人「梅南德」的坐像而得名，地下室曾出土一整套 118 件銀器寶藏。",
-        tip: "屋內空間深邃，往後走到中庭花園可以看到非常漂亮的柱廊透視。"
+        id: "theatre",
+        zone: "south",
+        zoneLabel: "南區・劇院區",
+        title: "大劇院・小劇院・角鬥士營房",
+        it: "Teatro Grande, Odeion & Quadriportico",
+        near: "埃塞德拉入口步行 2–3 分鐘",
+        orig: "✅ 露天劇場與營房柱廊",
+        photo: "./images/pompeii/basilica.jpg",
+        caption: "南區開闊的古羅馬公共表演與訓練建築群。",
+        desc: "大劇院可容納 5000 名觀眾，緊鄰的小劇院（Odeion）曾是有木屋頂的室內音樂廳；後方大片四柱廊（Quadriportico）後來改建為角鬥士宿舍。",
+        tip: "走上大劇院最上層看台，視野極佳且風很涼爽。",
+        checks: ["走上大劇院看台俯瞰劇院與柱廊", "穿過角鬥士營房大草地"]
       },
       {
-        id: "fuggiaschi",
-        code: "逃亡",
-        cat: "casts",
-        zone: "東區・豐饒大道沿線",
-        title: "逃亡者花園（13 具石膏鑄像群）",
+        id: "casts",
+        zone: "east",
+        zoneLabel: "東區・豐饒大道南側",
+        title: "逃亡者花園（13 具石膏鑄像）",
         it: "Orto dei Fuggiaschi",
-        x: 516, y: 336,
-        nearGate: "圓形劇場入口往西步行 5 分鐘",
-        status: "現場真跡（石膏鑄像群）",
-        isOriginal: true,
-        summary: "全龐貝最令人動容的現場！13 名男女與孩童在火山爆發末期試圖穿越葡萄園逃往城外，卻在距離出口不遠處被火山碎屑流掩埋，石膏灌注還原了他們生命最後一刻的姿勢。",
-        tip: "就在大運動場西側不遠處，從圓形劇場入口進來非常順路。"
+        near: "圓形劇場入口往西步行 5 分鐘",
+        orig: "✅ 現場真跡（石膏灌注）",
+        photo: "./images/pompeii/casts.jpg",
+        caption: "逃亡者花園內保存的 13 具火山罹難者石膏鑄像。",
+        desc: "全龐貝最震撼人心的現場！13 名男女與孩童在火山爆發末期試圖穿越葡萄園逃亡，卻被碎屑流掩埋，石膏灌注法還原了他們生命最後一刻的姿勢。",
+        tip: "距離圓形劇場入口非常近，千萬別因為走到東邊累了而錯過。",
+        checks: ["在玻璃展棚前靜靜觀看 13 具逃亡者石膏鑄像"]
       },
-      // 東南區・圓形劇場
       {
-        id: "anfiteatro",
-        code: "競技",
-        cat: "theatre",
-        zone: "東南區・圓形劇場",
+        id: "amphitheatre",
+        zone: "east",
+        zoneLabel: "東南區・圓形劇場",
         title: "龐貝圓形劇場 & 大運動場",
         it: "Anfiteatro & Palestra Grande",
-        x: 612, y: 296,
-        nearGate: "圓形劇場入口進門 2 分鐘即達",
-        status: "現存最古老石造圓形劇場",
-        isOriginal: true,
-        summary: "建於西元前 70 年，比羅馬競技場還早了約 150 年！可容納兩萬名觀眾觀看角鬥士搏鬥。旁邊的大運動場中央曾有大型游泳池，周圍種滿梧桐樹。",
-        tip: "可以從雙邊階梯走上圓形劇場看台，也可以走進中央競技場沙地拍照（Pink Floyd 1971 年曾在此錄製演唱會電影）。"
+        near: "圓形劇場入口進門 2 分鐘即達",
+        orig: "✅ 現存最古老石造圓形劇場",
+        photo: "./images/pompeii/amphitheatre.jpg",
+        caption: "建於西元前 70 年的龐貝圓形劇場，比羅馬競技場還早了約 150 年。",
+        desc: "可容納兩萬名觀眾觀看角鬥士搏鬥，至今仍能走進中央沙地與雙邊看台感受臨場感。1971 年 Pink Floyd 曾在此舉辦經典的無觀眾演唱會。",
+        tip: "旁邊的大運動場有樹蔭與洗手間，也很適合休息。",
+        checks: ["走進圓形劇場中央競技場沙地拍照", "登上看台俯瞰整座圓形劇場"]
       }
     ];
 
-    /* ============================================================
-       State & Persistence
-       ============================================================ */
-    let selectedGate = "marina";
-    let selectedCat = "all";
-    let selectedSiteId = "forum";
-    let visitedSet = new Set(JSON.parse(localStorage.getItem("pompeii_visited_v1") || "[]"));
-
-    function saveVisited() {
-      localStorage.setItem("pompeii_visited_v1", JSON.stringify([...visitedSet]));
-      updateProgress();
-    }
-
-    function updateProgress() {
-      const el = document.getElementById("progress-stat");
-      if (el) el.textContent = `📍 已造訪：${visitedSet.size} / ${SITES.length} 處`;
-    }
-
-    function toggleVisited(id, ev) {
-      if (ev) ev.stopPropagation();
-      if (visitedSet.has(id)) visitedSet.delete(id);
-      else visitedSet.add(id);
-      saveVisited();
-      renderSpotlight();
-      renderList();
-    }
+    let visitedSet = new Set(JSON.parse(localStorage.getItem("pompeii_visited_v2") || "[]"));
+    let checkedSet = new Set(JSON.parse(localStorage.getItem("pompeii_checks_v2") || "[]"));
+    let currentZone = "all";
 
     function setScale(val) {
       document.documentElement.style.setProperty("--text-scale", val);
     }
 
-    /* ============================================================
-       Gate Selection & Tabs
-       ============================================================ */
     function selectGate(gate) {
-      selectedGate = gate;
-      document.querySelectorAll(".gate-btn").forEach(b => {
+      document.querySelectorAll(".route-btn").forEach(b => {
         b.classList.toggle("active", b.getAttribute("data-gate") === gate);
       });
-      document.querySelectorAll(".gate-marker").forEach(m => {
-        m.classList.toggle("active-gate", m.id === `gate-svg-${gate}`);
-      });
-      document.getElementById("gate-hint-banner").innerHTML = GATES[gate].hint;
-
-      // Auto-focus a landmark right next to that gate if user clicks gate
-      const defaultByGate = { marina: "forum", anfiteatro: "anfiteatro", esedra: "quadriportico" };
-      selectSite(defaultByGate[gate], false);
+      document.getElementById("gate-banner").innerHTML = GATES[gate];
     }
 
     function switchTab(tab) {
-      document.getElementById("tab-plan").classList.toggle("active", tab === "plan");
+      document.getElementById("tab-guide").classList.toggle("active", tab === "guide");
       document.getElementById("tab-art").classList.toggle("active", tab === "art");
-      document.getElementById("tab-info").classList.toggle("active", tab === "info");
+      document.getElementById("tab-signs").classList.toggle("active", tab === "signs");
 
-      document.getElementById("panel-plan").hidden = tab !== "plan";
+      document.getElementById("panel-guide").hidden = tab !== "guide";
       document.getElementById("panel-art").hidden = tab !== "art";
-      document.getElementById("panel-info").hidden = tab !== "info";
+      document.getElementById("panel-signs").hidden = tab !== "signs";
     }
 
-    function filterCategory(cat) {
-      selectedCat = cat;
-      document.querySelectorAll(".filter-pill").forEach(p => {
-        p.classList.toggle("active", p.getAttribute("data-cat") === cat);
+    function filterZone(zone) {
+      currentZone = zone;
+      document.querySelectorAll(".zone-pill[data-zone]").forEach(p => {
+        p.classList.toggle("active", p.getAttribute("data-zone") === zone);
       });
-      renderPins();
-      renderList();
+      renderSpots();
     }
 
-    /* ============================================================
-       Render SVG Pins on Pompeii Site Plan
-       ============================================================ */
-    function renderPins() {
-      const layer = document.getElementById("pins-layer");
-      layer.innerHTML = "";
-
-      SITES.forEach(site => {
-        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-        const isMatch = selectedCat === "all" || site.cat === selectedCat;
-        const isSel = site.id === selectedSiteId;
-        g.setAttribute("class", `map-pin${isSel ? " selected" : ""}${isMatch ? "" : " dimmed"}`);
-        g.setAttribute("onclick", `selectSite('${site.id}', true)`);
-
-        const color = CAT_COLORS[site.cat] || "#8b261d";
-
-        // Pulse ring
-        const pulse = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        pulse.setAttribute("class", "pin-pulse");
-        pulse.setAttribute("cx", site.x);
-        pulse.setAttribute("cy", site.y);
-        pulse.setAttribute("r", "14");
-        pulse.setAttribute("fill", "none");
-        pulse.setAttribute("stroke", "#8b261d");
-        pulse.setAttribute("stroke-width", "3");
-        g.appendChild(pulse);
-
-        // Pin circle
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-        circle.setAttribute("class", "pin-circle");
-        circle.setAttribute("cx", site.x);
-        circle.setAttribute("cy", site.y);
-        circle.setAttribute("r", isSel ? "12.5" : "10");
-        circle.setAttribute("fill", visitedSet.has(site.id) ? "#245c43" : color);
-        circle.setAttribute("stroke", isSel ? "#f6d58b" : "#fffdf9");
-        circle.setAttribute("stroke-width", isSel ? "3" : "2");
-        g.appendChild(circle);
-
-        // Short label inside or below
-        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-        label.setAttribute("x", site.x);
-        label.setAttribute("y", site.y + 3);
-        label.setAttribute("text-anchor", "middle");
-        label.setAttribute("fill", "#fff");
-        label.setAttribute("font-size", "7.8");
-        label.setAttribute("font-weight", "900");
-        label.textContent = site.code;
-        g.appendChild(label);
-
-        layer.appendChild(g);
-      });
-    }
-
-    function selectSite(id, scrollToSpotlight) {
-      selectedSiteId = id;
-      renderPins();
-      renderSpotlight();
-      renderList();
-      if (scrollToSpotlight && window.innerWidth <= 920) {
-        document.getElementById("spotlight-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    function jumpToSpot(id) {
+      if (!id) return;
+      switchTab("guide");
+      filterZone("all");
+      const el = document.getElementById("spot-" + id);
+      if (el) {
+        el.classList.remove("collapsed");
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
-    function jumpToMapSite(id) {
-      switchTab("plan");
-      filterCategory("all");
-      selectSite(id, false);
-      window.scrollTo({ top: document.getElementById("panel-plan").offsetTop - 12, behavior: "smooth" });
+    function toggleCard(id) {
+      const el = document.getElementById("spot-" + id);
+      if (el) el.classList.toggle("collapsed");
     }
 
-    /* ============================================================
-       Render Spotlight Card & Zone List
-       ============================================================ */
-    function renderSpotlight() {
-      const site = SITES.find(s => s.id === selectedSiteId) || SITES[0];
-      const isVisited = visitedSet.has(site.id);
-      const card = document.getElementById("spotlight-card");
-
-      card.innerHTML = `
-        <div class="spotlight-kicker">
-          <span>📍 平面圖選中位置</span>
-          <button type="button" class="visit-btn ${isVisited ? "visited" : ""}" onclick="toggleVisited('${site.id}', event)">
-            ${isVisited ? "✓ 已造訪" : "標記已造訪"}
-          </button>
-        </div>
-        <h3 class="spotlight-title">${site.title}</h3>
-        <div class="spotlight-it">${site.it}</div>
-        <div class="badge-row">
-          <span class="badge badge-zone">📌 ${site.zone}</span>
-          <span class="badge ${site.isOriginal ? "badge-insitu" : "badge-replica"}">${site.isOriginal ? "✅ " : "ℹ️ "}${site.status}</span>
-          <span class="badge badge-gate">🚶 ${site.nearGate}</span>
-        </div>
-        <div class="spotlight-body">${site.summary}</div>
-        <div class="spotlight-tip"><strong>💡 現場重點：</strong>${site.tip}</div>
-      `;
+    function toggleVisited(id, ev) {
+      ev.stopPropagation();
+      if (visitedSet.has(id)) visitedSet.delete(id);
+      else visitedSet.add(id);
+      localStorage.setItem("pompeii_visited_v2", JSON.stringify([...visitedSet]));
+      updateProgress();
+      renderSpots();
     }
 
-    function renderList() {
-      const q = (document.getElementById("site-search").value || "").trim().toLowerCase();
-      const container = document.getElementById("zone-list");
+    function toggleCheck(key) {
+      if (checkedSet.has(key)) checkedSet.delete(key);
+      else checkedSet.add(key);
+      localStorage.setItem("pompeii_checks_v2", JSON.stringify([...checkedSet]));
+      renderSpots();
+    }
 
-      const filtered = SITES.filter(s => {
-        const catOk = selectedCat === "all" || s.cat === selectedCat;
-        const qOk = !q ||
-          s.title.toLowerCase().includes(q) ||
-          s.it.toLowerCase().includes(q) ||
-          s.zone.toLowerCase().includes(q) ||
-          s.summary.toLowerCase().includes(q);
-        return catOk && qOk;
-      });
+    function updateProgress() {
+      const total = SPOTS.length;
+      const done = visitedSet.size;
+      document.getElementById("hero-visited-stat").textContent = `📍 已造訪：${done} / ${total} 區`;
+      document.getElementById("bottom-progress-label").textContent = `龐貝探索進度：${done} / ${total} 處`;
+      document.getElementById("bottom-progress-fill").style.width = `${Math.round((done / total) * 100)}%`;
+    }
 
-      // Group by zone
-      const groups = {};
-      filtered.forEach(s => {
-        if (!groups[s.zone]) groups[s.zone] = [];
-        groups[s.zone].push(s);
-      });
+    function openLightbox(src, cap) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox-cap").textContent = cap || "";
+      document.getElementById("lightbox").hidden = false;
+    }
 
-      const keys = Object.keys(groups);
-      if (keys.length === 0) {
-        container.innerHTML = `<div class="zone-group" style="text-align:center;color:var(--ink-muted);font-weight:700;">找不到符合「${q}」的遺址或作品</div>`;
-        return;
-      }
+    function closeLightbox() {
+      document.getElementById("lightbox").hidden = true;
+    }
 
-      container.innerHTML = keys.map(zone => `
-        <div class="zone-group">
-          <h4 class="zone-group-title">
-            <span>${zone}</span>
-            <span style="font-size:11.5px;color:var(--ink-muted);font-weight:700;">${groups[zone].length} 處</span>
-          </h4>
-          <div class="site-mini-list">
-            ${groups[zone].map(s => {
-              const active = s.id === selectedSiteId;
-              const visited = visitedSet.has(s.id);
-              const color = CAT_COLORS[s.cat] || "#8b261d";
-              return `
-                <div class="site-row ${active ? "active" : ""} ${visited ? "visited-row" : ""}" onclick="selectSite('${s.id}', true)">
-                  <div>
-                    <div class="site-row-title">${visited ? "✅ " : ""}${s.title}</div>
-                    <div class="site-row-sub">${s.it}・${s.status}</div>
+    function renderSpots() {
+      const list = document.getElementById("stops-list");
+      const items = SPOTS.filter(s => currentZone === "all" || s.zone === currentZone);
+
+      list.innerHTML = items.map(s => {
+        const isVisited = visitedSet.has(s.id);
+        return `
+          <article class="stop-card ${isVisited ? "visited" : ""}" id="spot-${s.id}">
+            <div class="stop-head" onclick="toggleCard('${s.id}')">
+              <div class="stop-head-left">
+                <span class="zone-badge-tag">${isVisited ? "✓ " : ""}${s.zoneLabel}</span>
+                <div>
+                  <h3 class="stop-title">${s.title}</h3>
+                  <div class="stop-it-sub">
+                    <span>${s.it}</span>
+                    <span class="floor-badge">🚶 ${s.near}</span>
+                    <span class="orig-badge">${s.orig}</span>
                   </div>
-                  <span class="site-row-code" style="background:${color}">${s.code}</span>
                 </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      `).join("");
+              </div>
+              <span class="toggle-chevron">▼</span>
+            </div>
+            <div class="stop-body">
+              <div class="visual-box" onclick="openLightbox('${s.photo}', '${s.caption.replace(/'/g, "\\'")}')">
+                <img src="${s.photo}" alt="${s.title}" loading="lazy" />
+                <div class="visual-caption">📷 ${s.caption}（點擊可放大）</div>
+              </div>
+              <div class="guide-text">${s.desc}</div>
+              <div class="tip-callout"><strong>💡 現場提醒：</strong>${s.tip}</div>
+              <div class="must-see-box">
+                <div class="must-see-title">✨ 現場必看清單</div>
+                ${s.checks.map((c, idx) => {
+                  const key = `${s.id}_${idx}`;
+                  const ok = checkedSet.has(key);
+                  return `
+                    <label class="check-item ${ok ? "checked" : ""}">
+                      <input type="checkbox" ${ok ? "checked" : ""} onchange="toggleCheck('${key}')" />
+                      <span>${c}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+              <div class="card-footer-actions">
+                <button type="button" class="visit-toggle-btn ${isVisited ? "visited" : ""}" onclick="toggleVisited('${s.id}', event)">
+                  ${isVisited ? "✓ 已造訪此區" : "標記為已造訪"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
-    /* ============================================================
-       Render Artworks Tab
-       ============================================================ */
-    function renderArtworks() {
+    function renderArtGallery() {
       const grid = document.getElementById("art-grid");
-      const artHighlights = [
-        { id: "misteri", title: "《酒神戴奧尼索斯秘儀壁畫》", sub: "Villa dei Misteri・西北城外", badge: "✅ 現場真跡", desc: "龐貝最有名的連環壁畫，描繪女性進入酒神秘教的儀式過程，鮮豔的龐貝紅背景保存得極為完整。" },
-        { id: "poeta", title: "《Cave Canem 小心惡犬》馬賽克", sub: "悲劇詩人之家・西北區 Regio VI", badge: "✅ 現場真跡", desc: "玄關地板上的黑白馬賽克看門犬，拉丁文寫著「小心惡犬」，是龐貝最受歡迎的打卡地標之一。" },
-        { id: "fauno", title: "《亞歷山大馬賽克》＆《跳舞牧神》", sub: "牧神之家・西北區 Regio VI", badge: "ℹ️ 現場複製品（真跡在拿坡里 MANN）", desc: "原件由數百萬塊極細彩色石子拼成，描繪亞歷山大大帝與波斯王大流士激戰；現場可看原位空間感。" },
-        { id: "vettii", title: "《普里阿普斯秤重》＆《丘比特與賽姬》", sub: "維提之家・西北區 Regio VI", badge: "✅ 現場真跡", desc: "門口以誇張手法象徵財富與繁榮的生育之神壁畫，以及客廳裡活潑的紅色底小丘比特日常工作壁畫。" },
-        { id: "fuggiaschi", title: "《13 具逃亡者石膏鑄像》", sub: "逃亡者花園・東區 Regio I", badge: "✅ 現場真跡（石膏灌注）", desc: "1863 年考古學家菲奧雷利發明的石膏灌注法，在火山灰空洞中還原了 13 名罹難者最後逃亡時的姿態。" },
-        { id: "lupanare", title: "《龐貝妓院壁畫》", sub: "Lupanare・中區市井生活", badge: "✅ 現場真跡", desc: "狹窄走廊門楣上方繪有一系列描繪不同體位的情色壁畫，當年作為服務項目圖示與裝飾。" },
-        { id: "thermopolium", title: "《街頭熱食店彩繪櫃檯》", sub: "Termopolio・豐饒大道 / 諾拉街", badge: "✅ 現場真跡", desc: "嵌著大陶罐的外帶櫃檯正面繪有色彩鮮明的水禽、公雞與生活場景，宛如兩千年前的餐廳招牌。" },
-        { id: "granai", title: "《大廣場糧倉石膏像與陶罐》", sub: "Granai del Foro・西區大廣場旁", badge: "✅ 現場真跡", desc: "大廣場西側展示大量雙耳酒罐、日常青銅器與蜷曲的看門犬石膏鑄像，距離海門入口最近。" }
+      const arts = [
+        { id: "misteri", title: "《酒神戴奧尼索斯秘儀壁畫》", loc: "西北城外・神秘別墅（現場真跡）", photo: "./images/pompeii/misteri.jpg", desc: "三面環繞的龐貝紅連環壁畫，色彩鮮豔飽滿。" },
+        { id: "poeta", title: "《Cave Canem 小心惡犬》馬賽克", loc: "西北區 Regio VI・悲劇詩人之家（現場真跡）", photo: "./images/pompeii/cave_canem.jpg", desc: "玄關地板上的黑白看門犬馬賽克，附拉丁文警語。" },
+        { id: "fauno", title: "《亞歷山大馬賽克》", loc: "西北區 Regio VI・牧神之家（現場複製品，真跡在 MANN）", photo: "./images/pompeii/faun_mosaic.jpg", desc: "描繪亞歷山大大帝與波斯王大流士激戰的巨幅馬賽克。" },
+        { id: "vettii", title: "《維提之家紅色壁畫》", loc: "西北區 Regio VI・維提之家（現場真跡）", photo: "./images/pompeii/vettii.jpg", desc: "包含《普里阿普斯秤重》與《丘比特與賽姬》等頂級壁畫。" },
+        { id: "thermopolium", title: "《街頭熱食店彩繪櫃檯》", loc: "中區・豐饒大道（現場真跡）", photo: "./images/pompeii/thermopolium.jpg", desc: "嵌著保溫陶甕的古羅馬外帶熟食櫃檯。" },
+        { id: "casts", title: "《13 具逃亡者石膏鑄像》", loc: "東區・逃亡者花園（現場真跡）", photo: "./images/pompeii/casts.jpg", desc: "石膏灌注還原火山爆發最後一刻的罹難者群像。" }
       ];
 
-      grid.innerHTML = artHighlights.map(a => `
+      grid.innerHTML = arts.map(a => `
         <article class="art-card">
-          <div>
-            <div class="art-loc">📌 ${a.sub}</div>
+          <img src="${a.photo}" alt="${a.title}" loading="lazy" onclick="openLightbox('${a.photo}', '${a.title} — ${a.loc}')" />
+          <div class="art-card-body">
+            <div class="art-loc">📌 ${a.loc}</div>
             <h3>${a.title}</h3>
-            <div class="badge-row" style="margin-top:6px;">
-              <span class="badge ${a.badge.startsWith("✅") ? "badge-insitu" : "badge-replica"}">${a.badge}</span>
-            </div>
             <p class="art-desc">${a.desc}</p>
+            <button type="button" class="jump-btn" onclick="jumpToSpot('${a.id}')">查看詳細位置與介紹 ➔</button>
           </div>
-          <button type="button" class="jump-map-btn" onclick="jumpToMapSite('${a.id}')">🗺️ 在平面圖上查看位置 ➔</button>
         </article>
       `).join("");
     }
 
-    /* ============================================================
-       Init
-       ============================================================ */
-    updateProgress();
     selectGate("marina");
-    renderArtworks();
+    updateProgress();
+    renderSpots();
+    renderArtGallery();
   </script>
 </body>
 </html>
