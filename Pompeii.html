@@ -1035,6 +1035,13 @@
       }
     ];
 
+    const GATE_ORDERS = {
+      marina: ["basilica", "forum", "poeta", "misteri", "fauno", "vettii", "lupanare", "baths", "thermopolium", "theatre", "casts", "amphitheatre"],
+      anfiteatro: ["amphitheatre", "casts", "thermopolium", "baths", "lupanare", "theatre", "basilica", "forum", "poeta", "fauno", "vettii", "misteri"],
+      esedra: ["theatre", "basilica", "forum", "poeta", "fauno", "vettii", "misteri", "lupanare", "baths", "thermopolium", "casts", "amphitheatre"]
+    };
+
+    let currentGate = "marina";
     let visitedSet = new Set(JSON.parse(localStorage.getItem("pompeii_visited_v2") || "[]"));
     let checkedSet = new Set(JSON.parse(localStorage.getItem("pompeii_checks_v2") || "[]"));
     let currentZone = "all";
@@ -1044,10 +1051,25 @@
     }
 
     function selectGate(gate) {
+      currentGate = gate;
       document.querySelectorAll(".route-btn").forEach(b => {
         b.classList.toggle("active", b.getAttribute("data-gate") === gate);
       });
-      document.getElementById("gate-banner").innerHTML = GATES[gate];
+      document.getElementById("gate-banner").innerHTML = GATES[gate] + "<br><span style='font-size:12px;opacity:0.88;'>✨ 下方卡片與左側快速跳轉已自動依此入口「最順路順序」重新排列！</span>";
+      renderQuickJump();
+      renderSpots();
+    }
+
+    function getOrderedSpots() {
+      const order = GATE_ORDERS[currentGate] || GATE_ORDERS.marina;
+      return order.map(id => SPOTS.find(s => s.id === id)).filter(Boolean);
+    }
+
+    function renderQuickJump() {
+      const sel = document.getElementById("quick-jump");
+      const ordered = getOrderedSpots();
+      sel.innerHTML = `<option value="">🔎 依當前入口順路跳轉…</option>` +
+        ordered.map((s, idx) => `<option value="${s.id}">順路 ${idx + 1}｜${s.zoneLabel}・${s.title}</option>`).join("");
     }
 
     function switchTab(tab) {
@@ -1120,15 +1142,17 @@
 
     function renderSpots() {
       const list = document.getElementById("stops-list");
-      const items = SPOTS.filter(s => currentZone === "all" || s.zone === currentZone);
+      const ordered = getOrderedSpots();
+      const items = ordered.filter(s => currentZone === "all" || s.zone === currentZone);
 
       list.innerHTML = items.map(s => {
+        const seq = ordered.findIndex(x => x.id === s.id) + 1;
         const isVisited = visitedSet.has(s.id);
         return `
           <article class="stop-card ${isVisited ? "visited" : ""}" id="spot-${s.id}">
             <div class="stop-head" onclick="toggleCard('${s.id}')">
               <div class="stop-head-left">
-                <span class="zone-badge-tag">${isVisited ? "✓ " : ""}${s.zoneLabel}</span>
+                <span class="zone-badge-tag">${isVisited ? "✓ " : ""}順路 ${seq}｜${s.zoneLabel}</span>
                 <div>
                   <h3 class="stop-title">${s.title}</h3>
                   <div class="stop-it-sub">
