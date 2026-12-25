@@ -2376,14 +2376,11 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
        ============================================================ -->
   <header class="hero">
     <div class="hero-inner">
-      <div style="margin-bottom:8px;">
-        <a href="./index.html" class="btn-hero-ghost" style="text-decoration:none;display:inline-flex;align-items:center;gap:4px;">⬅ 回導覽總目錄</a>
-      </div>
       <h1>🌋 龐貝古城 Parco Archeologico di Pompei</h1>
-      <p>雙入口路線（海門入口版 / 圓形劇場入口版）・實景與名作圖鑑導覽</p>
+      <p>雙入口動線（海門入口版／圓形劇場入口版）・12 站實景與 22 件名作圖鑑導覽</p>
       <div class="hero-actions">
         <span class="hero-stat" id="visited-badge">📍 已走完站點：0 / 12</span>
-        <span class="hero-stat" id="progress-badge">🎨 名作打卡進度：0 / 12</span>
+        <span class="hero-stat" id="progress-badge">🎨 名作打卡進度：0 / 22</span>
         <button class="btn-hero" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
         <button class="btn-hero-ghost" id="btn-reset" onclick="confirmResetProgress()">↺ 重設打勾進度</button>
       </div>
@@ -2410,50 +2407,56 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
       </div>
 
       <div class="toolbar-group">
-        <span>🎙️ 中文語音</span>
+        <span>🎙️ 純中文語音導覽</span>
       </div>
     </section>
 
-    <!-- 2 Route Plans (Porta Marina vs Piazza Anfiteatro) -->
-    <section class="route-selector" aria-label="入口路線切換" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+    <!-- 2 Entrance Route Plans -->
+    <section class="route-selector" aria-label="入口路線切換" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
       <button class="route-btn active" data-route="marina" onclick="setRoute('marina')">
-        <div class="route-title"><span>🚪 版本 A：海門入口進（西 ➔ 東）</span><span class="route-time">約 3.5～4.5 小時</span></div>
-        <div class="route-desc">搭私鐵 Circumvesuviana 到 Pompei Scavi 站。從大廣場、神秘別墅一路逛到圓形劇場。</div>
+        <div class="route-title"><span>🚪 海門入口路線（Porta Marina 進）</span><span class="route-time">約 3.5～4.5 小時</span></div>
+        <div class="route-desc">搭私鐵 Circumvesuviana 至 Pompei Scavi 站下車即達；由西往東逛完 12 站（大廣場 ➔ 神秘別墅 ➔ 豪宅群 ➔ 圓形劇場）</div>
       </button>
       <button class="route-btn" data-route="anfiteatro" onclick="setRoute('anfiteatro')">
-        <div class="route-title"><span>🏛️ 版本 B：圓形劇場入口進（東 ➔ 西）</span><span class="route-time">約 3.5～4.5 小時</span></div>
-        <div class="route-desc">搭國鐵 Trenitalia 到 Pompei 站。人最少！從圓形劇場、逃亡者花園逆向逛回大廣場與神秘別墅。</div>
+        <div class="route-title"><span>🏛️ 圓形劇場入口路線（Anfiteatro 進）</span><span class="route-time">約 3.5～4.5 小時</span></div>
+        <div class="route-desc">搭國鐵 Trenitalia 至 Pompei 站步行 8 分鐘；排隊人最少，由東往西逆向逛完 12 站（圓形劇場 ➔ 逃亡者花園 ➔ 豪宅群 ➔ 大廣場）</div>
       </button>
     </section>
 
     <!-- Main 2-Column Interactive Grid -->
     <div class="main-grid">
-      <!-- LEFT: Official Pompeii Map + Quick Jump -->
+      <!-- LEFT: Interactive Offline Schematic SVG Map (Identical style to VaticanMuseums.html) -->
       <aside class="map-card">
         <div class="map-head">
-          <h2>🗺️ 龐貝古城動線與分區圖</h2>
-          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">點圖可放大</span>
+          <h2>🗺️ 園區動線示意圖</h2>
+          <span style="font-size:12px;color:var(--ink-muted);font-weight:700;">點圓圈直達站點</span>
         </div>
 
         <select id="quick-jump" class="quick-jump" onchange="selectStop(Number(this.value))" aria-label="快速跳轉站點"></select>
 
-        <div class="visual-stage" style="border-radius:12px;border:1.5px solid var(--border);overflow:hidden;cursor:zoom-in;" onclick="openRawLightbox('./images/pompeii/pompeii_map.png', '龐貝古城官方分區平面圖（Regiones I–IX），點擊右上角 ✕ 關閉')">
-          <img src="./images/pompeii/pompeii_map.png" alt="龐貝古城官方分區平面圖" style="width:100%;height:auto;display:block;" loading="lazy" />
+        <div class="svg-map-wrap" id="svg-map-wrap"></div>
+
+        <div class="map-legend">
+          <span class="legend-item"><span class="dot" style="background:#7c1c26"></span>主線站點</span>
+          <span class="legend-item"><span class="dot" style="background:#c28e2e"></span>神秘別墅支線</span>
+          <span class="legend-item"><span class="dot" style="background:#234c78"></span>中南市井區</span>
+          <span class="legend-item"><span class="dot" style="background:#245c43"></span>已走過</span>
         </div>
 
-        <div style="margin-top:10px;background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:var(--ink-muted);">
-          <strong>🚰 兩大現場提醒：</strong><br>
-          ① 園區內（大廣場旁、斯塔比亞浴場旁、圓形劇場旁）有免費飲水機 <strong>Fontanella</strong>，帶空水瓶即可裝水。<br>
-          ② 門牌格式如 <code>VI, 8, 3</code> 代表第 6 區第 8 街區第 3 號，東西主幹道為 <strong>豐饒大道 Via dell'Abbondanza</strong>。
+        <div style="margin-top:10px;">
+          <button type="button" class="tool-chip" style="width:100%;justify-content:center;padding:7px 10px;font-weight:800;cursor:pointer;" onclick="openOfficialMapLightbox()">
+            🗺️ 點此放大查看「龐貝官方街區全圖」
+          </button>
         </div>
       </aside>
 
-      <!-- RIGHT: Tabs + Stop Cards / Artworks Gallery / Signs Dictionary -->
+      <!-- RIGHT: Tabs + Stop Cards / Artworks Gallery / Signs Dictionary / Tips -->
       <section>
         <div class="view-tabs" role="tablist">
           <button class="tab-btn active" id="tab-guide" onclick="switchTab('guide')">🧭 12 站實景</button>
           <button class="tab-btn" id="tab-artworks" onclick="switchTab('artworks')">🎨 名作實圖</button>
           <button class="tab-btn" id="tab-signs" onclick="switchTab('signs')">🪧 指標速查</button>
+          <button class="tab-btn" id="tab-tips" onclick="switchTab('tips')">🎒 進場防踩雷錦囊</button>
         </div>
 
         <!-- Panel 1: 12-Stop Guide -->
@@ -2461,7 +2464,7 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
 
         <!-- Panel 2: Must-See Artworks Visual Gallery -->
         <div id="panel-artworks" class="card-panel panel-hidden">
-          <h2 style="margin:0 0 6px 0;font-size:calc(18px * var(--text-scale));color:var(--crimson);">🎨 龐貝古城・必看名作實圖</h2>
+          <h2 style="margin:0 0 6px 0;font-size:calc(18px * var(--text-scale));color:var(--crimson);">🎨 龐貝古城・名作實圖</h2>
           <div class="gallery-filter-bar">
             <button class="tool-chip active" id="art-filter-all" onclick="setArtFilter('all')">全部名作</button>
             <button class="tool-chip" id="art-filter-todo" onclick="setArtFilter('todo')">⬜ 還沒看過</button>
@@ -2473,383 +2476,1210 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
         <!-- Panel 3: Italian -> Chinese Signs Dictionary -->
         <div id="panel-signs" class="card-panel panel-hidden">
           <h2 style="margin:0 0 8px 0;font-size:calc(18px * var(--text-scale));color:var(--crimson);">🪧 現場抬頭指標・義大利文 ➔ 中文速查表</h2>
-          <p style="margin:0 0 10px 0;font-size:calc(13.5px * var(--text-scale));color:var(--ink-muted);">在遺址內看到看不懂的義大利文牌子，直接輸入關鍵字查詢；每張卡片也都能點 <strong>🔊</strong> 用中文聽說明！</p>
-          <input type="text" id="sign-search" class="search-input" placeholder="🔍 搜尋義大利文或中文（例如：Foro、神秘別墅、浴場、出口、飲水）..." oninput="renderSigns()" />
+          <p style="margin:0 0 10px 0;font-size:calc(13.5px * var(--text-scale));color:var(--ink-muted);">在遺址看到看不懂的義大利文路牌，直接輸入關鍵字查詢；每張卡片也都能點 <strong>🔊</strong> 用中文聽說明！</p>
+          <input type="text" id="sign-search" class="search-input" placeholder="🔍 搜尋義大利文或中文（例如：Foro、神秘別墅、浴場、飲水、出口、廁所）..." oninput="renderSigns()" />
           <div id="sign-grid" class="sign-grid"></div>
+        </div>
+
+        <!-- Panel 4: Survival Tips -->
+        <div id="panel-tips" class="tips-grid panel-hidden">
+          <div class="tip-card" data-speech-block="tip-ticket">
+            <div class="tip-card-head">
+              <h3>🎫 實名制門票、神秘別墅票種與真跡須知</h3>
+              <button class="btn-art-speak" data-audio-key="tip-ticket" data-default-label="🔊 聽全卡" onclick="speakTipCard(event, 'tip-ticket', '防踩雷錦囊 ▸ 門票與真跡須知')">🔊 聽全卡</button>
+            </div>
+            <div class="tip-items">
+              <div class="tip-row" data-speech-block="tip-ticket-1">
+                <div class="tip-row-text"><strong>護照實名制驗票</strong>：龐貝採實名制門票，進場時工作人員會核對票面英文姓名與護照（或證件），請務必隨身攜帶護照正本。</div>
+                <button class="btn-art-speak" data-audio-key="tip-ticket-1" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-ticket-1', '門票須知 ▸ 護照實名制')">🔊 聽這條</button>
+              </div>
+              <div class="tip-row" data-speech-block="tip-ticket-2">
+                <div class="tip-row-text"><strong>神秘別墅票種（Pompeii+）</strong>：城外西北角的「神秘別墅」需確認購買的門票包含郊區別墅（Pompeii Plus），一般基本票（Pompeii Express）不含神秘別墅，買票時千萬別選錯！</div>
+                <button class="btn-art-speak" data-audio-key="tip-ticket-2" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-ticket-2', '門票須知 ▸ 神秘別墅票種')">🔊 聽這條</button>
+              </div>
+              <div class="tip-row" data-speech-block="tip-ticket-3">
+                <div class="tip-row-text"><strong>現場真跡與拿坡里博物館分工</strong>：龐貝最震撼的《酒神秘儀壁畫》、《維提之家壁畫》、《小心惡犬馬賽克》、熱食店彩繪櫃檯與 13 具逃亡者石膏像皆為現場真跡；而《亞歷山大馬賽克》與《跳舞牧神銅像》真跡則收藏於拿坡里國立考古博物館，現場展示原位一比一複製品。</div>
+                <button class="btn-art-speak" data-audio-key="tip-ticket-3" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-ticket-3', '門票須知 ▸ 真跡與複製品')">🔊 聽這條</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-card" data-speech-block="tip-water">
+            <div class="tip-card-head">
+              <h3>🚰 免費飲水機（Fontanella）、洗手間與免費寄物</h3>
+              <button class="btn-art-speak" data-audio-key="tip-water" data-default-label="🔊 聽全卡" onclick="speakTipCard(event, 'tip-water', '防踩雷錦囊 ▸ 飲水廁所與寄物')">🔊 聽全卡</button>
+            </div>
+            <div class="tip-items">
+              <div class="tip-row" data-speech-block="tip-water-1">
+                <div class="tip-row-text"><strong>免費冰涼飲水機</strong>：園區內沿用古羅馬水道位置設有多處現代飲水龍頭（大廣場旁、斯塔比亞浴場轉角、維提之家外、圓形劇場旁），帶一個空水壺隨時都能免費裝水。</div>
+                <button class="btn-art-speak" data-audio-key="tip-water-1" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-water-1', '補給位置 ▸ 免費飲水機')">🔊 聽這條</button>
+              </div>
+              <div class="tip-row" data-speech-block="tip-water-2">
+                <div class="tip-row-text"><strong>洗手間與唯一餐廳</strong>：海門入口、圓形劇場入口、大廣場北側（廣場浴場後方）與大運動場旁皆有免費洗手間；園區內唯一的官方咖啡簡餐區位於大廣場北側後方。</div>
+                <button class="btn-art-speak" data-audio-key="tip-water-2" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-water-2', '補給位置 ▸ 洗手間與咖啡廳')">🔊 聽這條</button>
+              </div>
+              <div class="tip-row" data-speech-block="tip-water-3">
+                <div class="tip-row-text"><strong>大背包寄放規定</strong>：超過 30×30×15 公分的大型背包或行李箱不可帶入遺址，海門與圓形劇場入口處皆設有免費寄物處（需留意若從海門寄物，最後要回海門領包）。</div>
+                <button class="btn-art-speak" data-audio-key="tip-water-3" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-water-3', '補給位置 ▸ 免費寄物規定')">🔊 聽這條</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-card" data-speech-block="tip-shoes">
+            <div class="tip-card-head">
+              <h3>👟 防曬與鞋子鐵律</h3>
+              <button class="btn-art-speak" data-audio-key="tip-shoes" data-default-label="🔊 聽全卡" onclick="speakTipCard(event, 'tip-shoes', '防踩雷錦囊 ▸ 防曬與穿鞋建議')">🔊 聽全卡</button>
+            </div>
+            <div class="tip-items">
+              <div class="tip-row" data-speech-block="tip-shoes-1">
+                <div class="tip-row-text"><strong>必穿厚底運動鞋</strong>：龐貝街道全由兩千年前的大塊火山玄武岩鋪成，且人行道與車道落差高達 30 公分，千萬不要穿涼鞋、拖鞋或薄底平底鞋，腳底會非常痛且容易扭傷。</div>
+                <button class="btn-art-speak" data-audio-key="tip-shoes-1" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-shoes-1', '穿鞋建議 ▸ 必穿厚底運動鞋')">🔊 聽這條</button>
+              </div>
+              <div class="tip-row" data-speech-block="tip-shoes-2">
+                <div class="tip-row-text"><strong>遮陽裝備不可少</strong>：古城遺址九成以上為露天無遮蔭街道，即使是春秋兩季陽光依然強烈，請務必戴遮陽帽、太陽眼鏡並擦防曬乳。</div>
+                <button class="btn-art-speak" data-audio-key="tip-shoes-2" data-default-label="🔊 聽這條" onclick="speakElementBlock(event, 'tip-shoes-2', '防曬建議 ▸ 遮陽裝備')">🔊 聽這條</button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox" style="display:none;" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="關閉大圖">✕</button>
-    <img id="lightbox-img" class="lightbox-img" alt="放大實景圖" onclick="event.stopPropagation()" />
-    <div id="lightbox-cap" class="lightbox-caption"></div>
+  <!-- ============================================================
+       FLOATING AUDIO CONTROL BAR (LIVE SECTION & SENTENCE TRACKER)
+       ============================================================ -->
+  <div class="audio-bar" id="audio-bar" role="region" aria-label="語音導覽控制器">
+    <div class="audio-meta">
+      <div class="audio-status" id="audio-status">🔊 朗讀中</div>
+      <div class="audio-title" id="audio-title">第 01 站</div>
+      <div class="audio-snippet" id="audio-snippet">準備朗讀中...</div>
+      <div class="audio-progress-track">
+        <div class="audio-progress-fill" id="audio-progress-fill"></div>
+      </div>
+    </div>
+    <div class="audio-controls">
+      <button class="a-btn a-locate" onclick="scrollToActiveSpeechBlock()" title="一鍵跳到目前正在念的那一段">📍 定位</button>
+      <button class="a-btn" id="btn-audio-next" onclick="nextQueueItem()" title="跳到下一段" hidden>⏭ 下一段</button>
+      <button class="a-btn" id="btn-audio-speed" onclick="cycleSpeechRate()" title="切換語速">1.0x</button>
+      <button class="a-btn" id="btn-audio-pause" onclick="togglePauseAudio()">⏸ 暫停</button>
+      <button class="a-btn a-stop" onclick="stopAudio()">⏹ 停止</button>
+    </div>
   </div>
 
-  <!-- Floating Audio Bar -->
-  <div id="audio-bar" class="audio-bar" style="display:none;">
-    <div class="audio-bar-info">
-      <div class="audio-bar-title" id="audio-bar-title">🔊 語音導覽播放中</div>
-      <div class="audio-bar-sub" id="audio-bar-sub">準備中…</div>
-    </div>
-    <div class="audio-bar-controls">
-      <button class="audio-btn" onclick="locateSpeakingBlock()">📍 定位</button>
-      <button class="audio-btn danger" onclick="stopSpeech()">⏹ 停止</button>
+  <!-- ============================================================
+       IMAGE LIGHTBOX MODAL (SWIPE + PREV/NEXT + FILMSTRIP)
+       ============================================================ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <div class="lightbox-head">
+        <div class="lightbox-head-left">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <span id="lightbox-title">實景放大檢視</span>
+        </div>
+        <div class="lightbox-head-actions">
+          <button class="lightbox-close" onclick="closeLightbox()">✕ 關閉</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage">
+        <button class="lightbox-nav prev" id="lightbox-prev" onclick="stepLightbox(-1)" aria-label="上一張圖片">❮</button>
+        <img id="lightbox-img" class="lightbox-img" alt="放大實景圖" referrerpolicy="no-referrer" />
+        <button class="lightbox-nav next" id="lightbox-next" onclick="stepLightbox(1)" aria-label="下一張圖片">❯</button>
+      </div>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <div id="lightbox-filmstrip" class="lightbox-filmstrip"></div>
     </div>
   </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     /* ============================================================
-       Core Stop Definitions (Reordered into Stop 1..12 per Entrance)
+       1. Complete 12-Spot Catalog with Dedicated Artwork Photos
        ============================================================ */
     const SPOT_CATALOG = {
       basilica: {
         key: "basilica",
-        title: "巴西利卡法院 & 阿波羅神殿",
-        it: "Basilica & Tempio di Apollo",
-        floor: "西區・海門旁",
+        shortMapLabel: "海門/法院",
+        title: "海門入口、巴西利卡法院與阿波羅神殿",
+        it: "Porta Marina, Basilica & Tempio di Apollo",
+        floor: "西區・海門起點（Regio VII–VIII）",
         photoUrl: "./images/pompeii/basilica.jpg",
-        photoCaption: "巴西利卡法院的雙排紅磚巨柱，是龐貝最古老的司法與商業大廳。",
-        warning: "從海門進來後上坡走進大廣場前就會經過這裡；阿波羅神殿中庭的拉弓青銅像為複製品，原件藏於拿坡里考古博物館（MANN）。",
+        photoCaption: "穿過海門上坡後見到的巴西利卡法院雙排紅磚巨柱與遠方審判高台",
+        scene: "從西側「海門（Porta Marina）」驗票進場，沿著古老火山岩斜坡往上走約 2 分鐘，右手邊高聳的雙排紅磚斷柱就是古羅馬司法與商業大廳「巴西利卡（Basilica）」。\n1. 先走進右手邊法院看兩千年前的雙層審判高台，牆壁灰泥上還留有古羅馬市民刻下的塗鴉\n2. 出法院對面（左手邊）即為「阿波羅神殿」，站在列柱庭院可拍到青銅阿波羅雕像與後方山景",
+        signs: [
+          { it: "Porta Marina", zh: "海門入口／出口" },
+          { it: "Basilica", zh: "古羅馬法院商業大廳" },
+          { it: "Tempio di Apollo", zh: "阿波羅神殿" },
+          { it: "Guardaroba", zh: "免費寄物處" }
+        ],
         warningType: "warn",
-        scene: "巴西利卡（Basilica）在古羅馬時期不是教堂，而是審判案件與簽訂商業合約的大廳。\n\n緊鄰的阿波羅神殿則是龐貝最古老的宗教聖殿之一，站在柱廊內能看到遠方的維蘇威火山。",
+        warning: "若你有在海門入口免費寄放大背包，請記得逛完最後要回到海門領取；若沒寄物，逛完東區可直接從圓形劇場出口離場搭國鐵！",
         artworks: [
-          { id: "art-apollo", name: "拉弓的阿波羅青銅像（複製品）", desc: "立於阿波羅神殿中庭柱廊前，與神殿對面的黛安娜半身像遙遙相對，真跡現藏拿坡里 MANN。" }
+          {
+            id: "art-basilica-hall",
+            name: "法院 巴西利卡雙排磚柱與審判高台",
+            itName: "Tribunal della Basilica",
+            photoUrl: "./images/pompeii/basilica.jpg",
+            tip: "建於西元前 2 世紀，是龐貝保存最古老也最宏偉的公共建築之一。在古羅馬時期「巴西利卡」並非教堂，而是法官審理案件、商人簽訂契約的室內大廳。\n\n西端盡頭那座架高的兩層樓石台就是法官席（Tribunal），刻意墊高是為了讓訴訟當事人必須仰視法官，展現羅馬法律威嚴。"
+          },
+          {
+            id: "art-apollo",
+            name: "神殿中庭 拉弓的阿波羅青銅雕像",
+            itName: "Statua di Apollo saettante",
+            photoUrl: "./images/pompeii/apollo_temple.jpg",
+            extraPhotos: [
+              { url: "./images/pompeii/apollo_statue.jpg", shortLabel: "阿波羅像特寫", caption: "立於神殿列柱前的拉弓阿波羅青銅像（原件藏於拿坡里國立考古博物館 MANN，現場為原位一比一複製品）" }
+            ],
+            tip: "阿波羅神殿歷史可追溯至西元前 6 世紀，比羅馬統治龐貝還要早。庭院左側立著左手持弓的阿波羅青銅像，對面柱上則是他的雙胞胎妹妹月亮女神黛安娜半身像。\n\n庭院中央祭壇旁還有一根獨特的白色大理石柱，頂端原本裝著用來觀測太陽影子的日晷。"
+          }
         ]
       },
       forum: {
         key: "forum",
-        title: "龐貝大廣場、朱比特神殿 & 廣場糧倉",
-        it: "Foro, Tempio di Giove & Granai del Foro",
-        floor: "西區・政教中心",
+        shortMapLabel: "大廣場/神殿",
+        title: "龐貝大廣場、朱比特神殿與肉魚市場",
+        it: "Foro, Tempio di Giove & Macellum",
+        floor: "西區・政教中心（Regio VII）",
         photoUrl: "./images/pompeii/forum.jpg",
-        photoCaption: "從大廣場南端往北望向朱比特神殿與維蘇威火山，是龐貝最經典的明信片視角。",
-        warning: "大廣場西側的「廣場糧倉（Granai del Foro）」展架上就有數具火山罹難者石膏鑄像（包含一隻蜷曲的狗）與大量雙耳陶罐，記得走進去看看。",
+        photoCaption: "站在大廣場南端往北望：朱比特神殿殘柱正後方就是當年吞沒龐貝的維蘇威火山",
+        scene: "走出阿波羅神殿側門，眼前豁然開朗的長方形石板大廣場就是龐貝的心臟「大廣場（Foro）」。這裡禁止馬車駛入，四周環繞雙層白色柱廊：\n1. 站在廣場中軸線往北拍，朱比特神殿高台正後方剛好對準維蘇威火山，是全龐貝最經典的明信片構圖\n2. 廣場西側長廊「廣場糧倉」陳列大量出土陶罐與罹難者石膏鑄像；東側「肉魚市場」則有生鮮壁畫與圓形魚池遺跡",
+        signs: [
+          { it: "Foro", zh: "龐貝大廣場" },
+          { it: "Tempio di Giove", zh: "朱比特（木星）神殿" },
+          { it: "Granai del Foro", zh: "廣場糧倉（文物與石膏像）" },
+          { it: "Macellum", zh: "大廣場肉魚市場" }
+        ],
         warningType: "warn",
-        scene: "龐貝大廣場是整座城市的政治、宗教與經濟心臟，四周原本有兩層樓高的白色列柱廊，並禁止馬車進入。\n\n廣場東北角則是「肉魚市場（Macellum）」，牆上保存了海鮮靜物壁畫與玻璃櫃內的石膏像。",
+        warning: "廣場西側柱廊的「廣場糧倉（Granai del Foro）」鐵柵欄內整齊展示上百個雙耳酒罐、石桌與蜷曲的看門犬石膏像，經過時別只看廣場中央而漏掉左手邊！",
         artworks: [
-          { id: "art-granai", name: "廣場糧倉石膏鑄像與雙耳陶罐", desc: "現場真跡！展示古龐貝人的儲糧陶罐、大理石桌，以及姿態清晰的罹難者與看門犬石膏像。" }
+          {
+            id: "art-jupiter",
+            name: "廣場北端 朱比特神殿與維蘇威火山景觀",
+            itName: "Tempio di Giove (Capitolium)",
+            photoUrl: "./images/pompeii/jupiter_temple.jpg",
+            extraPhotos: [
+              { url: "./images/pompeii/forum.jpg", shortLabel: "廣場全景構圖", caption: "從大廣場中軸線遠眺朱比特神殿高台與背景雙峰輪廓的維蘇威火山" }
+            ],
+            tip: "供奉羅馬最高主神朱比特、天后朱諾與智慧女神密涅瓦的「卡比托利歐三神殿」。西元 62 年大地震時神殿已受損，17 年後還沒完全修好就遇上西元 79 年維蘇威火山大爆發。\n\n站在神殿台階前看著遠方平靜的火山口，最能直觀感受到當年火山灰雲直衝三萬公尺高空、瞬間籠罩全城的震撼距離。"
+          },
+          {
+            id: "art-macellum",
+            name: "廣場東北角 肉魚生鮮市場與神話壁畫",
+            itName: "Macellum di Pompei",
+            photoUrl: "./images/pompeii/macellum.jpg",
+            tip: "古龐貝人的中央生鮮市場！廣場中央那圈十二邊形石座當年是搭著圓錐木屋頂的「活魚清理池」，考古學家在排水溝裡發現了大量魚鱗。\n\n四周牆面保留了精緻的第四風格壁畫，描繪著拿坡里灣捕獲的魚蝦、家禽與神話故事，右側玻璃櫃內也展示了兩具罹難者石膏鑄像。"
+          }
         ]
       },
       poeta: {
         key: "poeta",
-        title: "廣場浴場 & 悲劇詩人之家《小心惡犬》",
+        shortMapLabel: "惡犬/廣場浴場",
+        title: "廣場浴場與悲劇詩人之家《小心惡犬》",
         it: "Terme del Foro & Casa del Poeta Tragico",
-        floor: "西北區 Regio VI",
-        photoUrl: "./images/pompeii/cave_canem.jpg",
-        photoCaption: "悲劇詩人之家玄關地面的黑白馬賽克《CAVE CANEM（小心惡犬）》。",
-        warning: "《小心惡犬》馬賽克就在門口玄關地上，有時門口會有欄杆圍起來，站在門外即可清楚看到與拍照。",
+        floor: "西北區（Regio VI・大廣場北側）",
+        photoUrl: "./images/pompeii/forum_baths.jpg",
+        photoCaption: "廣場浴場溫水室保存極完整的桶狀拱頂灰泥浮雕、人形壁龕柱與青銅取暖火盆",
+        scene: "從大廣場北側穿過凱旋門往北走，左手邊先抵達「廣場浴場（Terme del Foro）」，這裡後方也有免費洗手間與園區唯一的咖啡簡餐廳。看完浴場出來往斜對角走幾十公尺，就能在街邊鐵欄杆玄關看到全龐貝最受歡迎的看門狗馬賽克！",
+        signs: [
+          { it: "Terme del Foro", zh: "廣場公共浴場" },
+          { it: "Casa del Poeta Tragico", zh: "悲劇詩人之家" },
+          { it: "Caffetteria / WC", zh: "園區餐廳與洗手間" }
+        ],
         warningType: "warn",
-        scene: "離開大廣場往北走進第 6 區（Regio VI），會先經過保存極佳的「廣場浴場」，溫水室拱頂保留了精緻的白色灰泥浮雕。\n\n再往前幾步就是「悲劇詩人之家」，雖然住宅規模不大，卻擁有全龐貝最著名的看門犬馬賽克。",
+        warning: "悲劇詩人之家的《小心惡犬》馬賽克就在臨街大門玄關地板上（常有透明罩或欄杆保護），站在門口就能清楚拍到全景！",
         artworks: [
-          { id: "art-canem", name: "《CAVE CANEM 小心惡犬》馬賽克", desc: "現場真跡！兩千年前的幽默門牌，用黑白石子拼出齜牙咧嘴的看門犬。" }
+          {
+            id: "art-cave-canem",
+            name: "玄關地面《小心惡犬》黑白馬賽克",
+            itName: "Mosaico del Cave Canem",
+            photoUrl: "./images/pompeii/cave_canem.jpg",
+            tip: "現場真跡！兩千年前古羅馬屋主鋪在玄關迎賓地面的幽默警語，用黑白馬賽克磚拼出一隻繫著紅項圈、齜牙咧嘴準備撲上來的看門黑狗，腳下拼著拉丁文「CAVE CANEM」（意思就是 Beware of the Dog 小心惡犬）。\n\n這間宅邸面積不大卻裝飾極精良，因屋內曾出土一幅描繪戲劇演員排練的馬賽克（現藏拿坡里 MANN）而被命名為「悲劇詩人之家」。"
+          },
+          {
+            id: "art-forum-baths",
+            name: "溫水室 大力士托頂浮雕與青銅大火盆",
+            itName: "Tepidarium delle Terme del Foro",
+            photoUrl: "./images/pompeii/forum_baths.jpg",
+            tip: "現場真跡！廣場浴場雖然規模小於斯塔比亞浴場，但室內屋頂沒有坍塌，保存度堪稱全城第一。\n\n走進溫水室抬頭看：牆邊一整排赤陶「大力士阿特拉斯（Telamones）」高舉雙手撐起拱頂，拱頂上滿是精緻的白色灰泥神話浮雕；房間一端還擺著西元前 1 世紀由市政官捐贈的巨大青銅炭火盆與長凳。"
+          }
         ]
       },
       misteri: {
         key: "misteri",
-        title: "赫庫蘭尼姆門、墓道街 & 神秘別墅",
-        it: "Porta Ercolano, Via dei Sepolcri & Villa dei Misteri",
-        floor: "西北城外（郊區別墅）",
+        shortMapLabel: "神秘別墅(支線)",
+        title: "赫庫蘭尼姆門、墓道街與神秘別墅",
+        it: "Via dei Sepolcri & Villa dei Misteri",
+        floor: "西北城外支線（看完原路折返進城）",
         photoUrl: "./images/pompeii/misteri.jpg",
-        photoCaption: "神秘別墅第 5 廳三面環繞的《酒神戴奧尼索斯秘儀》紅色連續壁畫。",
-        warning: "需確認門票包含郊區別墅（Pompeii+）！從城牆外沿著「墓道街」走過去單程約 12–15 分鐘，建議趁早上涼爽或傍晚前往。",
+        photoCaption: "城外面海山坡上的神秘別墅外觀與寬闊露台柱廊，內藏龐貝最完整的紅色連環壁畫",
+        scene: "沿西北大道穿過「赫庫蘭尼姆城門（Porta Ercolano）」，走出城牆外就是兩旁排列古羅馬貴族陵墓的「墓道街（Via dei Sepolcri）」。順著石板路走到底（單程約 12 分鐘）即抵達「神秘別墅」：\n1. 進別墅後順著參觀動線走到「第 5 廳」，三面牆壁環繞著真人等高的鮮紅壁畫\n2. 參觀完別墅與釀酒壓榨機後，沿墓道街原路折返城內，左轉進入第 6 區逛牧神之家與維提之家",
+        signs: [
+          { it: "Porta Ercolano", zh: "赫庫蘭尼姆城門" },
+          { it: "Via dei Sepolcri", zh: "城外墓道街" },
+          { it: "Villa dei Misteri", zh: "神秘別墅" }
+        ],
         warningType: "danger",
-        scene: "穿過赫庫蘭尼姆門後，兩側是古羅馬貴族的家族墓碑大道「墓道街（Via dei Sepolcri）」。\n\n盡頭的「神秘別墅」是龐貝壁畫的最高傑作，第 5 廳三面牆壁完整保留了與真人等高的酒神秘教儀式壁畫，背景的「龐貝紅」歷經兩千年依然飽和。",
+        warning: "進神秘別墅需刷票檢查！請確認購買的是含郊區別墅的「Pompeii+」門票；若買的是不含別墅的基本票，走到門口會無法刷進閘門。",
         artworks: [
-          { id: "art-misteri", name: "《酒神戴奧尼索斯秘儀》連環壁畫", desc: "現場真跡！描繪年輕女性進入酒神秘教的儀式過程，是古羅馬繪畫史上的無價之寶。" }
+          {
+            id: "art-dionysiac-frieze",
+            name: "第5廳《酒神戴奧尼索斯秘儀》連環壁畫",
+            itName: "Affreschi della Sala del Grande Dipinto",
+            photoUrl: "./images/pompeii/misteri_fresco.jpg",
+            extraPhotos: [
+              { url: "./images/pompeii/misteri_detail.jpg", shortLabel: "酒神女祭司細節", caption: "壁畫右側旋轉起舞的酒神女信徒（Maenad）與持鞭有翼神祇細節，色彩歷經兩千年依然濃烈" }
+            ],
+            tip: "全龐貝必看第一名真跡！繪於西元前 1 世紀中葉，整間餐廳三面牆以耀眼的「龐貝紅（朱砂紅）」為底，一氣呵成畫出 29 位與真人等高的神話人物與凡人女子。\n\n畫面從左至右連環呈現一位年輕新娘接受「酒神戴奧尼索斯秘密宗教入會儀式」的過程：從朗讀祭文、獻祭、老酒神彈琴、驚恐試煉、受鞭洗禮到最後旋轉狂喜起舞，人物眼神與衣褶立體感令人屏息。"
+          },
+          {
+            id: "art-misteri-terrace",
+            name: "別墅外廊 郊區貴族海景柱廊與古釀酒坊",
+            itName: "Peristilio e Torculario",
+            photoUrl: "./images/pompeii/misteri.jpg",
+            tip: "古羅馬規定城牆內不得埋葬死者，但富豪卻愛在城牆外蓋不受都市法規限制的「郊區海景別墅（Villa Suburbana）」。\n\n西元 79 年前海岸線比現在更靠近別墅，站在西側大露台可直接俯瞰拿坡里灣；別墅內還重現了一具巨大的木製槓桿葡萄壓榨機，展現當年自產葡萄酒的莊園經濟。"
+          }
         ]
       },
       fauno: {
         key: "fauno",
-        title: "牧神之家《亞歷山大馬賽克》",
+        shortMapLabel: "牧神之家",
+        title: "牧神之家《跳舞牧神與亞歷山大馬賽克》",
         it: "Casa del Fauno",
-        floor: "西北區 Regio VI",
-        photoUrl: "./images/pompeii/faun_mosaic.jpg",
-        photoCaption: "中庭後方的《亞歷山大戰波斯王大流士》馬賽克（現場為高精複製品，真跡在拿坡里 MANN）。",
-        warning: "這座豪宅的兩大國寶（跳舞牧神青銅像與亞歷山大馬賽克）真跡都已移至拿坡里國立考古博物館，現場看到的是原位複製品。",
+        floor: "西北區（Regio VI・幸運街）",
+        photoUrl: "./images/pompeii/faun_house.jpg",
+        photoCaption: "牧神之家氣派的前庭雨水池（Impluvium），中央立著著名的跳舞牧神青銅像",
+        scene: "折返回城內沿著幸運街（Via della Fortuna）往東走，左手邊佔據整整一個街區、面積近三千平方公尺的超級豪宅就是「牧神之家」。大門地上鑲著彩色拉丁文「HAVE（歡迎光臨）」：\n1. 第一進中庭（Atrium）中央淺水池內立著小巧生動的《跳舞的牧神》\n2. 穿過第一列柱花園走到後方敞廳（Exedra），低頭看地上巨幅《亞歷山大戰大流士馬賽克》",
+        signs: [
+          { it: "Casa del Fauno", zh: "牧神之家" },
+          { it: "Via della Fortuna", zh: "幸運街" },
+          { it: "HAVE", zh: "地上拉丁文「歡迎」" }
+        ],
         warningType: "warn",
-        scene: "佔地將近三千平方公尺的超級豪宅，橫跨一整個街區！\n\n前庭水池中央立著「跳舞的牧神」小銅像，往裡走過柱廊後，地面鋪著宏偉的《亞歷山大馬賽克》，能親身感受當年貴族接待賓客的氣派。",
+        warning: "《跳舞牧神》與《亞歷山大馬賽克》兩件國寶真跡現藏於拿坡里國立考古博物館（MANN），現場展示的是依原工法鑲嵌的原位複製品，能體驗當年在豪宅自然採光下的真實空間尺度！",
         artworks: [
-          { id: "art-alexander", name: "《亞歷山大馬賽克》（現場複製品）", desc: "原件由數百萬塊極細彩色石子拼成，描繪亞歷山大大帝與波斯王大流士的伊蘇斯戰役。" }
+          {
+            id: "art-dancing-faun",
+            name: "前庭水池《跳舞的牧神》青銅雕像",
+            itName: "Statuetta del Fauno Danzante",
+            photoUrl: "./images/pompeii/dancing_faun.jpg",
+            extraPhotos: [
+              { url: "./images/pompeii/faun_house.jpg", shortLabel: "前庭與火山遠景", caption: "牧神之家開闊的前庭雨水收集池，古羅馬屋頂向內傾斜讓雨水匯入池中並映照雕像倒影" }
+            ],
+            tip: "1830 年在此出土後立刻轟動歐洲，整座豪宅也因此得名。頭長小角、帶山羊尾巴的森林牧神（Faun）雙臂高舉、彈指扭腰仰天微笑，充滿酒神慶典的輕盈律動感。\n\n仔細看前庭大門外的地板，還用彩色大理石拼出「HAVE」四個字母，就是古羅馬人向訪客打招呼的「歡迎！祝你平安」。"
+          },
+          {
+            id: "art-alexander-mosaic",
+            name: "中庭敞廳《亞歷山大戰大流士馬賽克》",
+            itName: "Mosaico di Alessandro (Battaglia di Isso)",
+            photoUrl: "./images/pompeii/faun_mosaic.jpg",
+            tip: "古代世界最偉大的馬賽克傑作！寬近 6 公尺，由約 150 萬塊僅幾公釐大的天然彩色石子拼成（未用任何人工染色顏料）。\n\n畫面左側未戴頭盔、眼神銳利騎馬衝鋒的是馬其頓王「亞歷山大大帝」；右側站在高聳戰車上、驚慌伸手卻眼見車夫掉頭逃跑的則是波斯帝國國王「大流士三世」，人馬混戰的戲劇張力宛如電影定格。"
+          }
         ]
       },
       vettii: {
         key: "vettii",
-        title: "維提之家（龐貝壁畫天花板）",
+        shortMapLabel: "維提之家",
+        title: "維提之家（龐貝豪宅壁畫巔峰）",
         it: "Casa dei Vettii",
-        floor: "西北區 Regio VI",
-        photoUrl: "./images/pompeii/vettii.jpg",
-        photoCaption: "維提之家內部極為華麗的紅色底《丘比特與賽姬》等神話壁畫。",
-        warning: "維提之家剛整修重新開放不久，非常熱門且內部有動線管制，如果看到排隊人潮不多，建議立刻先排進去！",
+        floor: "西北區（Regio VI・水星街東巷）",
+        photoUrl: "./images/pompeii/vettii_garden.jpg",
+        photoCaption: "歷經二十年修復重新開放的維提之家中庭列柱花園，完整還原古羅馬噴泉雕像與植栽",
+        scene: "從牧神之家後巷往東北轉入小街約 2 分鐘，就能抵達龐貝壁畫密度最高、色彩最華麗的「維提之家」。這對屋主兄弟原本是奴隸，獲釋成為自由民後靠葡萄酒貿易致富，把整間屋子畫滿了炫耀財富與品味的神話壁畫！",
+        signs: [
+          { it: "Casa dei Vettii", zh: "維提之家" },
+          { it: "Vicolo dei Vettii", zh: "維提巷" }
+        ],
         warningType: "danger",
-        scene: "由兩位靠經商致富的獲釋奴隸兄弟擁有，是龐貝牆面壁畫保存最完好的豪宅之一。\n\n一進門就能看到象徵財富與繁榮的「普里阿普斯秤重」壁畫，中庭列柱花園與紅色客廳的小丘比特壁畫更是美得令人屏息。",
+        warning: "維提之家室內走道較窄，現場常採「分批放行」人數管制；看到排隊隊伍不長時請務必優先進去，裡面每一間房都是現場真跡壁畫！",
         artworks: [
-          { id: "art-priapus", name: "《普里阿普斯秤重》壁畫", desc: "現場真跡！位於玄關門側，古羅馬人以此祈求家宅財源滾滾、生生不息。" },
-          { id: "art-cupids", name: "《丘比特與賽姬》紅色客廳壁畫", desc: "現場真跡！描繪小丘比特們釀酒、製油、鍛造金飾的可愛日常工作場景。" }
+          {
+            id: "art-priapus",
+            name: "大門玄關《生育與財富之神普里阿普斯秤重》",
+            itName: "Affresco di Priapo che si pesa",
+            photoUrl: "./images/pompeii/vettii_priapus.jpg",
+            tip: "現場真跡！一踏進玄關右手邊門框就能看到這幅令現代遊客臉紅心跳的名畫：頭戴小帽的豐饒之神普里阿普斯（Priapus）手拿天平，一端放著沉甸甸的錢袋、另一端秤著自己誇張的陽具，腳邊還擺著滿滿一籃蔬果。\n\n在古羅馬文化中這並非情色，而是最直接的「招財避邪符」——既向訪客炫耀維提兄弟富可敵國，也用來抵禦嫉妒者的邪眼（Evil Eye）。"
+          },
+          {
+            id: "art-vettii-cupids",
+            name: "紅色客廳《小丘比特百工圖》與神話壁畫",
+            itName: "Salone degli Amorini (Oecus dei Vettii)",
+            photoUrl: "./images/pompeii/vettii.jpg",
+            extraPhotos: [
+              { url: "./images/pompeii/vettii_garden.jpg", shortLabel: "列柱噴泉花園", caption: "客廳正對著陽光灑落的列柱花園（Peristilio），古時鉛管連通各尊大理石雕像噴出清泉" }
+            ],
+            tip: "現場真跡！穿過中庭走進花園北側的大宴會廳（Oecus），大片龐貝紅牆面下方有一整條黑底金框的精緻橫帶，畫滿了長翅膀的小丘比特（Amorini）與賽姬正在模仿大人工作：賣花環、提煉香水、駕山羊戰車賽跑、鍛造金器與釀造葡萄酒。\n\n四周其他廳室還有《幼年海克力士掐死雙蛇》、《伊克西翁受縛火輪》等戲劇感十足的第四風格巔峰巨作。"
+          }
         ]
       },
       lupanare: {
         key: "lupanare",
+        shortMapLabel: "龐貝妓院",
         title: "龐貝妓院",
         it: "Lupanare",
-        floor: "中區・Regio VII",
-        photoUrl: "./images/pompeii/baths.jpg",
-        photoCaption: "位於中區繁華街巷內的龐貝市井建築區。",
-        warning: "妓院巷弄與內部走廊都非常狹窄，旺季常需單向排隊通過，拍照時請留意腳步與隨身包包。",
+        floor: "中區・市井巷弄（Regio VII）",
+        photoUrl: "./images/pompeii/lupanare.jpg",
+        photoCaption: "位於兩條小巷交會轉角處的兩層樓龐貝妓院（二樓外推陽台下即為獨立出入口）",
+        scene: "從西北豪宅區往南走進城中心蜿蜒的石板巷弄，人潮聚集最多的轉角小樓就是「龐貝妓院（Lupanare）」。在拉丁文中 Lupa 是母狼、也是對流鶯的俗稱，這是龐貝唯一一棟從建築格局就專門設計為妓院的兩層樓場所。",
+        signs: [
+          { it: "Lupanare", zh: "龐貝古妓院" },
+          { it: "Vicolo del Lupanare", zh: "妓院小巷" }
+        ],
         warningType: "warn",
-        scene: "龐貝唯一明確為專業用途建造的兩層樓妓院（Lupanare 意為「母狼的巢穴」）。\n\n一樓走廊兩側是石造單人床小隔間，門楣上方繪有一系列描繪不同體位的春宮壁畫，牆上還留有兩千年前客人刻的評語塗鴉。",
+        warning: "一樓內部僅容一人側身單向通過（一門進、另一門出），旺季常跟導覽團擠在一起；入內抬頭看完門楣壁畫與石床即可順流走出，留意隨身斜背包。",
         artworks: [
-          { id: "art-lupanare", name: "妓院門楣情色壁畫", desc: "現場真跡！當年既作為裝飾，也方便不懂拉丁文的異鄉水手直接「看圖點單」。" }
+          {
+            id: "art-lupanare-fresco",
+            name: "一樓走廊 五間石床小室與門楣春宮壁畫",
+            itName: "Celle e affreschi erotici del Lupanare",
+            photoUrl: "./images/pompeii/lupanare.jpg",
+            tip: "現場真跡！一樓幽暗走廊兩側共有五間極窄小的隔間，每間裡面只有一張磚石砌成的短床與石枕（當年上面會鋪草墊）。\n\n抬頭看每間房門楣上方的牆面，各畫著一幅不同體位的男女歡愛壁畫——學者認為這除了營造氣氛外，也是給來自地中海各國、不通拉丁文的水手與商旅「看圖點餐」的服務價目表；小房牆壁灰泥上至今還留著超過 120 條當年客人與女子刻下的名字與露骨留言。"
+          }
         ]
       },
       baths: {
         key: "baths",
+        shortMapLabel: "斯塔比亞浴場",
         title: "斯塔比亞浴場",
         it: "Terme Stabiane",
-        floor: "中區・斯塔比亞街口",
+        floor: "中區・十字路口核心（Regio VII）",
         photoUrl: "./images/pompeii/baths.jpg",
-        photoCaption: "斯塔比亞浴場的寬闊運動中庭與男／女分區浴池建築。",
-        warning: "浴場出口旁的街道轉角設有免費飲水機（Fontanella），走到中段可以在這裡補水休息。",
+        photoCaption: "斯塔比亞浴場寬敞的露天運動列柱中庭（Palaestra），三面環繞多立克石柱廊",
+        scene: "走出妓院小巷幾步路就接上兩大幹道交會處的「斯塔比亞浴場」。這是龐貝歷史最悠久、面積也最大的公共社交浴場！古羅馬人每天下午收工後都會來此先運動流汗、刮除橄欖油，再依序泡溫水、熱水蒸汽浴與冷水池。",
+        signs: [
+          { it: "Terme Stabiane", zh: "斯塔比亞公共浴場" },
+          { it: "Via Stabiana", zh: "斯塔比亞南北大道" },
+          { it: "Fontanella", zh: "路口免費飲水機" }
+        ],
         warningType: "warn",
-        scene: "龐貝最古老且規模最大的公共浴場！中央是寬闊的露天運動中庭，兩側分為男性與女性專用浴區。\n\n內部可見完整的更衣室置物壁龕、冷水池與地面下架空的「地暖系統」，還有一處展間保存了幾具石膏鑄像。",
+        warning: "浴場大門出來在豐饒大道與斯塔比亞街轉角就有一座免費飲水機（Fontanella），走累了記得在此裝滿冰涼飲用水！",
         artworks: [
-          { id: "art-baths", name: "更衣室壁龕與地暖夾層", desc: "現場真跡！能親眼看到古羅馬人如何利用磚柱架高地板，讓熱氣在腳下流通取暖。" }
+          {
+            id: "art-stabian-hypocaust",
+            name: "男女浴區 拱頂灰泥浮雕、置物壁龕與地暖夾層",
+            itName: "Apodyterium, Calidarium e Ipocausto",
+            photoUrl: "./images/pompeii/baths.jpg",
+            tip: "現場真跡！走進中庭右側的男浴區與女浴區，更衣室（Apodyterium）牆上一格一格的方形凹槽就是兩千年前的「開放式寄物櫃」，拱頂保留著精美的彩色與白色灰泥浮雕。\n\n低頭看熱水室（Calidarium）破損處露出的地面下方：一排排矮紅磚柱把地板架空，牆壁裡還埋著空心陶磚煙道——這就是古羅馬人引以為傲的「懸空地暖系統（Hypocaust）」，讓奴隸在鍋爐房燒柴的熱氣同時溫暖地板與整面牆壁！"
+          }
         ]
       },
       thermopolium: {
         key: "thermopolium",
-        title: "熱食外帶店 & 古代麵包店",
-        it: "Termopolio & Panificio",
-        floor: "中區・豐饒大道",
-        photoUrl: "./images/pompeii/thermopolium.jpg",
-        photoCaption: "龐貝街角常見的古羅馬速食店（Termopolio），L 型大理石櫃檯內嵌著保溫陶甕。",
-        warning: "走在豐饒大道上，記得低頭看路面的「過街跳石」——那是古人為了在雨天避免踩到街上積水與馬糞而設的斑馬線！",
+        shortMapLabel: "熱食與麵包店",
+        title: "豐饒大道、古羅馬熱食店與古代麵包店",
+        it: "Via dell'Abbondanza, Termopolio & Panificio",
+        floor: "中東區・商業主幹道（Regio I / VII / IX）",
+        photoUrl: "./images/pompeii/abbondanza.jpg",
+        photoCaption: "龐貝最熱鬧的東西向商業主街「豐饒大道」，路面可見高起的斑馬線跳石與深深車轍",
+        scene: "踏上龐貝最寬闊熱鬧的商業主街「豐饒大道（Via dell'Abbondanza）」，兩旁全是昔日的商店、酒館、染布坊與競選標語塗鴉。沿途最不能錯過兩大民生遺址：街邊嵌著大陶甕的「熱食外帶店（Termopolio）」以及擺滿火山岩大石臼的「古代麵包店（Panificio）」！",
+        signs: [
+          { it: "Via dell'Abbondanza", zh: "豐饒大道（東西主街）" },
+          { it: "Termopolio", zh: "熱食熟食外帶店" },
+          { it: "Panificio / Pistrinum", zh: "古代磨坊麵包店" }
+        ],
         warningType: "warn",
-        scene: "古龐貝一般平民家裡沒有廚房，三餐多半在街角的「熱食外帶店（Termopolio）」解決，櫃檯大陶甕裡保溫著燉菜與熱湯。\n\n附近的古代麵包店則留有火山岩磨穀機（靠驢子推磨）與大型磚造烤爐。",
+        warning: "踩過馬路中央的「過街跳石」時請小心步伐，石塊間距是為古羅馬馬車輪距設計的，表面被磨得很光滑！",
         artworks: [
-          { id: "art-thermo", name: "嵌入式陶甕彩繪櫃檯", desc: "現場真跡！部分熱食店櫃檯正面還繪有色彩鮮豔的鴨子與公雞招牌畫。" }
+          {
+            id: "art-thermopolium",
+            name: "街角速食攤 嵌入式保溫陶甕大理石櫃檯",
+            itName: "Termopolio di Vetuzio Placido",
+            photoUrl: "./images/pompeii/thermopolium.jpg",
+            tip: "現場真跡！龐貝城內挖出超過 80 家「熱食店（Termopolio）」，因為一般平民公寓沒有廚房且怕失火，午餐多半直接在街邊買熱食外帶。豐饒大道南側這間「普拉奇多熱食店（I, 8, 8）」保存最完整：L 型大理石拼花櫃檯裡深嵌著大陶缸（Dolia），用來盛裝扁豆燉肉、乾果與香料葡萄酒。\n\n櫃檯後方牆上的神龕壁畫完好無缺，畫著家神（Lares）、商業之神墨丘利與酒神，考古學家當年甚至在陶甕裡發現了一整袋來不及帶走的銅幣營業額！"
+          },
+          {
+            id: "art-bakery",
+            name: "磨坊後院 火山岩沙漏型磨穀機與磚造烤爐",
+            itName: "Panificio con macine e forno",
+            photoUrl: "./images/pompeii/bakery.jpg",
+            tip: "現場真跡！龐貝共有三十多家一條龍作業的「磨坊兼麵包店」。庭院裡那四座像沙漏一樣的深灰色巨石就是磨麵粉機：底下是固定圓錐石座，上面套著空心雙錐巨石，中間方孔插上橫木由蒙眼驢子繞圈推磨，麥粒從上方倒入、麵粉就從縫隙掉下來。\n\n後方巨大的圓頂紅磚爐跟現代拿坡里披薩窯幾乎一模一樣！西元 79 年火山爆發那天，城內莫德斯托麵包店的烤爐門還鎖著，兩千年後打開竟挖出 81 個完全碳化卻形狀清晰的八切痕圓麵包（現藏拿坡里 MANN）。"
+          },
+          {
+            id: "art-stepping-stones",
+            name: "豐饒大道 古羅馬「過街跳石」與馬車輪痕",
+            itName: "Pietre di attraversamento pedonale",
+            photoUrl: "./images/pompeii/abbondanza.jpg",
+            tip: "現場真跡！低頭看豐饒大道的路面，兩側人行道刻意墊高約 30 公分，馬路中央則橫放著三、四塊橢圓形高凸大石頭——因為古羅馬城市尚未普及地下雨水溝，街道同時也是排水道與馬匹排泄處，下雨天路面積水時，行人就踩著這些「過街跳石」乾爽過馬路。\n\n更神奇的是跳石之間的縫隙寬度全部統一標準化，剛好讓雙輪馬車的鐵包木輪精準穿過，硬生生在堅硬玄武岩路面上磨出兩道深達十幾公分的車轍溝！"
+          }
         ]
       },
       theatre: {
         key: "theatre",
-        title: "大劇院・小劇院・角鬥士營房",
-        it: "Teatro Grande, Odeion & Quadriportico",
-        floor: "南區・劇院區",
-        photoUrl: "./images/pompeii/basilica.jpg",
-        photoCaption: "南區開闊的古羅馬公共表演與訓練建築群。",
-        warning: "埃塞德拉入口（Piazza Esedra）就在角鬥士營房正旁邊；這裡有大片草地與柱廊，是很好的休息區。",
+        shortMapLabel: "雙劇院與營房",
+        title: "大劇院、小劇院與角鬥士營房",
+        it: "Teatro Grande, Odeion & Quadriportico dei Teatri",
+        floor: "南區・演藝文化區（Regio VIII）",
+        photoUrl: "./images/pompeii/teatro_grande.jpg",
+        photoCaption: "依天然山坡地形鑿建的龐貝大劇院白色大理石與石階半圓看台，可容納五千名觀眾",
+        scene: "從斯塔比亞街往南轉入劇院區，這裡利用南側山坡的高低落差興建了龐貝的演藝中心：西側是露天半圓形的「大劇院（Teatro Grande）」，東側緊鄰小巧精緻的室內音樂廳「小劇院（Odeion）」，舞台後方山腳下則是開闊的四柱大迴廊「角鬥士營房」！",
+        signs: [
+          { it: "Teatro Grande", zh: "大劇院（五千人露天劇場）" },
+          { it: "Teatro Piccolo / Odeion", zh: "小劇院（有頂音樂詩歌廳）" },
+          { it: "Quadriportico dei Teatri", zh: "角鬥士營房四柱廊" },
+          { it: "Uscita Piazza Esedra", zh: "埃塞德拉西南出口" }
+        ],
         warningType: "warn",
-        scene: "依山坡而建的「大劇院」可容納約五千名觀眾；旁邊的「小劇院（Odeion）」當年有木屋頂，音響效果極佳。\n\n劇院後方的大片四柱廊（Quadriportico）最初給觀眾躲雨用，後來改建為角鬥士宿舍與訓練場。",
+        warning: "大劇院上下石階較陡無扶手，登頂俯拍全景時請踩穩；旁邊的埃塞德拉出口（Piazza Esedra）是單向出口閘門，還沒逛完千萬別刷出去！",
         artworks: [
-          { id: "art-theatre", name: "大劇院半圓形石階看台", desc: "走上最上層看台，可以俯瞰整座劇院與角鬥士營房柱廊。" }
+          {
+            id: "art-teatro-grande",
+            name: "山坡看台 五千人希臘式大劇院與貴賓大理石席",
+            itName: "Cavea del Teatro Grande",
+            photoUrl: "./images/pompeii/teatro_grande.jpg",
+            tip: "建於西元前 2 世紀希臘化時期，後來在奧古斯都皇帝時代擴建翻修。看台嚴格按照古羅馬社會階級分三層：最底下貼近半圓樂池的白色大理石寬大座位專屬於元老與市政貴族（Ima Cavea），中層給一般自由公民，最頂層則給平民與婦女。\n\n仔細看劇院最上層邊緣還留有一圈帶洞的石托架，當年盛夏演出希臘悲劇或默劇時，水手出身的工兵會在那裡插上高木桿、拉起巨幅亞麻遮陽天幕（Velarium）替全場觀眾擋太陽！"
+          },
+          {
+            id: "art-quadriportico",
+            name: "劇院後方 角鬥士訓練營房與74根多立克四柱廊",
+            itName: "Caserma dei Gladiatori (Quadriportico)",
+            photoUrl: "./images/pompeii/quadriportico.jpg",
+            tip: "由 74 根凝灰岩多立克石柱圍成的巨型長方形綠草中庭。原本是讓劇院觀眾在中場休息散步或躲雨的迴廊，西元 62 年大地震後被改建為「角鬥士集中訓練營房」。\n\n考古學家在四周兩層樓小房間裡挖出了全羅馬世界最華麗的一批青銅浮雕角鬥士頭盔、護脛與盾牌（現為拿坡里 MANN 鎮館之寶），同時也在一間房內發現了 18 具罹難者遺骸——其中竟包含一位佩戴滿身珠寶首飾的貴婦，推測是火山爆發時來營房私會明星角鬥士卻雙雙受困於此。"
+          }
         ]
       },
       casts: {
         key: "casts",
-        title: "逃亡者花園《13 具石膏鑄像》",
+        shortMapLabel: "逃亡者花園",
+        title: "逃亡者花園《13 具石膏鑄像群》",
         it: "Orto dei Fuggiaschi",
-        floor: "東區・Regio I",
+        floor: "東區・葡萄園遺址（Regio I, 21）",
         photoUrl: "./images/pompeii/casts.jpg",
-        photoCaption: "逃亡者花園內保存的 13 具火山罹難者石膏鑄像。",
-        warning: "這裡位置較偏東南，若從海門一路走過來很容易漏掉；若從圓形劇場入口進來，第 2 站就會走到！",
+        photoCaption: "逃亡者花園玻璃保護展廊內，凝結在西元 79 年生命最後一刻的 13 具罹難者石膏鑄像",
+        scene: "沿豐饒大道往東再向南轉入東區開闊的菜園與葡萄園街區（距離大運動場西牆僅百餘公尺），眼前這片寧靜農園盡頭的長型玻璃展棚，就是全龐貝最令人鼻酸震撼的「逃亡者花園（Orto dei Fuggiaschi）」。",
+        signs: [
+          { it: "Orto dei Fuggiaschi", zh: "逃亡者花園（13具石膏像）" },
+          { it: "Via di Nocera", zh: "諾切拉街" }
+        ],
         warningType: "danger",
-        scene: "全龐貝最令人動容的現場！西元 79 年火山爆發末期，13 名男女與孩童試圖穿越這片葡萄園逃往城外，卻在距離城門不遠處被火山碎屑流掩埋。\n\n考古學家菲奧雷利發明了「石膏灌注法」，將石膏灌入火山灰空洞中，還原了他們生命最後一刻的姿勢。",
+        warning: "從海門一路走過來的遊客常因體力消耗而跳過東區，但這裡是全城一處能一次看到 13 具完整家庭群像的原址現場，強烈建議一定要走到！",
         artworks: [
-          { id: "art-casts", name: "13 具逃亡者石膏鑄像群", desc: "現場真跡！能清楚看見大人試圖保護孩童與掩面的最後姿態，非常震撼。" }
+          {
+            id: "art-fugitives-casts",
+            name: "展廊原址《13 具火山碎屑流逃亡者石膏鑄像》",
+            itName: "Calchi delle tredici vittime",
+            photoUrl: "./images/pompeii/casts.jpg",
+            tip: "現場真跡！西元 79 年大爆發第一階段落下數公尺厚的浮石雨時，這 13 名男女與幼童躲在屋內倖存下來；隔天清晨他們踩在厚厚火山灰層上，試圖翻越這片葡萄園奔向南側城門逃生，卻在距離城牆僅幾步之遙時，遇上高達攝氏三百度的致命火山碎屑熱浪瞬間倒下。\n\n遺體腐化後在硬化火山灰裡留下精準人形空殼，1961 年考古隊運用菲奧雷利發明的「石膏灌注技術」將液態石膏注入空洞，重現了父親撐起上半身回望、母親緊抱幼兒、同伴以衣掩鼻的最後瞬間。"
+          }
         ]
       },
       amphitheatre: {
         key: "amphitheatre",
-        title: "龐貝圓形劇場 & 大運動場",
-        it: "Anfiteatro & Palestra Grande",
-        floor: "東南區・圓形劇場入口旁",
+        shortMapLabel: "圓形劇場",
+        title: "龐貝圓形劇場、大運動場與東側出入口",
+        it: "Anfiteatro, Palestra Grande & Piazza Anfiteatro",
+        floor: "東南區・競技與東門終點（Regio II）",
         photoUrl: "./images/pompeii/amphitheatre.jpg",
-        photoCaption: "建於西元前 70 年的龐貝圓形劇場，比羅馬競技場還早了約 150 年。",
-        warning: "這裡緊鄰「圓形劇場入口（Piazza Anfiteatro）」與國鐵 Trenitalia Pompei 站；旁邊的大運動場有免費洗手間與飲水機。",
+        photoCaption: "建於西元前 70 年的龐貝圓形劇場橢圓競技沙地，周圍被三層石造看台與綠意城牆環繞",
+        scene: "來到龐貝古城最東南角的壓軸巨作！左手邊先經過百米長的「大運動場（Palestra Grande）」，對面橢圓形的宏偉石造建築就是比羅馬競技場還早了整整 150 年的「龐貝圓形劇場」：\n1. 順著圓拱石道直接走進中央角鬥士沙地（Arena），三百六十度仰望兩萬人看台\n2. 也可從外牆獨特的雙翼外部石階爬上看台頂端遠眺維蘇威火山；旁邊即為東南側「圓形劇場出入口」",
+        signs: [
+          { it: "Anfiteatro", zh: "龐貝圓形劇場" },
+          { it: "Palestra Grande", zh: "青年大運動場（旁有廁所）" },
+          { it: "Uscita Piazza Anfiteatro", zh: "圓形劇場廣場出口（往國鐵站）" }
+        ],
         warningType: "warn",
-        scene: "世界上現存最古老的石造羅馬圓形劇場，可容納兩萬名觀眾觀看角鬥士搏鬥。\n\n你可以直接走進中央競技場沙地，或爬上雙邊看台俯瞰全景。1971 年搖滾樂團 Pink Floyd 曾在此舉辦經典的無觀眾現場演唱會電影。",
+        warning: "若你要搭國鐵 Trenitalia 回拿坡里或前往薩萊諾，直接從旁邊「圓形劇場出口」離場步行 8 分鐘即達 Pompei 國鐵站；若要搭私鐵 Circumvesuviana 或在海門有寄物，請沿豐饒大道走回海門！",
         artworks: [
-          { id: "art-arena", name: "圓形劇場中央沙地與外牆雙階梯", desc: "現存最古老羅馬圓形劇場，外牆獨特的雙向外部階梯讓兩萬人能快速散場。" }
+          {
+            id: "art-amphitheatre",
+            name: "競技場 現存最古老羅馬石造圓形劇場與外部雙階梯",
+            itName: "Anfiteatro Romano di Pompei",
+            photoUrl: "./images/pompeii/amphitheatre.jpg",
+            tip: "落成於西元前 70 年！當時羅馬首都的角鬥比賽還在臨時搭建的木頭看台舉行，富裕的龐貝就已蓋出全世界第一座永久性石造圓形劇場，可容納兩萬名觀眾（幾乎是全龐貝加上鄰鎮的人口）。\n\n西元 59 年龐貝球迷與鄰鎮諾切拉球迷曾在看台上爆發嚴重流血械鬥，震怒的尼祿皇帝下令禁賽十年！到了現代，英國傳奇搖滾樂團 Pink Floyd 更於 1971 年在此空無一人的古競技場中央錄製了永載史冊的《Live at Pompeii》演唱會電影。"
+          },
+          {
+            id: "art-palestra",
+            name: "競技場西側 大運動場百米列柱長廊與中央泳池",
+            itName: "Portico della Palestra Grande",
+            photoUrl: "./images/pompeii/palestra.jpg",
+            tip: "奧古斯都皇帝時期興建的國立青年體育場，三面環繞著超過一百公尺長的優美離子柱式長廊，廣場中央還挖有一座深淺漸變的露天大型游泳池，四周按照兩千年前的樹根碳化痕跡重新種回了整排高大梧桐樹。\n\n長廊展間經常陳列龐貝最新出土的壁畫與日常飲食特展，而且旁邊就有乾淨寬敞的洗手間與免費飲水機，是進場或離場前最棒的整理休息站。"
+          }
         ]
       }
     };
 
+    /* ============================================================
+       2. Two Entrance Route Configurations (Stop 01 .. Stop 12)
+       ============================================================ */
     const ROUTES_CONFIG = {
       marina: {
-        label: "海門入口版（西 ➔ 東）",
-        order: ["basilica", "forum", "poeta", "misteri", "fauno", "vettii", "lupanare", "baths", "thermopolium", "theatre", "casts", "amphitheatre"]
+        name: "海門入口路線（西 ➔ 東）",
+        order: [
+          "basilica",      // 01
+          "forum",         // 02
+          "poeta",         // 03
+          "misteri",       // 04 (城外支線折返)
+          "fauno",         // 05
+          "vettii",        // 06
+          "lupanare",      // 07
+          "baths",         // 08
+          "thermopolium",  // 09
+          "theatre",       // 10
+          "casts",         // 11
+          "amphitheatre"   // 12
+        ]
       },
       anfiteatro: {
-        label: "圓形劇場入口版（東 ➔ 西）",
-        order: ["amphitheatre", "casts", "thermopolium", "baths", "theatre", "lupanare", "vettii", "fauno", "poeta", "forum", "basilica", "misteri"]
+        name: "圓形劇場入口路線（東 ➔ 西）",
+        order: [
+          "amphitheatre",  // 01
+          "casts",         // 02
+          "thermopolium",  // 03
+          "baths",         // 04
+          "theatre",       // 05
+          "lupanare",      // 06
+          "vettii",        // 07
+          "fauno",         // 08
+          "poeta",         // 09
+          "forum",         // 10
+          "basilica",      // 11
+          "misteri"        // 12 (西北城外壓軸或出城前支線)
+        ]
       }
     };
 
+    let STOPS_DATA = [];
+
+    function rebuildStopsData(routeKey) {
+      const cfg = ROUTES_CONFIG[routeKey] || ROUTES_CONFIG.marina;
+      STOPS_DATA = cfg.order.map((spotKey, idx) => {
+        const base = SPOT_CATALOG[spotKey];
+        const id = idx + 1;
+        const num = String(id).padStart(2, "0");
+        return {
+          ...base,
+          id,
+          num,
+          routes: ["marina", "anfiteatro"]
+        };
+      });
+    }
+    rebuildStopsData("marina");
+
+    /* ============================================================
+       3. Schematic Route SVG Renderer (Exact VaticanMuseums.html Style!)
+       ============================================================ */
+    function renderRouteMapSvg() {
+      const wrap = document.getElementById("svg-map-wrap");
+      if (!wrap) return;
+
+      const nodeHtml = (id, cx, cy, color, labelColor, bgPillFill) => {
+        const s = STOPS_DATA[id - 1];
+        const label = s ? s.shortMapLabel : "";
+        const isBig = id === 1 || id === 12;
+        return `
+          <g class="map-node" data-stop="${id}" onclick="selectStop(${id})">
+            <circle class="node-dot" cx="${cx}" cy="${cy}" r="${isBig ? 17 : 16}" fill="${color}" stroke="${isBig ? "#f6d58b" : "#fffdf9"}" stroke-width="${isBig ? 3 : 2.5}"/>
+            <text class="node-num-txt" x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">${s.num}</text>
+            ${bgPillFill ? `<rect x="${cx - 38}" y="${cy + 18}" width="76" height="15" rx="4" fill="${bgPillFill}"/>` : ""}
+            <text x="${cx}" y="${cy + 29}" text-anchor="middle" fill="${labelColor || "#241d18"}" font-size="10.2" font-weight="800">${label}</text>
+          </g>
+        `;
+      };
+
+      if (state.route === "marina") {
+        // Version A: Porta Marina (01) -> Amphitheatre (12)
+        wrap.innerHTML = `
+          <svg viewBox="0 0 360 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="龐貝海門入口12站動線示意圖">
+            <defs>
+              <marker id="arr-main" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c1c26"/>
+              </marker>
+            </defs>
+
+            <!-- Zone 1: West & NW -->
+            <rect x="8" y="8" width="344" height="168" rx="12" fill="#efe6d6" stroke="#d5c2a3" stroke-width="1.5"/>
+            <text x="18" y="27" fill="#7c1c26" font-size="11.5" font-weight="900">西區與西北豪宅區（海門進・Regio VI–VIII）</text>
+
+            <!-- Zone 2: Central & South -->
+            <rect x="8" y="186" width="344" height="172" rx="12" fill="#e8f0f8" stroke="#b8cde0" stroke-width="1.5"/>
+            <text x="18" y="205" fill="#234c78" font-size="11.5" font-weight="900">中南市井與劇院區（豐饒大道・Regio VII–IX）</text>
+
+            <!-- Zone 3: East -->
+            <rect x="8" y="368" width="344" height="120" rx="12" fill="#f7e8e8" stroke="#dfb7b7" stroke-width="1.5"/>
+            <text x="18" y="387" fill="#7c1c26" font-size="11.5" font-weight="900">東區石膏像與圓形劇場出口（Regio I–II）</text>
+
+            <!-- Route Arrows -->
+            <path d="M 94 62 L 156 62" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 194 62 L 256 62" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <!-- 03 <-> 04 Villa dei Misteri suburban branch -->
+            <path d="M 276 80 L 276 114" stroke="#c28e2e" stroke-width="2.8" stroke-dasharray="5 4" fill="none"/>
+            <text x="315" y="102" text-anchor="middle" fill="#7a4d08" font-size="9" font-weight="800">城外支線</text>
+            <path d="M 258 132 L 196 132" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 158 132 L 96 132" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <!-- Down to Zone 2 -->
+            <path d="M 76 150 L 76 220" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 94 238 L 156 238" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 194 238 L 256 238" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 276 256 L 276 296" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <!-- Down to Zone 3 -->
+            <path d="M 276 332 L 276 398 L 252 436" stroke="#7c1c26" stroke-width="3.2" fill="none" stroke-linejoin="round" marker-end="url(#arr-main)"/>
+            <path d="M 214 436 L 138 436" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+
+            ${nodeHtml(1, 76, 62, "#7c1c26", "#241d18", "#efe6d6")}
+            ${nodeHtml(2, 176, 62, "#7c1c26", "#241d18")}
+            ${nodeHtml(3, 276, 62, "#7c1c26", "#241d18", "#efe6d6")}
+            ${nodeHtml(4, 276, 132, "#c28e2e", "#6b4307")}
+            ${nodeHtml(5, 176, 132, "#7c1c26", "#241d18")}
+            ${nodeHtml(6, 76, 132, "#7c1c26", "#241d18", "#efe6d6")}
+            ${nodeHtml(7, 76, 238, "#234c78", "#234c78")}
+            ${nodeHtml(8, 176, 238, "#234c78", "#234c78")}
+            ${nodeHtml(9, 276, 238, "#234c78", "#234c78", "#e8f0f8")}
+            ${nodeHtml(10, 276, 314, "#234c78", "#234c78", "#e8f0f8")}
+            ${nodeHtml(11, 234, 436, "#7c1c26", "#241d18")}
+            ${nodeHtml(12, 116, 436, "#7c1c26", "#7c1c26")}
+          </svg>
+        `;
+      } else {
+        // Version B: Piazza Anfiteatro (01) -> West Forum & Villa dei Misteri (12)
+        wrap.innerHTML = `
+          <svg viewBox="0 0 360 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="龐貝圓形劇場入口12站動線示意圖">
+            <defs>
+              <marker id="arr-main" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#7c1c26"/>
+              </marker>
+            </defs>
+
+            <!-- Zone 1: East Start -->
+            <rect x="8" y="8" width="344" height="114" rx="12" fill="#f7e8e8" stroke="#dfb7b7" stroke-width="1.5"/>
+            <text x="18" y="27" fill="#7c1c26" font-size="11.5" font-weight="900">東區起點：圓形劇場入口與石膏像（Regio I–II）</text>
+
+            <!-- Zone 2: Central & South -->
+            <rect x="8" y="132" width="344" height="172" rx="12" fill="#e8f0f8" stroke="#b8cde0" stroke-width="1.5"/>
+            <text x="18" y="151" fill="#234c78" font-size="11.5" font-weight="900">中南市井與劇院區（豐饒大道往西・Regio VII–IX）</text>
+
+            <!-- Zone 3: NW Houses & West Forum End -->
+            <rect x="8" y="314" width="344" height="174" rx="12" fill="#efe6d6" stroke="#d5c2a3" stroke-width="1.5"/>
+            <text x="18" y="333" fill="#7c1c26" font-size="11.5" font-weight="900">西北豪宅、大廣場與神秘別墅（Regio VI–VIII）</text>
+
+            <!-- Route Arrows -->
+            <path d="M 136 64 L 222 64" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 244 82 L 276 168" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 258 186 L 196 186" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 158 186 L 96 186" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 76 204 L 76 242" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 76 278 L 76 350" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 94 368 L 156 368" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 194 368 L 256 368" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 276 386 L 276 422" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 258 440 L 196 440" stroke="#7c1c26" stroke-width="3.2" fill="none" marker-end="url(#arr-main)"/>
+            <path d="M 158 440 L 96 440" stroke="#c28e2e" stroke-width="2.8" stroke-dasharray="5 4" fill="none"/>
+            <text x="126" y="431" text-anchor="middle" fill="#7a4d08" font-size="8.8" font-weight="800">城外支線</text>
+
+            ${nodeHtml(1, 116, 64, "#7c1c26", "#7c1c26")}
+            ${nodeHtml(2, 244, 64, "#7c1c26", "#241d18", "#f7e8e8")}
+            ${nodeHtml(3, 276, 186, "#234c78", "#234c78")}
+            ${nodeHtml(4, 176, 186, "#234c78", "#234c78")}
+            ${nodeHtml(5, 76, 186, "#234c78", "#234c78", "#e8f0f8")}
+            ${nodeHtml(6, 76, 260, "#234c78", "#234c78", "#e8f0f8")}
+            ${nodeHtml(7, 76, 368, "#7c1c26", "#241d18")}
+            ${nodeHtml(8, 176, 368, "#7c1c26", "#241d18")}
+            ${nodeHtml(9, 276, 368, "#7c1c26", "#241d18", "#efe6d6")}
+            ${nodeHtml(10, 276, 440, "#7c1c26", "#241d18")}
+            ${nodeHtml(11, 176, 440, "#7c1c26", "#241d18")}
+            ${nodeHtml(12, 76, 440, "#c28e2e", "#6b4307")}
+          </svg>
+        `;
+      }
+    }
+
+    function openOfficialMapLightbox() {
+      openLightboxWithSlides([{
+        url: "./images/pompeii/pompeii_map.png",
+        title: "🗺️ 龐貝古城官方分區全圖（Regiones I–IX）",
+        caption: "西側（左）為海門入口 Porta Marina 與大廣場 Foro；東南側（右下）為圓形劇場入口 Anfiteatro；西北城外（左上）為神秘別墅 Villa dei Misteri。"
+      }], 0);
+    }
+
     const SIGNS_DATA = [
-      { it: "Foro", zh: "大廣場（龐貝政教中心）", note: "看見 Foro 指標就代表往西區廣場與神殿群走。" },
-      { it: "Villa dei Misteri", zh: "神秘別墅（酒神秘儀壁畫）", note: "需走出城牆外經墓道街前往，確認門票含 Pompeii+。" },
-      { it: "Anfiteatro", zh: "圓形劇場（東南側入口）", note: "往東走到底即達，近國鐵 Trenitalia Pompei 站。" },
-      { it: "Lupanare", zh: "龐貝妓院", note: "位於中區小巷內，常有排隊人潮。" },
-      { it: "Terme", zh: "公共浴場（Stabiane / del Foro）", note: "龐貝主要浴場，斯塔比亞浴場旁有飲水機。" },
-      { it: "Termopolio", zh: "古羅馬熱食外帶店", note: "路邊有嵌入陶甕的大理石櫃檯。" },
-      { it: "Orto dei Fuggiaschi", zh: "逃亡者花園（13 具石膏像）", note: "位於東區 Regio I，近圓形劇場入口。" },
-      { it: "Fontanella", zh: "免費飲水機", note: "大廣場旁、斯塔比亞浴場旁、圓形劇場旁皆有。" },
-      { it: "Uscita / Uscita Porta Marina", zh: "出口 / 海門出口", note: "往西側私鐵 Circumvesuviana 車站方向。" },
-      { it: "Servizi / WC", zh: "洗手間", note: "三大入口、大廣場北側與大運動場旁皆有免費廁所。" }
+      { id: "sg-foro", cat: "hall", it: "Foro", zh: "龐貝大廣場（西區政教中心）", note: "看到 Foro 指標就代表往西側大廣場、朱比特神殿與海門出口方向。" },
+      { id: "sg-marina", cat: "exit", it: "Porta Marina / Uscita", zh: "海門出入口（往私鐵 Pompei Scavi 站）", note: "西側主出入口，過馬路即為 Circumvesuviana 私鐵站。" },
+      { id: "sg-anfi", cat: "exit", it: "Anfiteatro / Piazza Anfiteatro", zh: "圓形劇場與東南側出入口（往國鐵站）", note: "東南側出入口，出門步行約 8–10 分鐘可達國鐵 Trenitalia Pompei 站。" },
+      { id: "sg-misteri", cat: "art", it: "Villa dei Misteri", zh: "神秘別墅（酒神秘儀壁畫）", note: "位於西北城牆外墓道街盡頭，進門需刷含郊區別墅（Pompeii+）的門票。" },
+      { id: "sg-vettii", cat: "art", it: "Casa dei Vettii", zh: "維提之家（普里阿普斯與丘比特壁畫）", note: "位於第 6 區（Regio VI），現場真跡壁畫極華麗。" },
+      { id: "sg-fauno", cat: "art", it: "Casa del Fauno", zh: "牧神之家（跳舞牧神與亞歷山大馬賽克）", note: "位於幸運街上，佔地近三千平方公尺的最大豪宅。" },
+      { id: "sg-lupanare", cat: "hall", it: "Lupanare", zh: "龐貝古妓院", note: "位於第 7 區小巷內，內部狹窄採單向通行。" },
+      { id: "sg-terme", cat: "hall", it: "Terme Stabiane / Terme del Foro", zh: "斯塔比亞浴場 / 廣場浴場", note: "古羅馬公共澡堂，兩處浴場附近都有補給設施。" },
+      { id: "sg-thermo", cat: "hall", it: "Termopolio", zh: "古羅馬街頭熱食外帶店", note: "豐饒大道沿線隨處可見嵌有大陶甕的大理石熟食櫃檯。" },
+      { id: "sg-orto", cat: "art", it: "Orto dei Fuggiaschi", zh: "逃亡者花園（13 具石膏鑄像群）", note: "位於東區第 1 區（Regio I），近大運動場西側。" },
+      { id: "sg-acqua", cat: "wc", it: "Fontanella / Acqua Potabile", zh: "免費飲水機（可直接生飲）", note: "大廣場旁、斯塔比亞浴場轉角、維提之家外、大運動場旁皆有。" },
+      { id: "sg-wc", cat: "wc", it: "Bagni / Toilette / WC", zh: "免費洗手間", note: "海門入口、廣場浴場後方、大運動場旁與圓形劇場入口皆有。" }
     ];
 
     /* ============================================================
-       State & Persistence
+       4. Offline Fallback SVGs & Persistent App State
        ============================================================ */
-    const state = {
-      route: localStorage.getItem("pompeii_vm_route") || "marina",
+    function getOfflineSceneSvg(stopId) {
+      const s = STOPS_DATA.find(x => x.id === stopId) || STOPS_DATA[0];
+      return `<svg viewBox="0 0 480 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="260" fill="#f7efe2"/>
+        <rect x="14" y="12" width="452" height="30" rx="6" fill="#7c1c26"/>
+        <text x="240" y="32" text-anchor="middle" fill="#fffaf0" font-size="13" font-weight="800">第 ${s.num} 站・${s.title}</text>
+        <rect x="24" y="56" width="432" height="182" rx="12" fill="#fffdf9" stroke="#c28e2e" stroke-width="2.5"/>
+        <text x="240" y="112" text-anchor="middle" fill="#7c1c26" font-size="15" font-weight="900">${s.it}</text>
+        <text x="240" y="144" text-anchor="middle" fill="#241d18" font-size="13" font-weight="800">${s.floor}</text>
+        <text x="240" y="180" text-anchor="middle" fill="#5d5147" font-size="12">📍 認明現場指標：${(s.signs[0] && s.signs[0].it) || s.it}</text>
+      </svg>`;
+    }
+
+    function getOfflineArtworkSvg(art, stopNum) {
+      const shortTitle = (art.name || "").replace(/\([^)]*\)|（[^）]*）/g, "").slice(0, 14);
+      return `<svg viewBox="0 0 240 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="180" fill="#f4ebda"/>
+        <rect x="10" y="10" width="220" height="160" rx="8" fill="#fffdf9" stroke="#c28e2e" stroke-width="3"/>
+        <rect x="18" y="18" width="204" height="144" rx="5" fill="none" stroke="#7c1c26" stroke-width="1" stroke-dasharray="4 3"/>
+        <rect x="66" y="30" width="108" height="22" rx="11" fill="#7c1c26"/>
+        <text x="120" y="45" text-anchor="middle" fill="#ffefd0" font-size="11" font-weight="800">第 ${stopNum} 站 必看名作</text>
+        <text x="120" y="92" text-anchor="middle" fill="#241d18" font-size="13.5" font-weight="900">${shortTitle}</text>
+        <text x="120" y="122" text-anchor="middle" fill="#7c1c26" font-size="11" font-weight="700">🎨 龐貝遺址典藏</text>
+      </svg>`;
+    }
+
+    function handleArtImgError(imgEl) {
+      const wrap = imgEl && imgEl.parentElement;
+      if (wrap) wrap.classList.add("use-svg");
+    }
+    window.handleArtImgError = handleArtImgError;
+
+    const STORAGE_KEY = "pompeii_vatican_template_2026_v1";
+    let state = {
+      route: "marina",
       activeStop: 1,
-      visitedStops: JSON.parse(localStorage.getItem("pompeii_vm_visited") || "{}"),
-      checkedArtworks: JSON.parse(localStorage.getItem("pompeii_vm_artworks") || "{}"),
-      collapsedStops: JSON.parse(localStorage.getItem("pompeii_vm_collapsed") || "{}"),
-      textScale: Number(localStorage.getItem("pompeii_vm_scale") || 1),
-      readingMode: localStorage.getItem("pompeii_vm_mode") || "compact",
+      activeTab: "guide",
+      checkedArts: {},
+      visitedKeys: {},
+      visitedStops: {},
+      collapsedStops: {},
+      visualMode: {},
+      textScale: 1,
+      readingMode: "compact",
+      voiceMode: "offline",
+      speechRate: 1.0,
       artFilter: "all"
     };
 
-    function getStops() {
-      const order = (ROUTES_CONFIG[state.route] || ROUTES_CONFIG.marina).order;
-      return order.map((key, idx) => ({
-        ...SPOT_CATALOG[key],
-        id: idx + 1,
-        num: String(idx + 1).padStart(2, "0")
-      }));
+    function syncVisitedStopsForCurrentRoute() {
+      state.visitedStops = {};
+      STOPS_DATA.forEach(s => {
+        if (state.visitedKeys[s.key]) state.visitedStops[s.id] = true;
+      });
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = { ...state, ...parsed };
+          if (!ROUTES_CONFIG[state.route]) state.route = "marina";
+        }
+      } catch (e) {}
+      rebuildStopsData(state.route);
+      syncVisitedStopsForCurrentRoute();
+      if (!Object.keys(state.collapsedStops).length) {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = s.id !== 1; });
+      }
     }
 
     function saveState() {
-      localStorage.setItem("pompeii_vm_route", state.route);
-      localStorage.setItem("pompeii_vm_visited", JSON.stringify(state.visitedStops));
-      localStorage.setItem("pompeii_vm_artworks", JSON.stringify(state.checkedArtworks));
-      localStorage.setItem("pompeii_vm_collapsed", JSON.stringify(state.collapsedStops));
-      localStorage.setItem("pompeii_vm_scale", String(state.textScale));
-      localStorage.setItem("pompeii_vm_mode", state.readingMode);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     /* ============================================================
-       Toolbar & Route Switching
+       5. Pure-Chinese Natural Speech Engine + Live Tracker
        ============================================================ */
-    function setTextScale(scale) {
-      state.textScale = scale;
-      document.documentElement.style.setProperty("--text-scale", scale);
-      document.querySelectorAll(".reading-toolbar [data-scale]").forEach(b => {
-        b.classList.toggle("active", Number(b.getAttribute("data-scale")) === scale);
-      });
-      saveState();
+    const audioState = {
+      activeKey: null,
+      groupKey: null,
+      queue: [],
+      queueIdx: 0,
+      isPaused: false,
+      title: "",
+      currentText: "",
+      currentSnippet: "",
+      progressPct: 0,
+      currentAudioEl: null,
+      playToken: 0,
+      offlineChunks: [],
+      offlineChunkIdx: 0
+    };
+
+    function sanitizePureChineseSpeech(raw) {
+      if (!raw) return "";
+      const cnStep = ["", "第一，", "第二，", "第三，", "第四，", "第五，", "第六，"];
+      return raw
+        .replace(/(?:^|\n)\s*([1-6])\.\s*/g, (_, n) => `。${cnStep[Number(n)] || ""}`)
+        .replace(/[（(][^）)]*[A-Za-zÀ-ÿ][^）)]*[）)]/g, "")
+        .replace(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ0-9'’\-–—\s\/\.·]*[A-Za-zÀ-ÿ]/g, "")
+        .replace(/\b[A-Za-zÀ-ÿ]\b/g, "")
+        .replace(/[「『《（(]\s*[」』》）)]/g, "")
+        .replace(/[⚠️🚨💡📸🚻📮✨👑⭐⚡★①②③④🚪🎨📷🗺️🔊🎙️📖🪧🧭✅❌⛔⬅➡⬆⬇⛪🎒📍✓○🌋🏛️🚰👟🎫]/g, "")
+        .replace(/\n+/g, "。")
+        .replace(/[\s]{2,}/g, " ")
+        .replace(/。{2,}/g, "。")
+        .trim();
     }
 
-    function setReadingMode(mode) {
-      state.readingMode = mode;
-      document.getElementById("mode-compact").classList.toggle("active", mode === "compact");
-      document.getElementById("mode-full").classList.toggle("active", mode === "full");
-      getStops().forEach(s => {
-        state.collapsedStops[s.id] = (mode === "compact" && s.id !== state.activeStop);
-      });
-      saveState();
-      renderStops();
+    function pickBestZhVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const zhTw = voices.filter(v => v.lang && (v.lang.toLowerCase().includes("zh-tw") || v.lang.toLowerCase().includes("zh_tw")));
+      const preferred = ["Natural", "Neural", "Enhanced", "Premium", "HsiaoChen", "YunJhe", "Meijia", "Google"];
+      for (const kw of preferred) {
+        const found = zhTw.find(v => v.name && v.name.includes(kw));
+        if (found) return found;
+      }
+      return zhTw[0] || voices.find(v => v.lang && v.lang.toLowerCase().startsWith("zh")) || null;
     }
 
-    function setRoute(routeKey) {
-      state.route = routeKey;
-      state.activeStop = 1;
-      document.querySelectorAll(".route-btn").forEach(b => {
-        b.classList.toggle("active", b.getAttribute("data-route") === routeKey);
-      });
-      saveState();
-      renderQuickJump();
-      renderStops();
-      renderArtGallery();
-      updateBadges();
+    function splitNaturalSentences(text) {
+      const parts = text.match(/[^。！？；]+[。！？；]?/g) || [text];
+      return parts.map(s => s.trim()).filter(Boolean);
     }
 
-    function switchTab(tab) {
-      ["guide", "artworks", "signs"].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle("active", t === tab);
-        document.getElementById(`panel-${t}`).classList.toggle("panel-hidden", t !== tab);
+    function stopEngines() {
+      audioState.playToken++;
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    async function speakText(key, title, rawText) {
+      if (audioState.activeKey === key) {
+        stopAudio();
+        return;
+      }
+      const pureText = sanitizePureChineseSpeech(rawText);
+      if (!pureText) return;
+
+      stopEngines();
+      const myToken = audioState.playToken;
+      audioState.groupKey = null;
+      audioState.queue = [];
+      audioState.queueIdx = 0;
+      audioState.activeKey = key;
+      audioState.isPaused = false;
+      audioState.title = title;
+      audioState.currentText = pureText;
+
+      const sentences = splitNaturalSentences(pureText);
+      audioState.currentSnippet = sentences[0] || pureText.slice(0, 42);
+      audioState.progressPct = 0;
+      startOfflineChunkedSpeech(myToken, pureText);
+    }
+
+    function playQueueItem(idx) {
+      const item = audioState.queue[idx];
+      if (!item) { stopAudio(); return; }
+      stopEngines();
+      const myToken = audioState.playToken;
+      audioState.queueIdx = idx;
+      audioState.activeKey = item.key;
+      audioState.isPaused = false;
+      audioState.title = item.title;
+      audioState.currentText = item.pureText;
+      audioState.currentSnippet = item.chunks[0] || item.pureText.slice(0, 42);
+      startOfflineChunkedSpeech(myToken, item.pureText);
+    }
+
+    function nextQueueItem() {
+      if (!audioState.queue || audioState.queueIdx + 1 >= audioState.queue.length) {
+        stopAudio();
+        return;
+      }
+      playQueueItem(audioState.queueIdx + 1);
+    }
+
+    function startOfflineChunkedSpeech(myToken, pureText) {
+      if (!("speechSynthesis" in window)) {
+        showToast("目前瀏覽器不支援語音播放功能。");
+        return;
+      }
+      const inQueue = audioState.queue && audioState.queue.length > 0;
+      audioState.offlineChunks = inQueue ? audioState.queue[audioState.queueIdx].chunks : splitNaturalSentences(pureText);
+      audioState.offlineChunkIdx = 0;
+      const totalQueueChunks = inQueue
+        ? audioState.queue.reduce((sum, it) => sum + it.chunks.length, 0)
+        : audioState.offlineChunks.length;
+      const priorQueueChunks = inQueue
+        ? audioState.queue.slice(0, audioState.queueIdx).reduce((sum, it) => sum + it.chunks.length, 0)
+        : 0;
+
+      updateAudioUI(true, inQueue ? "🔊 全站導覽播放中" : "🔊 朗讀中");
+
+      const speakNextChunk = () => {
+        if (myToken !== audioState.playToken) return;
+        if (audioState.offlineChunkIdx >= audioState.offlineChunks.length) {
+          if (inQueue && audioState.queueIdx + 1 < audioState.queue.length) {
+            setTimeout(() => { if (myToken === audioState.playToken) playQueueItem(audioState.queueIdx + 1); }, 300);
+            return;
+          }
+          stopAudio();
+          return;
+        }
+        const sentence = audioState.offlineChunks[audioState.offlineChunkIdx];
+        audioState.currentSnippet = sentence;
+        const doneChunks = priorQueueChunks + audioState.offlineChunkIdx + 1;
+        audioState.progressPct = Math.round((doneChunks / Math.max(1, totalQueueChunks)) * 100);
+        updateLiveReadingBar();
+
+        const utter = new SpeechSynthesisUtterance(sentence);
+        utter.lang = "zh-TW";
+        utter.rate = Math.max(0.75, Math.min(1.45, (state.speechRate || 1.0) * 0.94));
+        utter.pitch = 1.02;
+        const voice = pickBestZhVoice();
+        if (voice) utter.voice = voice;
+        utter.onend = () => {
+          if (myToken !== audioState.playToken) return;
+          audioState.offlineChunkIdx++;
+          setTimeout(speakNextChunk, 220);
+        };
+        utter.onerror = () => { if (myToken === audioState.playToken) stopAudio(); };
+        window.speechSynthesis.speak(utter);
+      };
+
+      try {
+        window.speechSynthesis.cancel();
+        speakNextChunk();
+      } catch (e) {}
+    }
+
+    function speakStop(event, stopId) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      const groupKey = `stop-${stop.id}`;
+      if (audioState.groupKey === groupKey || audioState.activeKey === groupKey) {
+        stopAudio();
+        return;
+      }
+      if (state.collapsedStops[stop.id]) {
+        state.collapsedStops[stop.id] = false;
+        saveState();
+        renderStops();
+      }
+      const rawItems = [];
+      if (stop.warning) rawItems.push({ key: `warn-${stop.id}`, label: "動線提醒", rawText: stop.warning });
+      if (stop.scene) rawItems.push({ key: `scene-${stop.id}`, label: "現場動線與畫面", rawText: stop.scene });
+      (stop.artworks || []).forEach(art => {
+        rawItems.push({ key: `art-${art.id}`, label: art.name, rawText: `${art.name}。${art.tip}` });
       });
+      const prepared = rawItems.map(it => {
+        const pureText = sanitizePureChineseSpeech(it.rawText);
+        return { key: it.key, label: it.label, pureText, chunks: pureText ? splitNaturalSentences(pureText) : [] };
+      }).filter(it => it.pureText && it.chunks.length > 0);
+      if (!prepared.length) return;
+      prepared.forEach((it, i) => { it.title = `第 ${stop.num} 站（${i + 1}/${prepared.length}）▸ ${it.label}`; });
+      audioState.groupKey = groupKey;
+      audioState.queue = prepared;
+      playQueueItem(0);
+    }
+
+    function speakSection(event, stopId, sectionType) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      if (sectionType === "warn" && stop.warning) {
+        speakText(`warn-${stop.id}`, `第 ${stop.num} 站 ▸ ⚠️ 動線提醒`, stop.warning);
+      } else if (sectionType === "scene") {
+        speakText(`scene-${stop.id}`, `第 ${stop.num} 站 ▸ 🧭 展區介紹`, stop.scene);
+      }
+    }
+
+    function speakArtwork(event, stopId, artId) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      const art = stop.artworks.find(a => a.id === artId);
+      if (!art) return;
+      speakText(`art-${art.id}`, `第 ${stop.num} 站 ▸ 🎨 ${art.name}`, `${art.name}。${art.tip}`);
+    }
+
+    function speakSignRef(event, signId) {
+      if (event) event.stopPropagation();
+      const item = SIGNS_DATA.find(s => s.id === signId);
+      if (!item) return;
+      speakText(`signref-${item.id}`, `指標速查 ▸ ${item.zh}`, `這個現場指標的中文意思是，${item.zh}。${item.note}`);
+    }
+
+    function speakTipCard(event, tipKey, title) {
+      if (event) event.stopPropagation();
+      const block = document.querySelector(`[data-speech-block="${tipKey}"]`);
+      if (!block) return;
+      const texts = Array.from(block.querySelectorAll(".tip-row-text")).map(el => el.innerText.trim());
+      speakText(tipKey, title, texts.join("。"));
+    }
+
+    function speakElementBlock(event, key, title) {
+      if (event) event.stopPropagation();
+      const block = document.querySelector(`[data-speech-block="${key}"]`);
+      if (!block) return;
+      const textEl = block.querySelector(".tip-row-text") || block;
+      speakText(key, title, textEl.innerText);
+    }
+
+    function scrollToActiveSpeechBlock() {
+      if (!audioState.activeKey) return;
+      if (audioState.activeKey.startsWith("tip-")) {
+        switchTab("tips");
+      } else if (audioState.activeKey.startsWith("signref-")) {
+        switchTab("signs");
+      } else if (!(audioState.activeKey.startsWith("art-") && state.activeTab === "artworks")) {
+        switchTab("guide");
+        const match = audioState.activeKey.match(/^(?:stop|warn|signs|scene)-(\d+)/);
+        if (match) {
+          const sid = Number(match[1]);
+          if (state.collapsedStops[sid]) { state.collapsedStops[sid] = false; saveState(); renderStops(); }
+        } else if (audioState.activeKey.startsWith("art-")) {
+          const artId = audioState.activeKey.slice(4);
+          const owner = STOPS_DATA.find(s => s.artworks.some(a => a.id === artId));
+          if (owner && state.collapsedStops[owner.id]) { state.collapsedStops[owner.id] = false; saveState(); renderStops(); }
+        }
+      }
+      setTimeout(() => {
+        const candidates = Array.from(document.querySelectorAll(`[data-speech-block="${audioState.activeKey}"]`));
+        const target = candidates.find(el => el.offsetParent !== null) || candidates[0];
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.remove("flash-locate");
+          void target.offsetWidth;
+          target.classList.add("flash-locate");
+        }
+      }, 60);
+    }
+
+    function updateLiveReadingBar() {
+      const snipEl = document.getElementById("audio-snippet");
+      const fillEl = document.getElementById("audio-progress-fill");
+      if (snipEl) snipEl.textContent = audioState.currentSnippet ? `目前正念到：「${audioState.currentSnippet}」` : "";
+      if (fillEl) fillEl.style.width = `${audioState.progressPct || 0}%`;
+    }
+
+    function syncReadingHighlight() {
+      document.querySelectorAll(".speaking-active").forEach(el => el.classList.remove("speaking-active"));
+      document.querySelectorAll(".now-reading-badge").forEach(el => el.remove());
+      if (!audioState.activeKey) return;
+      const targets = document.querySelectorAll(`[data-speech-block="${audioState.activeKey}"]`);
+      targets.forEach(target => {
+        target.classList.add("speaking-active");
+        const badge = document.createElement("div");
+        badge.className = `now-reading-badge ${audioState.isPaused ? "paused" : ""}`;
+        const label = audioState.isPaused ? "⏸ 已暫停" : "🔊 播放中";
+        badge.innerHTML = `<span class="reading-eq"><i></i><i></i><i></i></span><span>${label}</span>`;
+        if (target.classList.contains("stop-card")) {
+          const host = target.classList.contains("collapsed") ? target.querySelector(".stop-title-block") : target.querySelector(".stop-body");
+          if (host) host.prepend(badge);
+        } else if (target.classList.contains("tip-row")) {
+          (target.querySelector(".tip-row-text") || target).prepend(badge);
+        } else if (target.classList.contains("art-item")) {
+          (target.querySelector(".art-content") || target).prepend(badge);
+        } else if (target.classList.contains("gallery-card")) {
+          (target.querySelector(".gallery-card-body") || target).prepend(badge);
+        } else {
+          target.prepend(badge);
+        }
+      });
+    }
+
+    function togglePauseAudio() {
+      if (!audioState.activeKey || !("speechSynthesis" in window)) return;
+      if (audioState.isPaused) { window.speechSynthesis.resume(); audioState.isPaused = false; }
+      else { window.speechSynthesis.pause(); audioState.isPaused = true; }
+      updateAudioUI(true);
+    }
+
+    function stopAudio() {
+      stopEngines();
+      audioState.activeKey = null;
+      audioState.groupKey = null;
+      audioState.queue = [];
+      audioState.queueIdx = 0;
+      audioState.isPaused = false;
+      audioState.progressPct = 0;
+      audioState.currentSnippet = "";
+      updateAudioUI(false);
+    }
+
+    function cycleSpeechRate() {
+      const rates = [0.85, 1.0, 1.15, 1.3];
+      state.speechRate = rates[(rates.indexOf(state.speechRate) + 1) % rates.length];
+      saveState();
+      document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      showToast(`語音速度已調整為 ${state.speechRate}x`);
+    }
+
+    function updateAudioUI(isVisible, customStatus) {
+      const bar = document.getElementById("audio-bar");
+      bar.classList.toggle("visible", isVisible);
+      document.getElementById("audio-title").textContent = audioState.title || "";
+      document.getElementById("audio-status").textContent = customStatus || (audioState.isPaused ? "⏸ 朗讀已暫停" : (audioState.groupKey ? "🔊 全站導覽播放中" : "🔊 朗讀中"));
+      document.getElementById("btn-audio-pause").textContent = audioState.isPaused ? "▶ 繼續" : "⏸ 暫停";
+      document.getElementById("btn-audio-speed").textContent = `${state.speechRate}x`;
+      const nextBtn = document.getElementById("btn-audio-next");
+      if (nextBtn) nextBtn.hidden = !(audioState.queue && audioState.queue.length > 1 && audioState.queueIdx < audioState.queue.length - 1);
+      updateLiveReadingBar();
+      document.querySelectorAll("[data-audio-key]").forEach(btn => {
+        const k = btn.getAttribute("data-audio-key");
+        const isThis = k === audioState.activeKey || (audioState.groupKey && k === audioState.groupKey);
+        btn.classList.toggle("speaking", !!isThis);
+        btn.textContent = isThis ? "⏹ 停止" : (btn.getAttribute("data-default-label") || "🔊 聽這段");
+      });
+      syncReadingHighlight();
+    }
+
+    /* ============================================================
+       6. Render Stop Cards (Exact VaticanMuseums.html Markup!)
+       ============================================================ */
+    function formatTipHtml(raw) {
+      if (!raw) return "";
+      return raw.split(/\n{2,}/).map(p => p.trim()).filter(Boolean)
+        .map(p => `<div class="art-tip-para">${p.replace(/\n+/g, "<br>")}</div>`)
+        .join("");
+    }
+
+    function formatSceneHtml(raw) {
+      if (!raw) return "";
+      const blocks = raw.split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+      return blocks.map(block => {
+        const lines = block.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        let html = "";
+        let inList = false;
+        lines.forEach(line => {
+          const m = line.match(/^\d+\.\s*(.+)$/);
+          if (m) {
+            if (!inList) { html += '<ol class="scene-list">'; inList = true; }
+            html += `<li>${m[1]}</li>`;
+          } else {
+            if (inList) { html += "</ol>"; inList = false; }
+            html += `<div class="scene-para">${line}</div>`;
+          }
+        });
+        if (inList) html += "</ol>";
+        return `<div class="scene-block">${html}</div>`;
+      }).join("");
     }
 
     function renderQuickJump() {
       const sel = document.getElementById("quick-jump");
-      sel.innerHTML = getStops().map(s => `<option value="${s.id}">第 ${s.num} 站｜${s.title}</option>`).join("");
+      if (!sel) return;
+      sel.innerHTML = STOPS_DATA.map(s => `<option value="${s.id}">${s.num}. ${s.title}</option>`).join("");
       sel.value = String(state.activeStop);
-    }
-
-    function selectStop(id) {
-      state.activeStop = id;
-      state.collapsedStops[id] = false;
-      saveState();
-      renderQuickJump();
-      renderStops();
-      const card = document.getElementById(`stop-card-${id}`);
-      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function toggleCardCollapse(id) {
-      state.collapsedStops[id] = !state.collapsedStops[id];
-      saveState();
-      const card = document.getElementById(`stop-card-${id}`);
-      if (card) card.classList.toggle("collapsed", !!state.collapsedStops[id]);
-    }
-
-    function toggleVisited(id, ev) {
-      if (ev) ev.stopPropagation();
-      const key = `${state.route}:${SPOT_CATALOG[ROUTES_CONFIG[state.route].order[id - 1]].key}`;
-      state.visitedStops[key] = !state.visitedStops[key];
-      saveState();
-      updateBadges();
-      renderStops();
-    }
-
-    function toggleArtwork(artId) {
-      state.checkedArtworks[artId] = !state.checkedArtworks[artId];
-      saveState();
-      updateBadges();
-      renderStops();
-      renderArtGallery();
-    }
-
-    function confirmResetProgress() {
-      if (!confirm("確定要重設所有已走完站點與名作打卡紀錄嗎？")) return;
-      state.visitedStops = {};
-      state.checkedArtworks = {};
-      saveState();
-      updateBadges();
-      renderStops();
-      renderArtGallery();
-    }
-
-    function updateBadges() {
-      const stops = getStops();
-      const visitedCount = stops.filter(s => state.visitedStops[`${state.route}:${s.key}`]).length;
-      const allArts = stops.flatMap(s => s.artworks);
-      const artDone = allArts.filter(a => state.checkedArtworks[a.id]).length;
-      document.getElementById("visited-badge").textContent = `📍 已走完站點：${visitedCount} / ${stops.length}`;
-      document.getElementById("progress-badge").textContent = `🎨 名作打卡進度：${artDone} / ${allArts.length}`;
-    }
-
-    /* ============================================================
-       Render 12-Stop Cards
-       ============================================================ */
-    function formatSceneHtml(text) {
-      return text.split("\n\n").map(p => `<p style="margin:0 0 8px 0;">${p}</p>`).join("");
     }
 
     function renderStops() {
       const container = document.getElementById("panel-guide");
-      const stops = getStops();
-
-      container.innerHTML = stops.map(stop => {
-        const isVisited = !!state.visitedStops[`${state.route}:${stop.key}`];
+      container.innerHTML = STOPS_DATA.map(stop => {
+        const isVisited = !!state.visitedStops[stop.id];
         const isCollapsed = !!state.collapsedStops[stop.id];
         const isActive = state.activeStop === stop.id;
-        const nextStop = stops.find(s => s.id === stop.id + 1);
+        const useSvg = state.visualMode[stop.id] === "svg";
+        const isSpeakingStop = audioState.activeKey === `stop-${stop.id}` || audioState.groupKey === `stop-${stop.id}`;
+        const isSpeakingWarn = audioState.activeKey === `warn-${stop.id}`;
+        const isSpeakingScene = audioState.activeKey === `scene-${stop.id}`;
+        const nextStop = STOPS_DATA.find(s => s.id === stop.id + 1);
+        const stopAllSlides = buildStopArtworkSlides(stop);
 
         return `
           <article id="stop-card-${stop.id}" data-speech-block="stop-${stop.id}" class="stop-card ${isActive ? "active-card" : ""} ${isVisited ? "visited" : ""} ${isCollapsed ? "collapsed" : ""}">
@@ -2857,10 +3687,12 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
               <div class="stop-head-left">
                 <div class="stop-num-col">
                   <div class="stop-num">${isVisited ? "✓" : stop.num}</div>
-                  <button class="btn-speak" data-audio-key="stop-${stop.id}" onclick="speakStop(event, ${stop.id})">🔊 聽全站</button>
+                  <button class="btn-speak ${isSpeakingStop ? "speaking" : ""}" data-audio-key="stop-${stop.id}" data-default-label="🔊 聽全站" onclick="speakStop(event, ${stop.id})" title="依序播放提醒、現場動線與名作解說">
+                    ${isSpeakingStop ? "⏹ 停止" : "🔊 聽全站"}
+                  </button>
                 </div>
                 <div class="stop-title-block">
-                  <div class="stop-title">第 ${stop.id} 站・${stop.title}</div>
+                  <div class="stop-title">${stop.title}</div>
                   <div class="stop-it-sub">
                     <span>🇮🇹 ${stop.it}</span>
                     <span class="floor-badge">${stop.floor}</span>
@@ -2873,179 +3705,792 @@ body:has(.audio-bar.visible) .gx-fab { bottom: calc(168px + env(safe-area-inset-
             </div>
 
             <div class="stop-body">
+              <!-- Visual Recognition Photo + Offline SVG Switcher -->
               <div class="visual-box">
                 <div class="visual-topbar">
-                  <span>📷 實景辨識照（點擊可放大）</span>
+                  <span>📷 實景</span>
+                  <div class="visual-toggle-group">
+                    <button class="v-chip ${!useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'photo')">現場實景照</button>
+                    <button class="v-chip ${useSvg ? "active" : ""}" onclick="setVisualMode(${stop.id}, 'svg')">離線辨識牌</button>
+                  </div>
                 </div>
-                <div class="visual-stage" onclick="openRawLightbox('${stop.photoUrl}', '${stop.photoCaption.replace(/'/g, "\\'")}')">
-                  <img src="${stop.photoUrl}" alt="${stop.title}" loading="lazy" />
+                <div class="visual-stage ${useSvg ? "use-svg" : ""}" id="vstage-${stop.id}" onclick="openLightbox(${stop.id})">
+                  <img
+                    src="${stop.photoUrl}"
+                    alt="${stop.title} 現場實景"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="handleStopImgError(${stop.id})"
+                  />
+                  <div class="visual-svg-fallback">${getOfflineSceneSvg(stop.id)}</div>
                 </div>
-                <div class="visual-caption">${stop.photoCaption}</div>
+                <div class="visual-caption">
+                  <div style="flex:1;min-width:200px;">
+                    <div>${stop.photoCaption}</div>
+                  </div>
+                </div>
               </div>
 
               ${stop.warning ? `
                 <div class="${stop.warningType === "danger" ? "danger-box" : "warn-box"}" data-speech-block="warn-${stop.id}">
                   <div class="section-head-row">
                     <span class="info-label" style="color:inherit;">${stop.warningType === "danger" ? "🚨 必看防踩雷警告" : "⚠️ 動線關鍵提醒"}</span>
-                    <button class="btn-art-speak" onclick="speakText(event, '第 ${stop.id} 站提醒：${stop.warning.replace(/'/g, "")}', 'warn-${stop.id}')">🔊 聽提醒</button>
+                    <button class="btn-art-speak ${isSpeakingWarn ? "speaking" : ""}" data-audio-key="warn-${stop.id}" data-default-label="🔊 聽提醒" onclick="speakSection(event, ${stop.id}, 'warn')">
+                      ${isSpeakingWarn ? "⏹ 停止" : "🔊 聽提醒"}
+                    </button>
                   </div>
                   <strong>${stop.warning}</strong>
                 </div>
               ` : ""}
 
+              <!-- Zone Overview & Routing -->
               <div class="info-box" data-speech-block="scene-${stop.id}">
                 <div class="section-head-row">
-                  <div class="info-label">🧭 展區介紹</div>
-                  <button class="btn-art-speak" onclick="speakText(event, '第 ${stop.id} 站 ${stop.title}：${stop.scene.replace(/\n+/g, " ").replace(/'/g, "")}', 'scene-${stop.id}')">🔊 聽介紹</button>
+                  <div class="info-label">🧭 展區介紹與現場動線</div>
+                  <button class="btn-art-speak ${isSpeakingScene ? "speaking" : ""}" data-audio-key="scene-${stop.id}" data-default-label="🔊 聽介紹" onclick="speakSection(event, ${stop.id}, 'scene')">
+                    ${isSpeakingScene ? "⏹ 停止" : "🔊 聽介紹"}
+                  </button>
                 </div>
                 <div>${formatSceneHtml(stop.scene)}</div>
               </div>
 
-              <div>
-                <div class="art-section-title">
-                  <span>🎨 本站必看名作</span>
-                  <span style="font-size:12.5px;color:var(--ink-muted);">共 ${stop.artworks.length} 件</span>
-                </div>
-                <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
-                  ${stop.artworks.map(art => {
-                    const checked = !!state.checkedArtworks[art.id];
-                    return `
-                      <div class="must-item ${checked ? "done" : ""}" style="background:var(--surface-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-                        <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;">
-                          <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" style="margin-top:4px;accent-color:var(--forest);width:17px;height:17px;" />
-                          <div style="flex:1;">
-                            <div style="font-weight:900;font-size:14px;color:var(--ink);">${art.name}</div>
-                            <div style="font-size:13px;color:var(--ink-muted);margin-top:2px;">${art.desc}</div>
+              ${stop.artworks.length > 0 ? `
+                <div>
+                  <div class="art-section-title">
+                    <span>🎨 名作導覽</span>
+                    <span style="font-size:calc(12.5px * var(--text-scale));color:var(--ink-muted);">共 ${stop.artworks.length} 件名作・${stopAllSlides.length} 張實圖</span>
+                  </div>
+                  <div class="art-strip-wrap" aria-label="本區名作與細節縮圖滑動列">
+                    <button class="art-strip-nav" onclick="scrollArtStrip(${stop.id}, -1)" aria-label="向左捲動縮圖">❮</button>
+                    <div class="art-strip-track" id="art-strip-${stop.id}">
+                      ${stopAllSlides.map((slide, sIdx) => `
+                        <div class="art-strip-thumb" onclick="openStopSlideLightbox(event, ${stop.id}, ${sIdx})" title="${slide.caption}">
+                          <div class="art-strip-img-box">
+                            <img src="${slide.url}" alt="${slide.shortLabel}" loading="lazy" referrerpolicy="no-referrer" onerror="handleArtImgError(this)" />
+                            <div class="art-thumb-fallback">${getOfflineArtworkSvg({ name: slide.shortLabel }, stop.num)}</div>
                           </div>
-                        </label>
-                      </div>
-                    `;
-                  }).join("")}
+                          <div class="art-strip-label">${slide.shortLabel}</div>
+                        </div>
+                      `).join("")}
+                    </div>
+                    <button class="art-strip-nav" onclick="scrollArtStrip(${stop.id}, 1)" aria-label="向右捲動縮圖">❯</button>
+                  </div>
+                  <div class="art-list">
+                    ${stop.artworks.map(art => {
+                      const isChecked = !!state.checkedArts[art.id];
+                      const isArtSpeak = audioState.activeKey === `art-${art.id}`;
+                      const extras = art.extraPhotos || [];
+                      return `
+                        <div class="art-item ${isChecked ? "checked" : ""}" data-speech-block="art-${art.id}">
+                          <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" aria-label="標記已看 ${art.name}" />
+                          <div class="art-thumb-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false, 0)" title="點擊全螢幕放大並左右滑動看本區全部圖片">
+                            <img
+                              src="${art.photoUrl}"
+                              alt="${art.name}"
+                              ${art.imgPos ? `style="object-position:${art.imgPos};"` : ""}
+                              loading="lazy"
+                              referrerpolicy="no-referrer"
+                              onerror="handleArtImgError(this)"
+                            />
+                            <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+                            <span class="art-zoom-badge">${extras.length > 0 ? `🔍 ${extras.length + 1}張` : "🔍 放大"}</span>
+                          </div>
+                          <div class="art-content">
+                            <div class="art-head-group">
+                              <div class="art-top">
+                                <div class="art-name">${art.name}</div>
+                                <button class="btn-art-speak ${isArtSpeak ? "speaking" : ""}" data-audio-key="art-${art.id}" data-default-label="🔊 聽故事" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                                  ${isArtSpeak ? "⏹ 停止" : "🔊 聽故事"}
+                                </button>
+                              </div>
+                              <div class="art-meta">🇮🇹 ${art.itName}</div>
+                            </div>
+                            <div class="art-tip">${formatTipHtml(art.tip)}</div>
+                            ${extras.length > 0 ? `
+                              <div class="art-subthumbs">
+                                <span class="art-subthumbs-label">🖼️ 附圖點看：</span>
+                                ${extras.map((ep, epIdx) => `
+                                  <button type="button" class="art-subthumb-btn" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', false, ${epIdx + 1})" title="${ep.caption}">
+                                    <img src="${ep.url}" alt="${ep.shortLabel || "補充細節圖"}" loading="lazy" referrerpolicy="no-referrer" />
+                                    <span>${ep.shortLabel || `視角 ${epIdx + 2}`}</span>
+                                  </button>
+                                `).join("")}
+                              </div>
+                            ` : ""}
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              <!-- Italian Signs + Chinese Translation -->
+              <div class="info-box" data-speech-block="signs-${stop.id}">
+                <div class="section-head-row">
+                  <div class="info-label">🪧 對應指標（義大利文 ➔ 中文）</div>
+                </div>
+                <div class="sign-chips">
+                  ${stop.signs.map(sg => `
+                    <span class="sign-chip">
+                      <span class="sign-it">${sg.it}</span>
+                      <span class="sign-zh">➔ ${sg.zh}</span>
+                    </span>
+                  `).join("")}
                 </div>
               </div>
 
-              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px dashed var(--border);">
-                <button type="button" class="btn-hero-ghost" style="color:${isVisited ? "#fff" : "var(--forest)"};background:${isVisited ? "var(--forest)" : "var(--surface)"};border:1.5px solid var(--forest);padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer;" onclick="toggleVisited(${stop.id}, event)">
-                  ${isVisited ? "✓ 本站已走完" : "標記本站已走完"}
+              <!-- Card Footer -->
+              <div class="stop-footer">
+                <button class="btn-visited ${isVisited ? "done" : ""}" onclick="toggleVisited(${stop.id})">
+                  ${isVisited ? "✓ 已完成本站" : "○ 標記已走過本站"}
                 </button>
-                ${nextStop ? `<button type="button" class="btn-hero" style="background:var(--crimson);color:#fff;border:none;padding:7px 14px;border-radius:9px;font-weight:800;cursor:pointer;" onclick="selectStop(${nextStop.id})">前往第 ${nextStop.id} 站 ➔</button>` : `<span style="font-weight:900;color:var(--forest);">🎉 本路線最終站！</span>`}
+                ${nextStop ? `
+                  <button class="btn-next-stop" onclick="selectStop(${nextStop.id})">
+                    前往下一站：${nextStop.num}. ${nextStop.title} ➔
+                  </button>
+                ` : `<span style="font-size:13px;font-weight:800;color:var(--forest);">🎉 已抵達本路線終點站！</span>`}
               </div>
             </div>
           </article>
         `;
       }).join("");
+
+      renderQuickJump();
+      updateProgressStats();
+      updateMapVisuals();
+      syncReadingHighlight();
+    }
+
+    function handleStopImgError(stopId) {
+      const stage = document.getElementById(`vstage-${stopId}`);
+      if (stage) stage.classList.add("use-svg");
+      state.visualMode[stopId] = "svg";
+    }
+    window.handleStopImgError = handleStopImgError;
+
+    function setVisualMode(stopId, mode) {
+      state.visualMode[stopId] = mode;
+      saveState();
+      renderStops();
+    }
+
+    function scrollArtStrip(stopId, dir) {
+      const track = document.getElementById(`art-strip-${stopId}`);
+      if (track) track.scrollBy({ left: dir * 240, behavior: "smooth" });
     }
 
     /* ============================================================
-       Artworks Gallery & Signs Dictionary
+       Swipeable Multi-Photo Lightbox Engine
        ============================================================ */
-    function setArtFilter(f) {
-      state.artFilter = f;
-      ["all", "todo", "done"].forEach(k => {
-        document.getElementById(`art-filter-${k}`).classList.toggle("active", k === f);
+    const lightboxState = { slides: [], index: 0, touchStartX: 0, touchStartY: 0 };
+
+    function buildStopArtworkSlides(stop) {
+      const slides = [];
+      stop.artworks.forEach(art => {
+        const cleanShort = art.name
+          .replace(/^(?:法院|神殿中庭|廣場北端|廣場東北角|玄關地面|溫水室|第5廳|別墅外廊|前庭水池|中庭敞廳|大門玄關|紅色客廳|一樓走廊|男女浴區|街角速食攤|磨坊後院|豐饒大道|山坡看台|劇院後方|展廊原址|競技場西側|競技場)\s*/g, "")
+          .replace(/\([^)]*\)|（[^）]*）/g, "")
+          .replace(/[《》〈〉]/g, "")
+          .trim();
+        slides.push({
+          url: art.photoUrl,
+          shortLabel: cleanShort,
+          title: `🎨 ${art.name}（第 ${stop.num} 站）`,
+          caption: `${art.name}（${art.itName}）— ${art.tip.replace(/\n+/g, " ")}`,
+          artId: art.id,
+          subOffset: 0
+        });
+        (art.extraPhotos || []).forEach((ep, idx) => {
+          slides.push({
+            url: ep.url,
+            shortLabel: ep.shortLabel || `${cleanShort}・圖${idx + 2}`,
+            title: `🖼️ ${ep.shortLabel || art.name}（第 ${stop.num} 站・附圖 ${idx + 2}）`,
+            caption: `${ep.caption}`,
+            artId: art.id,
+            subOffset: idx + 1
+          });
+        });
       });
-      renderArtGallery();
+      return slides;
     }
 
-    function renderArtGallery() {
-      const grid = document.getElementById("art-gallery-grid");
-      const items = getStops().flatMap(s => s.artworks.map(a => ({ ...a, stopId: s.id, stopNum: s.num, stopTitle: s.title, photoUrl: s.photoUrl })));
-      const filtered = items.filter(a => {
-        const done = !!state.checkedArtworks[a.id];
-        if (state.artFilter === "todo") return !done;
-        if (state.artFilter === "done") return done;
-        return true;
-      });
-
-      grid.innerHTML = filtered.map(a => {
-        const done = !!state.checkedArtworks[a.id];
-        return `
-          <article class="art-card" style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;">
-            <img src="${a.photoUrl}" alt="${a.name}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in;" onclick="openRawLightbox('${a.photoUrl}', '${a.name}')" />
-            <div style="padding:12px;">
-              <div style="font-size:12px;font-weight:800;color:var(--crimson);">第 ${a.stopNum} 站・${a.stopTitle}</div>
-              <h3 style="margin:4px 0;font-size:15px;">${a.name}</h3>
-              <p style="margin:0 0 10px 0;font-size:13px;color:var(--ink-muted);">${a.desc}</p>
-              <div style="display:flex;gap:6px;">
-                <button type="button" onclick="toggleArtwork('${a.id}')" style="flex:1;padding:6px;border-radius:8px;border:1.5px solid var(--forest);background:${done ? "var(--forest)" : "#fff"};color:${done ? "#fff" : "var(--forest)"};font-weight:800;cursor:pointer;">${done ? "✓ 已看過" : "打勾打卡"}</button>
-                <button type="button" onclick="switchTab('guide');selectStop(${a.stopId})" style="padding:6px 10px;border-radius:8px;border:none;background:var(--crimson);color:#fff;font-weight:800;cursor:pointer;">回第 ${a.stopNum} 站</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+    function buildAllArtworkSlides() {
+      const slides = [];
+      STOPS_DATA.forEach(stop => { slides.push(...buildStopArtworkSlides(stop)); });
+      return slides;
     }
 
-    function renderSigns() {
-      const q = (document.getElementById("sign-search").value || "").trim().toLowerCase();
-      const grid = document.getElementById("sign-grid");
-      const list = SIGNS_DATA.filter(s => !q || s.it.toLowerCase().includes(q) || s.zh.toLowerCase().includes(q) || s.note.toLowerCase().includes(q));
-      grid.innerHTML = list.map((s, idx) => `
-        <div class="sign-card" style="background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <strong style="font-size:15px;color:var(--crimson);">${s.it}</strong>
-            <button class="btn-art-speak" onclick="speakText(event, '${s.zh}。${s.note}', 'sign-${idx}')">🔊</button>
-          </div>
-          <div style="font-weight:800;font-size:14px;margin-top:3px;">${s.zh}</div>
-          <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">${s.note}</div>
-        </div>
-      `).join("");
+    function openLightboxWithSlides(slides, startIdx) {
+      if (!slides || slides.length === 0) return;
+      lightboxState.slides = slides;
+      lightboxState.index = Math.max(0, Math.min(startIdx || 0, slides.length - 1));
+      renderLightboxSlide();
+      document.getElementById("lightbox").classList.add("open");
     }
 
-    /* ============================================================
-       Lightbox & Chinese TTS Speech
-       ============================================================ */
-    function openRawLightbox(src, cap) {
-      document.getElementById("lightbox-img").src = src;
-      document.getElementById("lightbox-cap").textContent = cap || "";
-      document.getElementById("lightbox").style.display = "flex";
+    function renderLightboxSlide() {
+      const slides = lightboxState.slides;
+      if (!slides.length) return;
+      const cur = slides[lightboxState.index];
+      const total = slides.length;
+      document.getElementById("lightbox-counter").textContent = `${lightboxState.index + 1} / ${total}`;
+      document.getElementById("lightbox-title").textContent = cur.title;
+      document.getElementById("lightbox-img").src = cur.url;
+      document.getElementById("lightbox-caption").textContent = cur.caption || "";
+
+      const prevBtn = document.getElementById("lightbox-prev");
+      const nextBtn = document.getElementById("lightbox-next");
+      const stripEl = document.getElementById("lightbox-filmstrip");
+      prevBtn.classList.toggle("hidden-nav", total <= 1);
+      nextBtn.classList.toggle("hidden-nav", total <= 1);
+
+      if (total > 1) {
+        stripEl.classList.remove("hidden-strip");
+        stripEl.innerHTML = slides.map((s, idx) => `
+          <button class="film-thumb ${idx === lightboxState.index ? "active" : ""}" onclick="jumpLightboxSlide(${idx})" title="${s.title}">
+            <img src="${s.url}" alt="${s.title}" loading="lazy" referrerpolicy="no-referrer" />
+          </button>
+        `).join("");
+        const activeThumb = stripEl.querySelector(".film-thumb.active");
+        if (activeThumb) activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      } else {
+        stripEl.classList.add("hidden-strip");
+        stripEl.innerHTML = "";
+      }
+    }
+
+    function stepLightbox(delta) {
+      const total = lightboxState.slides.length;
+      if (total <= 1) return;
+      lightboxState.index = (lightboxState.index + delta + total) % total;
+      renderLightboxSlide();
+    }
+
+    function jumpLightboxSlide(idx) {
+      lightboxState.index = idx;
+      renderLightboxSlide();
+    }
+
+    function openLightbox(stopId) {
+      if (state.visualMode[stopId] === "svg") return;
+      const stage = document.getElementById(`vstage-${stopId}`);
+      if (stage && stage.classList.contains("use-svg")) return;
+      const slides = STOPS_DATA.map(s => ({
+        url: s.photoUrl,
+        title: `${s.num}. ${s.title}`,
+        caption: `${s.photoCaption}`
+      }));
+      const startIdx = STOPS_DATA.findIndex(s => s.id === stopId);
+      openLightboxWithSlides(slides, startIdx >= 0 ? startIdx : 0);
+    }
+
+    function openStopSlideLightbox(event, stopId, slideIndex) {
+      if (event) event.stopPropagation();
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      openLightboxWithSlides(buildStopArtworkSlides(stop), slideIndex || 0);
+    }
+
+    function openArtworkLightbox(event, stopId, artId, useAllGallery, subOffset) {
+      if (event) event.stopPropagation();
+      const triggerWrap = event && event.currentTarget;
+      if (triggerWrap && triggerWrap.classList.contains("use-svg")) return;
+      const stop = STOPS_DATA.find(s => s.id === stopId);
+      if (!stop) return;
+      const slides = useAllGallery ? buildAllArtworkSlides() : buildStopArtworkSlides(stop);
+      const targetOffset = typeof subOffset === "number" ? subOffset : 0;
+      let startIdx = slides.findIndex(s => s.artId === artId && (s.subOffset || 0) === targetOffset);
+      if (startIdx < 0) startIdx = slides.findIndex(s => s.artId === artId);
+      openLightboxWithSlides(slides, startIdx >= 0 ? startIdx : 0);
     }
 
     function closeLightbox() {
-      document.getElementById("lightbox").style.display = "none";
+      document.getElementById("lightbox").classList.remove("open");
     }
 
-    let currentBlockKey = "";
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      document.getElementById("audio-bar").style.display = "none";
-      currentBlockKey = "";
+    (function setupLightboxInteractions() {
+      const stage = document.getElementById("lightbox-stage");
+      if (stage) {
+        stage.addEventListener("touchstart", e => {
+          if (e.touches && e.touches.length === 1) {
+            lightboxState.touchStartX = e.touches[0].clientX;
+            lightboxState.touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+        stage.addEventListener("touchend", e => {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - lightboxState.touchStartX;
+          const dy = e.changedTouches[0].clientY - lightboxState.touchStartY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) stepLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+      document.addEventListener("keydown", e => {
+        const lb = document.getElementById("lightbox");
+        if (!lb || !lb.classList.contains("open")) return;
+        if (e.key === "ArrowRight") stepLightbox(1);
+        else if (e.key === "ArrowLeft") stepLightbox(-1);
+        else if (e.key === "Escape") closeLightbox();
+      });
+    })();
+
+    /* ============================================================
+       Interactions, Route Switching, Art Gallery & Signs
+       ============================================================ */
+    function toggleCardCollapse(stopId) {
+      state.activeStop = stopId;
+      state.collapsedStops[stopId] = !state.collapsedStops[stopId];
+      saveState();
+      renderStops();
     }
 
-    function speakText(ev, text, blockKey) {
-      if (ev) ev.stopPropagation();
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      currentBlockKey = blockKey;
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-TW";
-      u.rate = 1.02;
-      document.getElementById("audio-bar-title").textContent = "🔊 中文語音導覽播放中";
-      document.getElementById("audio-bar-sub").textContent = text.slice(0, 42) + "…";
-      document.getElementById("audio-bar").style.display = "flex";
-      u.onend = () => { document.getElementById("audio-bar").style.display = "none"; };
-      window.speechSynthesis.speak(u);
+    function toggleArtwork(artId) {
+      state.checkedArts[artId] = !state.checkedArts[artId];
+      saveState();
+      renderStops();
+      renderArtworkGallery();
     }
 
-    function speakStop(ev, id) {
-      const stop = getStops().find(s => s.id === id);
+    function toggleVisited(stopId) {
+      const stop = STOPS_DATA.find(s => s.id === stopId);
       if (!stop) return;
-      const txt = `第 ${stop.id} 站，${stop.title}。${stop.warning || ""} ${stop.scene.replace(/\n+/g, " ")}`;
-      speakText(ev, txt, `stop-${id}`);
+      state.visitedKeys[stop.key] = !state.visitedKeys[stop.key];
+      syncVisitedStopsForCurrentRoute();
+      saveState();
+      renderStops();
     }
 
-    function locateSpeakingBlock() {
-      if (!currentBlockKey) return;
-      const el = document.querySelector(`[data-speech-block="${currentBlockKey}"]`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    function selectStop(stopId) {
+      state.activeStop = stopId;
+      switchTab("guide");
+      if (state.readingMode === "compact") {
+        STOPS_DATA.forEach(s => { state.collapsedStops[s.id] = s.id !== stopId; });
+      } else {
+        state.collapsedStops[stopId] = false;
+      }
+      saveState();
+      renderStops();
+      const el = document.getElementById(`stop-card-${stopId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      const jump = document.getElementById("quick-jump");
+      if (jump) jump.value = String(stopId);
+    }
+
+    function setRoute(routeKey) {
+      if (!ROUTES_CONFIG[routeKey]) routeKey = "marina";
+      stopAudio();
+      state.route = routeKey;
+      state.activeStop = 1;
+      rebuildStopsData(routeKey);
+      syncVisitedStopsForCurrentRoute();
+      document.querySelectorAll(".route-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-route") === routeKey);
+      });
+      STOPS_DATA.forEach(s => {
+        state.collapsedStops[s.id] = (state.readingMode === "compact" && s.id !== 1);
+      });
+      saveState();
+      renderRouteMapSvg();
+      renderStops();
+      renderArtworkGallery();
+      showToast(`已切換為：${ROUTES_CONFIG[routeKey].name}`);
+    }
+
+    function setTextScale(scale) {
+      state.textScale = scale;
+      document.documentElement.style.setProperty("--text-scale", String(scale));
+      document.querySelectorAll("[data-scale]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-scale")) === scale);
+      });
+      saveState();
+    }
+
+    function setReadingMode(mode) {
+      state.readingMode = mode;
+      document.getElementById("mode-compact").classList.toggle("active", mode === "compact");
+      document.getElementById("mode-full").classList.toggle("active", mode === "full");
+      STOPS_DATA.forEach(s => {
+        state.collapsedStops[s.id] = (mode === "compact" && s.id !== state.activeStop);
+      });
+      showToast(mode === "full" ? "📖 已全部展開 12 站" : "📖 已切換為精簡折疊模式");
+      saveState();
+      renderStops();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      ["guide", "artworks", "signs", "tips"].forEach(t => {
+        document.getElementById(`tab-${t}`)?.classList.toggle("active", t === tabName);
+        document.getElementById(`panel-${t}`)?.classList.toggle("panel-hidden", t !== tabName);
+      });
+      syncReadingHighlight();
+    }
+
+    function setArtFilter(filter) {
+      state.artFilter = filter;
+      ["all", "todo", "done"].forEach(f => {
+        document.getElementById(`art-filter-${f}`)?.classList.toggle("active", f === filter);
+      });
+      saveState();
+      renderArtworkGallery();
+    }
+
+    function renderArtworkGallery() {
+      const grid = document.getElementById("art-gallery-grid");
+      if (!grid) return;
+      const allArtworks = [];
+      STOPS_DATA.forEach(stop => {
+        stop.artworks.forEach(art => { allArtworks.push({ stop, art }); });
+      });
+
+      const doneCount = allArtworks.filter(({ art }) => !!state.checkedArts[art.id]).length;
+      const allBtn = document.getElementById("art-filter-all");
+      const todoBtn = document.getElementById("art-filter-todo");
+      const doneBtn = document.getElementById("art-filter-done");
+      if (allBtn) allBtn.textContent = `全部名作 (${allArtworks.length})`;
+      if (todoBtn) todoBtn.textContent = `⬜ 還沒看過 (${allArtworks.length - doneCount})`;
+      if (doneBtn) doneBtn.textContent = `✅ 已打卡看完 (${doneCount})`;
+
+      const filtered = allArtworks.filter(({ art }) => {
+        const isChecked = !!state.checkedArts[art.id];
+        if (state.artFilter === "todo" && isChecked) return false;
+        if (state.artFilter === "done" && !isChecked) return false;
+        return true;
+      });
+
+      grid.innerHTML = filtered.length === 0
+        ? `<div style="color:var(--ink-muted);padding:14px;grid-column:1/-1;">目前沒有符合篩選條件的名作！</div>`
+        : filtered.map(({ stop, art }) => {
+            const isChecked = !!state.checkedArts[art.id];
+            const key = `art-${art.id}`;
+            const isSpeaking = audioState.activeKey === key;
+            return `
+              <article class="gallery-card ${isChecked ? "checked" : ""}" data-speech-block="${key}">
+                <div class="gallery-img-wrap" onclick="openArtworkLightbox(event, ${stop.id}, '${art.id}', true)" title="點擊全螢幕放大並左右滑動賞全區名作">
+                  <img
+                    src="${art.photoUrl}"
+                    alt="${art.name}"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                    onerror="handleArtImgError(this)"
+                  />
+                  <div class="art-thumb-fallback">${getOfflineArtworkSvg(art, stop.num)}</div>
+                  <span class="gallery-stop-pill">第 ${stop.num} 站</span>
+                  <span class="art-zoom-badge">🔍 放大／滑看下張</span>
+                </div>
+                <div class="gallery-card-body">
+                  <div class="gallery-card-head">
+                    <input type="checkbox" class="art-checkbox" ${isChecked ? "checked" : ""} onchange="toggleArtwork('${art.id}')" aria-label="標記已看 ${art.name}" />
+                    <div style="min-width:0;flex:1;">
+                      <div class="art-name">${art.name}</div>
+                      <div class="art-meta">🇮🇹 ${art.itName}</div>
+                    </div>
+                  </div>
+                  <div class="art-tip">${formatTipHtml(art.tip)}</div>
+                  <div class="gallery-card-footer">
+                    <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽故事" onclick="speakArtwork(event, ${stop.id}, '${art.id}')">
+                      ${isSpeaking ? "⏹ 停止" : "🔊 聽故事"}
+                    </button>
+                    <button class="btn-jump-stop" onclick="selectStop(${stop.id})">📍 去第 ${stop.num} 站 ➔</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+      syncReadingHighlight();
+    }
+
+    function updateMapVisuals() {
+      document.querySelectorAll(".map-node").forEach(node => {
+        const sid = Number(node.getAttribute("data-stop"));
+        const stopObj = STOPS_DATA.find(s => s.id === sid);
+        const isDone = !!state.visitedStops[sid];
+        node.classList.toggle("active-node", sid === state.activeStop);
+        node.classList.toggle("visited-node", isDone);
+        const numText = node.querySelector(".node-num-txt") || node.querySelector("text");
+        if (numText && stopObj) numText.textContent = isDone ? "✓" : stopObj.num;
+      });
+      const jump = document.getElementById("quick-jump");
+      if (jump) jump.value = String(state.activeStop);
+    }
+
+    function updateProgressStats() {
+      const totalArts = STOPS_DATA.reduce((sum, s) => sum + s.artworks.length, 0);
+      const checkedCount = STOPS_DATA.reduce((sum, s) => sum + s.artworks.filter(a => state.checkedArts[a.id]).length, 0);
+      const visitedCount = STOPS_DATA.filter(s => state.visitedStops[s.id]).length;
+      document.getElementById("progress-badge").textContent = `🎨 名作打卡進度：${checkedCount} / ${totalArts}`;
+      document.getElementById("visited-badge").textContent = `📍 已走完站點：${visitedCount} / ${STOPS_DATA.length}`;
+    }
+
+    function renderSigns() {
+      const q = (document.getElementById("sign-search")?.value || "").trim().toLowerCase();
+      const filtered = SIGNS_DATA.filter(item =>
+        !q || item.it.toLowerCase().includes(q) || item.zh.includes(q) || item.note.includes(q)
+      );
+      const grid = document.getElementById("sign-grid");
+      grid.innerHTML = filtered.length === 0
+        ? `<div style="color:var(--ink-muted);padding:12px;">找不到符合「${q}」的指標，試試搜尋「Foro」、「出口」或「飲水」。</div>`
+        : filtered.map(item => {
+            const key = `signref-${item.id}`;
+            const isSpeaking = audioState.activeKey === key;
+            return `
+              <div class="sign-ref-card cat-${item.cat}" data-speech-block="${key}">
+                <div class="sign-ref-top">
+                  <div class="sign-ref-it">${item.it}</div>
+                  <button class="btn-art-speak ${isSpeaking ? "speaking" : ""}" data-audio-key="${key}" data-default-label="🔊 聽" onclick="speakSignRef(event, '${item.id}')">
+                    ${isSpeaking ? "⏹ 停止" : "🔊 聽"}
+                  </button>
+                </div>
+                <div class="sign-ref-zh">➔ ${item.zh}</div>
+                <div class="sign-ref-note">${item.note}</div>
+              </div>
+            `;
+          }).join("");
+      syncReadingHighlight();
+    }
+
+    let resetArmed = false;
+    let resetTimer = null;
+    function confirmResetProgress() {
+      const btn = document.getElementById("btn-reset");
+      if (!resetArmed) {
+        resetArmed = true;
+        btn.textContent = "⚠️ 再點一次確認清空進度";
+        showToast("請在 4 秒內再點一次按鈕以清空所有打勾紀錄");
+        resetTimer = setTimeout(() => {
+          resetArmed = false;
+          btn.textContent = "↺ 重設打勾進度";
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetTimer);
+      resetArmed = false;
+      btn.textContent = "↺ 重設打勾進度";
+      state.checkedArts = {};
+      state.visitedKeys = {};
+      syncVisitedStopsForCurrentRoute();
+      saveState();
+      renderStops();
+      renderArtworkGallery();
+      showToast("已清空所有名作與站點打勾進度！");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
     /* ============================================================
-       Init
+       7. Initialization
        ============================================================ */
-    setTextScale(state.textScale);
-    setRoute(state.route);
-    renderSigns();
+    window.onload = function () {
+      loadState();
+      setTextScale(state.textScale || 1);
+      document.getElementById("mode-compact").classList.toggle("active", state.readingMode === "compact");
+      document.getElementById("mode-full").classList.toggle("active", state.readingMode === "full");
+      document.querySelectorAll(".route-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-route") === state.route);
+      });
+      renderRouteMapSvg();
+      renderSigns();
+      renderStops();
+      renderArtworkGallery();
+      setArtFilter(state.artFilter || "all");
+      switchTab(state.activeTab || "guide");
+    };
   </script>
+
+<!-- gx:enhance:start (generated from assets/guide-enhance.js by tools/build-inline.cjs) -->
+  <script id="gx-enhance">
+/* ==========================================================================
+   Shared mobile UX helpers for the guide pages. Source of truth:
+   assets/guide-enhance.js (tools/build-inline.cjs copies it inline).
+   - "回導覽目錄" link in the hero
+   - collapsible route map on phones (the safety tips stay visible)
+   - floating station list (bottom sheet) + back-to-top button
+   It only reads the page's own STOPS_DATA / state and calls its selectStop().
+   Safe to run again inside the page's offline single-file export.
+   ========================================================================== */
+(function () {
+  "use strict";
+  if (window.__gxEnhanced) return;
+  window.__gxEnhanced = true;
+  // In the offline export, nodes this script once added sit after this <script>:
+  // wait for the whole document so they can be found and replaced.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+
+  function init() {
+
+  // Nodes this script added end up in the offline export's HTML; drop them first.
+  document.querySelectorAll("[data-gx]").forEach(n => n.remove());
+  document.body.classList.remove("gx-sheet-open");
+  const oldMap = document.querySelector(".map-card");
+  if (oldMap) oldMap.classList.remove("gx-map-collapsed");
+
+  const phone = window.matchMedia("(max-width: 640px)");
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const pageKey = "gx:" + (location.pathname.split("/").pop() || "index");
+
+  function el(tag, attrs, html) {
+    const n = document.createElement(tag);
+    n.setAttribute("data-gx", "");
+    Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  const getStops = () => { try { return STOPS_DATA; } catch (e) { return []; } };   // eslint-disable-line no-undef
+  const getState = () => { try { return state; } catch (e) { return null; } };      // eslint-disable-line no-undef
+
+  /* ---------- 1. Back to the index (not inside a downloaded offline file) ---------- */
+  const heroInner = document.querySelector(".hero-inner") || document.querySelector(".hero");
+  if (heroInner && /^https?:$/.test(location.protocol)) {
+    heroInner.insertBefore(el("a", { class: "gx-home", href: "./index.html" }, "‹ 導覽目錄"), heroInner.firstChild);
+  }
+
+  /* ---------- 2. Collapsible map on phones ---------- */
+  const mapCard = document.querySelector(".map-card");
+  const mapHead = mapCard && mapCard.querySelector(".map-head");
+  if (mapCard && mapHead) {
+    const btn = el("button", { type: "button", class: "gx-map-toggle", "aria-expanded": "false" });
+    mapHead.appendChild(btn);
+    const saved = store.get(pageKey + ":map");
+    const apply = open => {
+      mapCard.classList.toggle("gx-map-collapsed", !open);
+      btn.textContent = open ? "收起動線圖 ▴" : "展開動線圖 ▾";
+      btn.setAttribute("aria-expanded", String(open));
+    };
+    apply(saved ? saved === "open" : !phone.matches);
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = mapCard.classList.contains("gx-map-collapsed");
+      apply(open);
+      store.set(pageKey + ":map", open ? "open" : "closed");
+    });
+  }
+
+  /* ---------- 3. Floating station list + back to top ---------- */
+  if (!getStops().length || typeof window.selectStop !== "function") return;
+
+  const fab = el("div", { class: "gx-fab" });
+  const topBtn = el("button", { type: "button", class: "gx-fab-top", "aria-label": "回到頁首" }, "↑");
+  const stopsBtn = el("button", { type: "button", class: "gx-fab-stops", "aria-haspopup": "dialog" });
+  fab.append(topBtn, stopsBtn);
+
+  const backdrop = el("div", { class: "gx-sheet-backdrop" });
+  const sheet = el("div", { class: "gx-sheet", role: "dialog", "aria-modal": "true", "aria-label": "站點列表" },
+    `<div class="gx-sheet-head">
+       <div><strong>站點列表</strong> <span class="gx-sheet-sub"></span></div>
+       <button type="button" class="gx-sheet-close" aria-label="關閉">✕</button>
+     </div>
+     <ul class="gx-sheet-list"></ul>`);
+  document.body.append(fab, backdrop, sheet);
+
+  const list = sheet.querySelector(".gx-sheet-list");
+  const sub = sheet.querySelector(".gx-sheet-sub");
+
+  function stopInfo(stop) {
+    const st = getState() || {};
+    const visited = !!(st.visitedStops && st.visitedStops[stop.id]);
+    const inRoute = !stop.routes || !st.route || stop.routes.includes(st.route);
+    const active = st.activeStop === stop.id;
+    return { visited, inRoute, active };
+  }
+
+  function updateFabLabel() {
+    const stops = getStops();
+    const st = getState() || {};
+    const cur = stops.find(s => s.id === st.activeStop);
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    stopsBtn.innerHTML = `☰ 站點 <small>${done}/${stops.length}</small>`;
+  }
+
+  function renderList() {
+    const stops = getStops();
+    const done = stops.filter(s => stopInfo(s).visited).length;
+    sub.textContent = `已走完 ${done} / ${stops.length}`;
+    list.innerHTML = "";
+    stops.forEach(stop => {
+      const info = stopInfo(stop);
+      const tag = info.active ? "目前" : info.visited ? "已走過" : !info.inRoute ? "路線略過" : "";
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "gx-sheet-item" + (info.active ? " is-active" : "") + (info.visited ? " is-visited" : "") + (!info.inRoute ? " is-skipped" : "");
+      b.innerHTML = `<span class="gx-sheet-num">${info.visited ? "✓" : stop.num}</span>
+        <span class="gx-sheet-title"></span>${tag ? `<span class="gx-sheet-tag">${tag}</span>` : ""}`;
+      b.querySelector(".gx-sheet-title").textContent = stop.title;
+      b.addEventListener("click", () => {
+        closeSheet();
+        // Let the sheet start closing before the page re-renders and scrolls.
+        setTimeout(() => { window.selectStop(stop.id); updateFabLabel(); }, 60);
+      });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+
+  let lastFocus = null;
+  function openSheet() {
+    renderList();
+    lastFocus = document.activeElement;
+    document.body.classList.add("gx-sheet-open");
+    const active = list.querySelector(".is-active");
+    if (active) active.scrollIntoView({ block: "center" });
+    sheet.querySelector(".gx-sheet-close").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    document.body.classList.remove("gx-sheet-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+
+  stopsBtn.addEventListener("click", openSheet);
+  backdrop.addEventListener("click", closeSheet);
+  sheet.querySelector(".gx-sheet-close").addEventListener("click", closeSheet);
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.body.classList.contains("gx-sheet-open")) closeSheet();
+  });
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      topBtn.classList.toggle("show", window.scrollY > 900);
+      stopsBtn.classList.toggle("show", window.scrollY > 420);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  // Keep the FAB label in step with the page (visited marks, active stop).
+  const guide = document.getElementById("panel-guide");
+  if (guide && "MutationObserver" in window) {
+    let pending = false;
+    new MutationObserver(() => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; updateFabLabel(); });
+    }).observe(guide, { childList: true });
+  }
+  updateFabLabel();
+  stopsBtn.classList.toggle("show", window.scrollY > 420);
+  }
+})();
+  </script>
+  <!-- gx:enhance:end -->
 </body>
 </html>
